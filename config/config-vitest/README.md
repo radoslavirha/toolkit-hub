@@ -1,6 +1,6 @@
 # @radoslavirha/config-vitest
 
-Pre-configured Vitest test runner with SWC for blazing-fast TypeScript testing. Includes coverage thresholds, decorator support, and optimized settings for Ts.ED applications.
+Pre-configured Vitest test runner. Includes coverage thresholds and settings for Ts.ED applications. TypeScript, decorators and decorator metadata are compiled by Vite's built-in Oxc transform, which reads them from the package's own `tsconfig.json`.
 
 ---
 
@@ -16,12 +16,12 @@ Pre-configured Vitest test runner with SWC for blazing-fast TypeScript testing. 
 
 ## 🤖 Quick Reference for AI Agents
 
-**Purpose:** Fast TypeScript testing with Vitest + SWC.
+**Purpose:** TypeScript testing with Vitest, compiled by Vite's Oxc transform.
 
 **Install in pnpm monorepo:**
 ```bash
 # Install in packages that need testing
-pnpm --filter YOUR_PACKAGE_NAME add -D @radoslavirha/config-vitest vitest @swc/core @vitest/coverage-v8
+pnpm --filter YOUR_PACKAGE_NAME add -D @radoslavirha/config-vitest vitest @vitest/coverage-v8
 ```
 
 **Essential Usage:**
@@ -58,7 +58,7 @@ export default defineConfig(
 );
 ```
 
-**Features:** SWC compilation, decorator support, 95% default coverage
+**Features:** decorator support from your tsconfig, 95% default coverage
 
 **Full documentation below** ↓
 
@@ -68,21 +68,17 @@ export default defineConfig(
 
 ```bash
 # Simple repository
-pnpm add -D @radoslavirha/config-vitest vitest @swc/core @vitest/coverage-v8
+pnpm add -D @radoslavirha/config-vitest vitest @vitest/coverage-v8
 
 # Monorepo - install at workspace root (shared config)
-pnpm add -D -w @radoslavirha/config-vitest vitest @swc/core @vitest/coverage-v8
+pnpm add -D -w @radoslavirha/config-vitest vitest @vitest/coverage-v8
 ```
 
 See [root README](../../README.md#-installation) for registry setup and monorepo details.
 
 **Peer dependencies:**
-- `vitest` >= 4.0.0
-- `@swc/core` >= 1.0.0
-- `@vitest/coverage-v8` >= 4.0.0
-
-**Dependencies (included):**
-- `unplugin-swc` - SWC plugin for Vitest
+- `vitest` >= 5.0.0 (Vite 8, whose Oxc transform compiles decorators)
+- `@vitest/coverage-v8` >= 5.0.0
 
 **Optional (for config customization):**
 - `@radoslavirha/utils` - For clean configuration merging with `ObjectUtils.mergeDeep()`
@@ -91,15 +87,15 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 
 ### Configurations
 
-- **`defaultConfig`** - Complete Vitest configuration with SWC and 95% coverage
+- **`defaultConfig`** - Complete Vitest configuration with 95% coverage
 - **`Coverage90`** - 90% coverage thresholds
 - **`Coverage95`** - 95% coverage thresholds (default)
 - **`Coverage100`** - 100% coverage thresholds
 
 ### Key Features
 
-✅ **Fast TypeScript Compilation** - Uses SWC instead of ts-jest/tsx  
-✅ **Decorator Support** - Legacy decorators + metadata for Ts.ED  
+✅ **No extra compiler** - Vite's Oxc transform compiles TypeScript; no SWC plugin  
+✅ **Decorator Support** - `experimentalDecorators`, `emitDecoratorMetadata` and `useDefineForClassFields` come from the package's `tsconfig.json` (for Ts.ED, extend `@radoslavirha/config-typescript/tsconfig.tsed.json`), so tests compile exactly like the build  
 ✅ **Global Test APIs** - `describe`, `it`, `expect` without imports  
 ✅ **V8 Coverage** - Fast native coverage with configurable thresholds  
 ✅ **Auto-exclude** - Skips index files and standard patterns  

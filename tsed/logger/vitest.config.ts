@@ -5,7 +5,7 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 export default defineConfig(mergeConfig(defaultConfig, {
     test: {
         coverage: {
-            exclude: ['src/test/**', ...coverageConfigDefaults.exclude]
+            exclude: ['src/test/**', 'dist/**', ...coverageConfigDefaults.exclude]
         }
     }
 }));

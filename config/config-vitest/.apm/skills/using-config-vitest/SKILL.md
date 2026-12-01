@@ -45,5 +45,13 @@ export default defineConfig(mergeConfig(defaultConfig, {
   a container, so **Docker must be running** wherever those tests run — check with
   `docker info`; without it the setup fails before any test starts.
 
+## How TypeScript is compiled
+
+There is no SWC plugin: Vite's Oxc transform compiles specs and reads `experimentalDecorators`,
+`emitDecoratorMetadata` and `useDefineForClassFields` from the package's `tsconfig.json`. A
+Ts.ED package must extend `tsconfig.tsed.json`, or its specs run without decorator metadata.
+A package on `tsconfig.node.json` gets standard class fields: a declared-but-unset field is an
+own key holding `undefined`, so assert on values, not on `Object.keys`.
+
 Never edit the shared base config to satisfy one package. If a change genuinely belongs to
 every package, change the base deliberately and release it.

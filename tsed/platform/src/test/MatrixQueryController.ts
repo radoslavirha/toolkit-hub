@@ -6,7 +6,7 @@ import { Color, describeValue } from './MatrixBodyController.js';
 
 /**
  * Query side of the request-validation matrix. Declared statically (not built at runtime) so the
- * parameters carry the `design:paramtypes` SWC emits in real controllers — `X | null` becomes
+ * parameters carry the `design:paramtypes` the compiler emits in real controllers — `X | null` becomes
  * `Object`, which changes how Ts.ED treats a nullable parameter.
  */
 @Controller('/matrix-query')

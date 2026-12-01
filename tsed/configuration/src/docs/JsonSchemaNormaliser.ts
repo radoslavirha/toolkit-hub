@@ -110,6 +110,7 @@ export class JsonSchemaNormaliser {
             out = {
                 ...out,
                 ...part,
+                description: rest.description ?? part.description,
                 properties: Object.keys(properties).length > 0 ? properties : undefined,
                 required: [...new Set([...(out.required ?? []), ...(part.required ?? [])])]
             };
@@ -146,6 +147,8 @@ export class JsonSchemaNormaliser {
                         [key]: {
                             ...toggle,
                             type: 'boolean',
+                            // The keys listed are the ones `on` requires, so the example keeps its value.
+                            examples: [on.properties?.[key]?.const],
                             description: toggle.description
                                 ?? 'Set to `false` to disable. Keys marked required are required only when this is `true`.'
                         }

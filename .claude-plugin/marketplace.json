@@ -32,13 +32,13 @@
     {
       "name": "config-typescript",
       "description": "Agent guidance for @radoslavirha/config-typescript - shared tsconfig bases",
-      "version": "1.1.9",
+      "version": "1.2.0",
       "source": "./config/config-typescript"
     },
     {
       "name": "config-vitest",
       "description": "Agent guidance for @radoslavirha/config-vitest - test config and coverage",
-      "version": "0.4.11",
+      "version": "0.5.0",
       "source": "./config/config-vitest"
     },
     {
@@ -56,13 +56,13 @@
     {
       "name": "tsed-logger",
       "description": "Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes",
-      "version": "0.7.12",
+      "version": "0.8.0",
       "source": "./tsed/logger"
     },
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.1.21",
+      "version": "9.1.22",
       "source": "./tsed/swagger"
     },
     {
@@ -74,25 +74,25 @@
     {
       "name": "tsed-common",
       "description": "Agent guidance for @radoslavirha/tsed-common - models, serialization, validation",
-      "version": "0.7.3",
+      "version": "0.7.4",
       "source": "./tsed/common"
     },
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.11.1",
+      "version": "0.11.2",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "6.0.6",
+      "version": "6.0.7",
       "source": "./tsed/platform"
     },
     {
       "name": "tsed-mongoose",
       "description": "Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern",
-      "version": "5.1.4",
+      "version": "5.1.5",
       "source": "./tsed/mongoose"
     },
     {

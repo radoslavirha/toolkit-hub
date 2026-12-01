@@ -2,7 +2,7 @@
  * Opt-in ESLint rules for the null-modelling traps of Ts.ED models.
  *
  * None of these is visible to the compiler, and each yields a wrong schema rather than an
- * error: SWC emits `Object` as the design type of `X | null`, so a bare `@Property()` is
+ * error: decorator metadata emits `Object` as the design type of `X | null`, so a bare `@Property()` is
  * documented as `{ type: "object" }`.
  *
  * ```js

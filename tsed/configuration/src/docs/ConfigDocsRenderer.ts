@@ -66,7 +66,7 @@ export class ConfigDocsRenderer {
             properties.map(([key, schema]) => [
                 `[${this.code(key)}](#${key.toLowerCase()})`,
                 this.isRequired(required, key, schema) ? 'yes' : '',
-                this.cell(this.descriptionOf(schema))
+                this.cell(this.markdownText(this.descriptionOf(schema)))
             ])
         ));
 
@@ -77,7 +77,7 @@ export class ConfigDocsRenderer {
         for (const [key, schema] of properties) {
             this.push(`## ${key}`);
             const description = this.descriptionOf(schema);
-            if (StringUtils.isNotEmpty(description)) this.push(description);
+            if (StringUtils.isNotEmpty(description)) this.push(this.markdownText(description));
             const node = JsonSchemaNormaliser.splitNullable(schema).schema;
             const plain = this.isPlainObject(node);
             const facts = [this.isRequired(required, key, schema) ? 'Required.' : 'Optional.'];
@@ -139,12 +139,39 @@ export class ConfigDocsRenderer {
                 ? this.discriminated(discriminator, variant)
                 : this.distinguishing(variants, variant, index);
             this.openDetails(`${this.htmlCode(path)} — ${label}`);
-            if (StringUtils.isNotEmpty(variant.description)) this.push(variant.description);
+            if (StringUtils.isNotEmpty(variant.description)) this.push(this.markdownText(variant.description));
             if (this.isPlainObject(variant)) this.renderBlockContent(this.block(variant, path));
-            else this.push(`Type: ${this.typeText(variant)}`);
+            else {
+                this.push(`Type: ${this.typeText(variant)}`);
+                this.renderArrayItems(variant, path);
+            }
             this.closeDetails();
         });
         this.closeDetails();
+    }
+
+    /** An array variant whose items are objects: their keys, as `path[]`, below its `Type:` line. */
+    private renderArrayItems(variant: JsonSchemaNode, path: string): void {
+        if (variant.type !== 'array' || !JsonSchemaNormaliser.isNode(variant.items)) return;
+        const items = JsonSchemaNormaliser.splitNullable(variant.items).schema;
+        const itemVariants = JsonSchemaNormaliser.variants(items);
+        if (CommonUtils.notNull(itemVariants) && itemVariants.some((item) => this.needsBelow(item))) {
+            this.renderUnion({ path: `${path}[]`, variants: itemVariants });
+        } else if (this.isPlainObject(items)) {
+            this.renderBlockContent(this.block(items, `${path}[]`));
+        }
+    }
+
+    /**
+     * Whether a union variant has keys that only a subsection can show: an object, or an array of
+     * objects (or of a union holding one). Scalars and arrays of scalars are printed inline.
+     */
+    private needsBelow(variant: JsonSchemaNode): boolean {
+        if (variant.type === 'object') return true;
+        if (variant.type !== 'array' || !JsonSchemaNormaliser.isNode(variant.items)) return false;
+        const items = JsonSchemaNormaliser.splitNullable(variant.items).schema;
+        const itemVariants = JsonSchemaNormaliser.variants(items);
+        return CommonUtils.notNull(itemVariants) ? itemVariants.some((item) => this.needsBelow(item)) : this.needsBelow(items);
     }
 
     /** A variant's label for its `<summary>`, as HTML. */
@@ -189,7 +216,7 @@ export class ConfigDocsRenderer {
 
     private descend(node: JsonSchemaNode, row: Row, out: Block, collapseOwn: boolean): void {
         const variants = JsonSchemaNormaliser.variants(node);
-        if (CommonUtils.notNull(variants) && variants.some((variant) => variant.type === 'object')) {
+        if (CommonUtils.notNull(variants) && variants.some((variant) => this.needsBelow(variant))) {
             out.unions.push({ path: row.path, variants });
             return;
         }
@@ -209,7 +236,7 @@ export class ConfigDocsRenderer {
         if (CommonUtils.isUndefined(child)) return;
         const inner = JsonSchemaNormaliser.splitNullable(child).schema;
         const innerVariants = JsonSchemaNormaliser.variants(inner);
-        if (CommonUtils.notNull(innerVariants) && innerVariants.some((variant) => variant.type === 'object')) {
+        if (CommonUtils.notNull(innerVariants) && innerVariants.some((variant) => this.needsBelow(variant))) {
             out.unions.push({ path: childPath, variants: innerVariants });
         } else if (this.isPlainObject(inner)) {
             this.nest(inner, childPath, row, child, out, true);
@@ -245,7 +272,7 @@ export class ConfigDocsRenderer {
         if ('const' in node) text = this.code(JSON.stringify(node.const));
         else if (ArrayUtils.isArray(node.enum)) text = node.enum.map((value) => this.code(JSON.stringify(value))).join(' | ');
         else if (CommonUtils.notNull(variants)) {
-            const simple = variants.every((variant) => variant.type !== 'object' && variant.type !== 'array');
+            const simple = !variants.some((variant) => this.needsBelow(variant));
             text = simple ? variants.map((variant) => this.typeText(variant)).join(' | ') : 'one of (see below)';
         } else if (node.type === 'array') {
             text = `array of ${JsonSchemaNormaliser.isNode(node.items) ? this.typeText(node.items) : 'any'}`;
@@ -284,6 +311,8 @@ export class ConfigDocsRenderer {
         if (ArrayUtils.isArray(node.enum)) return node.enum[0];
         const variants = JsonSchemaNormaliser.variants(node);
         if (CommonUtils.notNull(variants)) return this.example(variants[0]);
+        const [given] = node.examples ?? [];
+        if (CommonUtils.notUndefined(given)) return given;
         switch (node.type) {
             case 'object': {
                 const out: Record<string, unknown> = {};
@@ -366,7 +395,7 @@ export class ConfigDocsRenderer {
                 this.cell(row.type),
                 row.required ? 'yes' : '',
                 this.cell(row.defaultValue),
-                this.cell(row.description)
+                this.cell(this.markdownText(row.description))
             ])
         );
     }
@@ -397,6 +426,11 @@ export class ConfigDocsRenderer {
     /** Description text for a `<summary>`: escaped, newlines folded, inline code kept as `<code>`. */
     private inlineHtml(value: string): string {
         return this.escapeHtml(value).replace(/\r?\n+/g, ' ').replace(/`([^`]+)`/g, '<code>$1</code>').trim();
+    }
+
+    /** Escapes Markdown description text outside code spans, so `<domain>` is not parsed as an HTML tag. */
+    private markdownText(value: string): string {
+        return value.split(/(`[^`]*`)/).map((part, i) => (i % 2 === 1 ? part : this.escapeHtml(part))).join('');
     }
 
     private escapeHtml(value: string): string {

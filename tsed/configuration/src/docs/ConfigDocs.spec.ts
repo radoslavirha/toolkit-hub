@@ -79,6 +79,15 @@ describe('ConfigDocs', () => {
         expect(md).toContain('<summary><code>target.&lt;name&gt;</code> — <code>kind: "a&amp;b"</code></summary>');
     });
 
+    it('escapes an angle-bracket placeholder in a table description outside code spans', () => {
+        const md = render(z.object({
+            publicURL: z.string().describe('On the shared api.<domain>/iot/qr-manager route, include `/r`.')
+        }));
+
+        expect(md).toContain('| `publicURL` | string | yes |  | On the shared api.&lt;domain&gt;/iot/qr-manager route, include `/r`. |');
+        expect(md).not.toContain('api.<domain>');
+    });
+
     it('keeps sections expanded by default and collapses them when asked', () => {
         const schema = z.object({ server: z.object({ httpPort: z.number() }) });
 
@@ -193,6 +202,26 @@ describe('ConfigDocs', () => {
 
         expect(md).toContain('| `mongodb.enabled` | boolean |  |  | Set to `false` to disable.');
         expect(md).toContain('| `mongodb.url` | string | yes |');
+    });
+
+    it('fills a required toggle in the minimal example with true, matching the keys it lists', () => {
+        const md = render(z.object({
+            mongodb: z.union([
+                z.object({ enabled: z.literal(true), url: z.string() }),
+                z.object({ enabled: z.literal(false), url: z.string().optional() })
+            ])
+        }));
+
+        expect(md).toContain([
+            '```json',
+            '{',
+            '  "mongodb": {',
+            '    "enabled": true,',
+            '    "url": "<string>"',
+            '  }',
+            '}',
+            '```'
+        ].join('\n'));
     });
 
     it('drops a variant that an intersection makes impossible', () => {
@@ -332,6 +361,15 @@ describe('ConfigDocs', () => {
         expect(md).not.toContain('{"inner"');
     });
 
+    it('keeps the description of an intersection over its members\' descriptions', () => {
+        const shared = z.object({ url: z.string() }).describe('Shared connection.');
+        const md = render(z.object({
+            store: shared.and(z.object({ bucket: z.string() })).describe('Object store of this service.')
+        }));
+
+        expect(md).toContain('| [`store`](#store) | yes | Object store of this service. |');
+    });
+
     it('throws when an intersection can never be satisfied', () => {
         const schema = z.object({ enabled: z.literal(true) }).and(z.object({ enabled: z.literal(false) }));
 
@@ -343,5 +381,15 @@ describe('ConfigDocs', () => {
 
         expect(md).toContain('Custom intro.');
         expect(md).not.toContain('It is validated at boot');
+    });
+
+    it('documents every shape of a union that holds an array', () => {
+        const md = render(z.object({
+            extract: z.union([z.string(), z.array(z.object({ path: z.string(), as: z.string() }))]),
+            aud: z.union([z.string(), z.array(z.string())])
+        }));
+
+        expect(md).toMatch(/`extract(\[\])?\.as`/);
+        expect(md).toContain('| `aud` | string \\| array of string | yes |');
     });
 });

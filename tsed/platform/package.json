@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/tsed-platform",
-    "version": "6.0.6",
+    "version": "6.0.7",
     "description": "Ts.ED base platform utils",
     "keywords": [
         "tsed"
@@ -53,8 +53,6 @@
         "@radoslavirha/config-vitest": "workspace:*",
         "@radoslavirha/tsed-common": "workspace:*",
         "@radoslavirha/tsed-logger": "workspace:*",
-        "@swc/core": "catalog:",
-        "@swc/helpers": "catalog:",
         "@tsed/ajv": "catalog:tsed",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",

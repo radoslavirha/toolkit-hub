@@ -68,7 +68,7 @@ Configs:
 | [@radoslavirha/config-eslint](config/config-eslint/) | ESLint v9 configuration | TypeScript + stylistic rules | Standardize linting across projects |
 | [@radoslavirha/config-typescript](config/config-typescript/) | Base TypeScript config | Strict Node.js ESNext settings | Shared tsconfig via extends |
 | [@radoslavirha/config-tsdown](config/config-tsdown/) | Build configurations | Dual ESM/CJS output with tsdown | Bundling libraries with TypeScript |
-| [@radoslavirha/config-vitest](config/config-vitest/) | Vitest test runner config | SWC plugin, coverage thresholds | Fast TypeScript testing |
+| [@radoslavirha/config-vitest](config/config-vitest/) | Vitest test runner config | Coverage thresholds, Oxc-compiled decorators | TypeScript testing |
 
 ### Utility Packages (`packages/`)
 
@@ -133,7 +133,7 @@ pnpm add -D @radoslavirha/config-eslint @radoslavirha/config-typescript @radosla
 - `utils` (for common operations) + `types` (for TypeScript utilities)
 
 **Testing setup:**
-- `config-vitest` (test runner with SWC and coverage)
+- `config-vitest` (test runner with coverage)
 
 ## 📚 Installation
 

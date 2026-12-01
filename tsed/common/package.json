@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/tsed-common",
-    "version": "0.7.3",
+    "version": "0.7.4",
     "description": "Ts.ED common utils",
     "keywords": [
         "tsed",
@@ -39,7 +39,6 @@
     },
     "dependencies": {
         "@radoslavirha/utils": "workspace:*",
-        "@swc/helpers": "catalog:",
         "ajv": "catalog:tsed",
         "ajv-formats": "catalog:tsed"
     },
@@ -48,7 +47,6 @@
         "@radoslavirha/config-tsdown": "workspace:*",
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
-        "@swc/core": "catalog:",
         "@tsed/core": "catalog:tsed",
         "@tsed/json-mapper": "catalog:tsed",
         "@tsed/schema": "catalog:tsed",
