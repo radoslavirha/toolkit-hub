@@ -73,7 +73,13 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 
 For Ts.ED services and framework packages that use decorators and DI.
 
-**Key settings:** `experimentalDecorators`, `strictPropertyInitialization: false`, `useDefineForClassFields: false`, NodeNext modules.
+**Key settings:** `experimentalDecorators`, `emitDecoratorMetadata`, `strictPropertyInitialization: false`, `useDefineForClassFields: false`, NodeNext modules.
+
+`emitDecoratorMetadata` makes the build emit `design:paramtypes`, so Ts.ED injects constructor parameters by their class type without `@Inject(Token)`. A parameter whose type is not a class — an interface, type alias, options object, function or primitive — is emitted as `Object` or `Function`, which DI cannot resolve (`Unable to inject dependency. Given token is undefined`). For each such parameter in an injectable:
+
+- provider options → merge them, callbacks included, into one object parameter marked `@Opts`. Use `@Opts` once per constructor: it injects the same object into every parameter it marks, and a `Function`-typed parameter left outside it is filled with `new Function()`
+- anything else → `@Inject(Token)`
+- import types used only in signatures with `import type` / `import { type X }`: the emitted metadata references every constructor parameter type at runtime, and a type-only export then fails the build with `MISSING_EXPORT`
 
 ```json
 {

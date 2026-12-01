@@ -41,6 +41,10 @@ export class LoggerService extends Logger {
 }
 ```
 
+Type the subclass's constructor parameters with classes, as `ConfigService` is here: the
+build emits decorator metadata and DI resolves them by type. An interface or options-object
+parameter needs `@Inject(Token)` or `@Opts`, or DI fails with `Given token is undefined`.
+
 The token is the whole point: every package that injects `Logger` — including shared toolkit
 packages that know nothing about your service — resolves to this one instance.
 

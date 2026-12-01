@@ -1,6 +1,6 @@
 import { describe, beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { Logger as BaseLogger, LogLevel } from '@radoslavirha/logger';
-import { runInContext } from '@tsed/di';
+import { DITest, inject, runInContext } from '@tsed/di';
 import type { PlatformContext } from '@tsed/platform-http';
 import { PlatformTest } from '@tsed/platform-http/testing';
 import { Ignore, Name, Property } from '@tsed/schema';
@@ -8,6 +8,7 @@ import { Ignore, Name, Property } from '@tsed/schema';
 import { LoggerOptionsSchema } from './RequestLogOptions.schema.js';
 import type { LoggerOptions, LoggerOptionsInput } from './RequestLogOptions.schema.js';
 import { Logger } from './Logger.js';
+import { TestDependentLogger, TestLoggerDependency } from './test/TestDependentLogger.js';
 
 // ---------------------------------------------------------------------------
 // Helpers
@@ -421,6 +422,54 @@ describe('Logger (tsed-logger)', () => {
             const meta = (infoSpy.mock.calls[0] as [string, Record<string, unknown>])[1];
             expect(meta['url']).toBe('/cb');
             expect(JSON.stringify(meta)).not.toContain('s3cret');
+        });
+    });
+
+    describe('metaProvider', () => {
+        afterEach(() => vi.restoreAllMocks());
+
+        it('adds the metaProvider attributes to every log line', () => {
+            const stdout = vi.spyOn(consoleLike._stdout, 'write').mockImplementation(() => true);
+            const logger = new Logger({ metaProvider: () => ({ requestId: 'r-1' }) as object });
+
+            logger.info('hello');
+
+            expect(JSON.parse(String(stdout.mock.calls[0]?.[0]))).toMatchObject({ message: 'hello', requestId: 'r-1' });
+        });
+
+        it('keeps metaProvider out of the parsed options', () => {
+            const logger = new Logger({ level: LogLevel.DEBUG, metaProvider: () => ({}) });
+
+            expect(Reflect.get(logger, 'options')).toStrictEqual(getOptions({ level: LogLevel.DEBUG }));
+        });
+    });
+
+    describe('DI resolution', () => {
+        beforeEach(() => DITest.create());
+        afterEach(() => DITest.reset());
+
+        it('resolves with zero config and the default options', () => {
+            const logger = inject(Logger);
+
+            expect(logger).toBeInstanceOf(Logger);
+            expect(Reflect.get(logger, 'options')).toStrictEqual(getOptions());
+        });
+
+        it('resolves as a singleton', () => {
+            expect(inject(Logger)).toBe(inject(Logger));
+        });
+
+        it('resolves without a metaProvider', () => {
+            const logger = inject(Logger);
+
+            expect(Reflect.get(logger, 'metaProvider')).toBeUndefined();
+        });
+
+        it('gives a subclass its own class-typed dependency', () => {
+            const logger = inject(TestDependentLogger);
+
+            expect(logger.dependency).toBeInstanceOf(TestLoggerDependency);
+            expect(Reflect.get(logger, 'options')).toStrictEqual(getOptions({ level: LogLevel.DEBUG }));
         });
     });
 });

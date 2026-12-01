@@ -10,7 +10,7 @@ export interface ArrayOfOptions {
 /**
  * Declares an array property whose items are `type`, with the collection type set explicitly.
  *
- * Ts.ED derives the collection from `design:type`, which SWC emits as `Object` for any
+ * Ts.ED derives the collection from `design:type`, which decorator metadata emits as `Object` for any
  * `X | null`; `@CollectionOf(Child)` on `Child[] | null` then stops being a collection. This
  * decorator never relies on `design:type`, so real arrays are accepted, items deserialize to
  * `type` instances and `null` is accepted only when `nullable` is set.

@@ -121,10 +121,10 @@ import { ConfigService } from './ConfigService.js';
 @Injectable({token: Logger, scope: ProviderScope.SINGLETON})
 export class LoggerProvider extends Logger {
   constructor(readonly configService: ConfigService) {
-    super(
-      configService.config.logger,
-      () => ({ additionalAttribute: 'value' })  // optional metaProvider
-    );
+    super({
+      ...configService.config.logger,
+      metaProvider: () => ({ additionalAttribute: 'value' })  // optional
+    });
   }
 }
 ```
@@ -319,9 +319,15 @@ const logger = PlatformTest.get<Logger>(Logger);
 @Injectable()
 @Scope(ProviderScope.SINGLETON)
 class Logger extends BaseLogger<LoggerMetadata> {
-    constructor(options?: LoggerOptionsInput, metaProvider?: () => Partial<LoggerMetadata>)
+    constructor(@Opts options?: LoggerConstructorOptions)
 }
+
+type LoggerConstructorOptions = LoggerOptionsInput & {
+    metaProvider?: () => Partial<LoggerMetadata>;
+};
 ```
+
+Everything goes in one object, so Ts.ED injects it with a single `@Opts` parameter. When nothing overrides the `Logger` token, DI constructs it with the default options and no `metaProvider`. `metaProvider` is taken out before the options are validated by `LoggerOptionsSchema`.
 
 Inherits all methods from `@radoslavirha/logger`:
 

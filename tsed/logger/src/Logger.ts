@@ -1,5 +1,5 @@
 import { isSerializable } from '@tsed/core';
-import { Injectable, ProviderScope, Scope } from '@tsed/di';
+import { Injectable, Opts, ProviderScope, Scope } from '@tsed/di';
 import { serialize } from '@tsed/json-mapper';
 import { PlatformContext } from '@tsed/platform-http';
 import { Logger as BaseLogger, LogErrorUtils } from '@radoslavirha/logger';
@@ -7,8 +7,9 @@ import { CommonUtils, ObjectUtils, StringUtils } from '@radoslavirha/utils';
 
 import { RedactionProfile, RedactionUtils } from '@radoslavirha/redaction';
 
-import { LoggerOptionsInput, LoggerOptionsSchema, type LoggerOptions } from './RequestLogOptions.schema.js';
-import { LoggerMetadata } from './LoggerMetadata.js';
+import { LoggerOptionsSchema, type LoggerOptions } from './RequestLogOptions.schema.js';
+import type { LoggerConstructorOptions } from './LoggerConstructorOptions.js';
+import type { LoggerMetadata } from './LoggerMetadata.js';
 
 type RequestLogSource = 'headers' | 'query' | 'request' | 'response';
 
@@ -36,8 +37,8 @@ type RequestLogSource = 'headers' | 'query' | 'request' | 'response';
  * \@Injectable({token: Logger, scope: ProviderScope.SINGLETON})
  * export class LoggerService extends Logger {
  *   constructor(readonly configService: ConfigService) {
- *     // metaProvider is passed as the second argument; options come from JSON config
- *     super(configService.config.logger, () => ({ requestId: getRequestId() }));
+ *     // options come from JSON config; metaProvider is not serialisable, so it is added here
+ *     super({ ...configService.config.logger, metaProvider: () => ({ requestId: getRequestId() }) });
  *   }
  * }
  * ```
@@ -60,6 +61,13 @@ type RequestLogSource = 'headers' | 'query' | 'request' | 'response';
  *   }
  * }
  * ```
+ *
+ * ## Zero-config resolution
+ *
+ * Without an override, the DI container constructs `Logger` itself. Its single constructor
+ * parameter is `@Opts`, so it receives the provider options — none, so the defaults apply and
+ * there is no `metaProvider`. `@Opts` scopes the class `INSTANCE`; the `@Scope` below runs
+ * after it and keeps `Logger` a singleton.
  */
 @Injectable()
 @Scope(ProviderScope.SINGLETON)
@@ -70,15 +78,13 @@ export class Logger extends BaseLogger<LoggerMetadata> {
     private readonly ignorePaths: readonly string[];
 
     /**
-     * @param options - Logger configuration, already parsed and defaulted via
-     *   {@link LoggerOptionsSchema}. APIs should call `LoggerOptionsSchema.parse(rawConfig)`
-     *   when loading JSON configuration, then pass the result here.
-     * @param metaProvider - Optional callback invoked on every log call to
-     *   supply base attributes (e.g. request-id, trace-id).  Not serialisable,
-     *   so it must be passed here rather than included in `options`.
+     * @param options - Logger configuration, validated and defaulted via
+     *   {@link LoggerOptionsSchema}, plus an optional `metaProvider` callback.
+     *   See {@link LoggerConstructorOptions}.
      */
-    public constructor(options: LoggerOptionsInput = {}, metaProvider?: () => Partial<LoggerMetadata>) {
-        const resolved: LoggerOptions = LoggerOptionsSchema.parse(options);
+    public constructor(@Opts options: LoggerConstructorOptions = {}) {
+        const { metaProvider, ...config } = options;
+        const resolved: LoggerOptions = LoggerOptionsSchema.parse(config);
         super({
             enabled: resolved.enabled,
             level: resolved.level,

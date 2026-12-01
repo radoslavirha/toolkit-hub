@@ -53,8 +53,6 @@
         "@radoslavirha/config-vitest": "workspace:*",
         "@radoslavirha/tsed-common": "workspace:*",
         "@radoslavirha/tsed-logger": "workspace:*",
-        "@swc/core": "catalog:",
-        "@swc/helpers": "catalog:",
         "@tsed/ajv": "catalog:tsed",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",

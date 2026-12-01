@@ -1,6 +1,5 @@
 import { coverageConfigDefaults, type ViteUserConfig } from 'vitest/config';
 import { Coverage95 } from './coverage.js';
-import { pluginSWC } from './pluginSWC.js';
 
 export const defaultConfig = {
     test: {
@@ -16,8 +15,5 @@ export const defaultConfig = {
             ],
             thresholds: Coverage95
         }
-    },
-    plugins: [
-        pluginSWC
-    ]
+    }
 } satisfies ViteUserConfig;
