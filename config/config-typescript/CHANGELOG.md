@@ -1,5 +1,13 @@
 # @radoslavirha/config-typescript
 
+## 1.2.0
+
+### Minor Changes
+
+- [#464](https://github.com/radoslavirha/toolkit-hub/pull/464) [`09b6d5c`](https://github.com/radoslavirha/toolkit-hub/commit/09b6d5cf7e9c6522e06de421b6df790263d5136b) Thanks [@radoslavirha](https://github.com/radoslavirha)! - `tsconfig.tsed.json` now sets `emitDecoratorMetadata`, so a build emits `design:paramtypes` and Ts.ED injects constructor parameters typed with a class without `@Inject(Token)`.
+  
+  Migration for Ts.ED services and packages extending it: a constructor parameter of an injectable whose type is not a class (interface, type alias, options object, primitive) is now emitted as `Object`, and DI fails with `Unable to inject dependency. Given token is undefined`. Merge provider options, callbacks included, into one object parameter marked `@Opts` (once per constructor: it injects the same object into every parameter it marks); give other parameters `@Inject(Token)`. A `Function`-typed parameter is filled with `new Function()` instead of failing. Import types used only in a constructor signature with `import type`, or the build fails with `MISSING_EXPORT`.
+
 ## 1.1.9
 
 ### Patch Changes
