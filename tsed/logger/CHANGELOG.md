@@ -1,5 +1,20 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.0
+
+### Minor Changes
+
+- [#464](https://github.com/radoslavirha/toolkit-hub/pull/464) [`09b6d5c`](https://github.com/radoslavirha/toolkit-hub/commit/09b6d5cf7e9c6522e06de421b6df790263d5136b) Thanks [@radoslavirha](https://github.com/radoslavirha)! - **Breaking:** the `Logger` constructor takes one object. `metaProvider` moved from the second argument into the options, typed by the new `LoggerConstructorOptions`. Migrate `super(options, metaProvider)` to `super({ ...options, metaProvider })`.
+  
+  The single parameter is `@Opts`, so `Logger` resolves through Ts.ED DI from the published build with no override registered, including when the build emits decorator metadata: the defaults apply and there is no `metaProvider`. Before, with metadata emitted, DI failed with `Given token is undefined`, or filled `metaProvider` with `new Function()`.
+
+### Patch Changes
+
+- Updated dependencies []:
+  - @radoslavirha/logger@0.4.12
+  - @radoslavirha/redaction@0.3.10
+  - @radoslavirha/utils@0.11.0
+
 ## 0.7.12
 
 ### Patch Changes

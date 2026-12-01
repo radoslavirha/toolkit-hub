@@ -1,5 +1,11 @@
 # @radoslavirha/config-vitest
 
+## 0.5.0
+
+### Minor Changes
+
+- [#464](https://github.com/radoslavirha/toolkit-hub/pull/464) [`09b6d5c`](https://github.com/radoslavirha/toolkit-hub/commit/09b6d5cf7e9c6522e06de421b6df790263d5136b) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Drop the SWC plugin: Vite 8's Oxc transform now compiles specs and reads `experimentalDecorators`, `emitDecoratorMetadata` and `useDefineForClassFields` from the package's `tsconfig.json`. `unplugin-swc` is no longer a dependency and `@swc/core` no longer a peer dependency; remove both from consumers. A Ts.ED package must extend `tsconfig.tsed.json` (which now emits decorator metadata), or its specs run without it. A package on `tsconfig.node.json` now gets standard class fields in tests: a declared-but-unset field is an own key holding `undefined`.
+
 ## 0.4.11
 
 ### Patch Changes

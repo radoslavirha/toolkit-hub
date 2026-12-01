@@ -1,5 +1,13 @@
 # @radoslavirha/tsed-common
 
+## 0.7.4
+
+### Patch Changes
+
+- [#464](https://github.com/radoslavirha/toolkit-hub/pull/464) [`09b6d5c`](https://github.com/radoslavirha/toolkit-hub/commit/09b6d5cf7e9c6522e06de421b6df790263d5136b) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Builds now emit decorator metadata (`design:type`, `design:paramtypes`), matching what the specs already compiled with. The unused `@swc/helpers` dependency is removed from `tsed-common`, `tsed-mongoose` and `tsed-swagger`.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.11.0
+
 ## 0.7.3
 
 ### Patch Changes
