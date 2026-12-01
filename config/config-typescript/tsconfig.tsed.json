@@ -8,6 +8,7 @@
         "incremental": false,
         "diagnostics": false,
         "experimentalDecorators": true,
+        "emitDecoratorMetadata": true,
         "strictPropertyInitialization": false,
         "useDefineForClassFields": false
     },

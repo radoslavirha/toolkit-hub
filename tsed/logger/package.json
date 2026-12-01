@@ -51,8 +51,6 @@
         "@radoslavirha/config-tsdown": "workspace:*",
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
-        "@swc/core": "catalog:",
-        "@swc/helpers": "catalog:",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",
         "@tsed/json-mapper": "catalog:tsed",

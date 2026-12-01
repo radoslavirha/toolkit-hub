@@ -82,7 +82,7 @@ deserialization are the same, but OpenAPI 3.0 gets `allOf: [{ $ref }], nullable:
 ## ArrayOf, MapOf, EnumMapOf
 
 Use these instead of `@CollectionOf` whenever a collection is nullable, a map, or enum-keyed.
-SWC emits `design:type = Object` for `X | null`, so `@CollectionOf(Child)` on `Child[] | null`
+Decorator metadata emits `design:type = Object` for `X | null`, so `@CollectionOf(Child)` on `Child[] | null`
 stops being a collection and real arrays are rejected; these decorators set the collection type
 explicitly.
 

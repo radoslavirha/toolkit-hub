@@ -135,7 +135,7 @@ Runtime validation of arbitrary input using any Zod schema instance.
 
 ### ArrayOf / MapOf / EnumMapOf
 
-Collection decorators that set the collection type explicitly instead of relying on `design:type` (which SWC emits as `Object` for any `X | null`, so `@CollectionOf` silently stops working on nullable collections). Items deserialize to class instances, `MapOf` to `Map`; OAS 3.0 output uses `nullable: true`.
+Collection decorators that set the collection type explicitly instead of relying on `design:type` (which decorator metadata emits as `Object` for any `X | null`, so `@CollectionOf` silently stops working on nullable collections). Items deserialize to class instances, `MapOf` to `Map`; OAS 3.0 output uses `nullable: true`.
 
 ```typescript
 @ArrayOf(Child, { nullable: true })            // Child[] | null

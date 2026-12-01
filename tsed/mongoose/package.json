@@ -39,8 +39,7 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/utils": "workspace:*",
-        "@swc/helpers": "catalog:"
+        "@radoslavirha/utils": "workspace:*"
     },
     "devDependencies": {
         "@radoslavirha/config-eslint": "workspace:*",
@@ -48,7 +47,6 @@
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
         "@radoslavirha/tsed-common": "workspace:*",
-        "@swc/core": "catalog:",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",
         "@tsed/mongoose": "catalog:tsed",

@@ -74,8 +74,8 @@ const LoggerRequestOptionsSchema = z.object({
  *
  * const raw = config.logger;                    // loaded from JSON / env
  * const options = LoggerOptionsSchema.parse(raw); // throws ZodError on invalid input
- * // metaProvider is a runtime callback — pass it as the second argument:
- * const logger = new Logger(options, () => ({ requestId: getRequestId() }));
+ * // metaProvider is a runtime callback, not configuration — add it next to the options:
+ * const logger = new Logger({ ...options, metaProvider: () => ({ requestId: getRequestId() }) });
  * ```
  */
 export const LoggerOptionsSchema = z.object({

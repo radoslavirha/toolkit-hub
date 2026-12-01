@@ -374,7 +374,11 @@ describe('CommonUtils', () => {
 
             const model = CommonUtils.buildModelCore(TestModel, incoming);
 
-            expect(Object.keys(model).sort()).toStrictEqual(['count', 'email', 'name']);
+            // Only keys holding a value: whether declared-but-unset fields exist as own keys
+            // depends on the compiler's class-field semantics, not on buildModelCore.
+            const assigned = Object.entries(model).filter(([, value]) => value !== undefined).map(([key]) => key);
+
+            expect(assigned.sort()).toStrictEqual(['count', 'email', 'name']);
         });
 
         it('should support optional domain properties', () => {
