@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.1
+
+### Patch Changes
+
+- [#463](https://github.com/radoslavirha/toolkit-hub/pull/463) [`345184d`](https://github.com/radoslavirha/toolkit-hub/commit/345184d869301e30e0f19655c1461191af38ed3e) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - Log the error body the client receives as `response` on failed requests instead of `"undefined"`.
+
 ## 0.8.0
 
 ### Minor Changes

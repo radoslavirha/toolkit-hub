@@ -56,13 +56,13 @@
     {
       "name": "tsed-logger",
       "description": "Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "source": "./tsed/logger"
     },
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.1.22",
+      "version": "9.1.23",
       "source": "./tsed/swagger"
     },
     {
@@ -80,13 +80,13 @@
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.11.2",
+      "version": "0.11.3",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "6.0.7",
+      "version": "6.0.8",
       "source": "./tsed/platform"
     },
     {

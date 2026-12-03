@@ -1,5 +1,17 @@
 # @radoslavirha/tsed-configuration
 
+## 0.11.3
+
+### Patch Changes
+
+- [#448](https://github.com/radoslavirha/toolkit-hub/pull/448) [`b9aacf7`](https://github.com/radoslavirha/toolkit-hub/commit/b9aacf75a3dd1898588a42e668fe52d620020127) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs now HTML-escapes description text outside code spans, so placeholders like `api.<domain>` are no longer stripped as HTML tags when rendered.
+
+- [#450](https://github.com/radoslavirha/toolkit-hub/pull/450) [`13d912b`](https://github.com/radoslavirha/toolkit-hub/commit/13d912b30637d6036662ded02510670f0360e03d) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs prints a union of scalars and arrays of scalars inline, and renders the item keys of an array-of-objects union variant instead of saying "see below" with nothing below.
+
+- [#454](https://github.com/radoslavirha/toolkit-hub/pull/454) [`0570ad5`](https://github.com/radoslavirha/toolkit-hub/commit/0570ad506eea2ef455bd4d2712f11c1e2f0ca6cf) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs: the minimal example of a collapsed `enabled` toggle now uses `true`, matching the keys it lists, instead of `false`.
+
+- [#461](https://github.com/radoslavirha/toolkit-hub/pull/461) [`cbc4162`](https://github.com/radoslavirha/toolkit-hub/commit/cbc4162e3fdee8c9d5e5be4811e4bc7f98d0a5c7) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs keeps the description set on an intersection instead of replacing it with a member's description.
+
 ## 0.11.2
 
 ### Patch Changes
