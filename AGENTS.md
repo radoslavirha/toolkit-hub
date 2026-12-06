@@ -1,3 +1,9 @@
+---
+type: agent-guide
+description: Rules for agents working in toolkit-hub, covering package selection, layer architecture, where anti-patterns and recipes live, and doc frontmatter.
+tags: [agent-guidance, tsed, mongodb]
+---
+
 # AI Agent Development Guide - toolkit-hub
 
 > **For AI Agents:** This document provides cross-package integration patterns, architectural decisions, and common scenarios for building Ts.ED services with this toolkit. Each package has detailed documentation in its README - this guide shows how they work together.
@@ -222,6 +228,20 @@ What are you building?
 Specs, past decisions and the reasons behind non-obvious code live in a private knowledge base, not
 in this repo. Use the global `knowledge-base` skill before changing anything that looks odd or
 re-proposing a design.
+
+---
+
+## 🏷️ Doc frontmatter
+
+`README.md`, `AGENTS.md` and every package README start with YAML frontmatter. Keep it true when
+the doc changes:
+
+- `type`: one of `repository` (root README), `agent-guide` (this file), `component` (a package
+  README), `reference`, `guide`, `proposal`
+- `description`: one sentence saying what the doc covers today
+- `tags`: lowercase kebab-case list of capabilities (`observability`, `config`) and systems the
+  package works with (`mongodb`, `opentelemetry`); reuse an existing tag before adding a new one
+- `component`: the npm package name, only with `type: component`
 
 ---
 

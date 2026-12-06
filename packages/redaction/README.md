@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/redaction'
+description: Config-driven redaction of sensitive fields, compiled once and applied to payloads, headers and query strings before they reach a logger.
+tags: [redaction, observability]
+---
+
 # @radoslavirha/redaction
 
 Configuration-driven redaction of sensitive fields, **compiled once** and reused. Framework-free

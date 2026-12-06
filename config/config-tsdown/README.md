@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/config-tsdown'
+description: Shared tsdown build configuration for TypeScript libraries with dual ESM/CJS output and declaration files.
+tags: [build-tooling]
+---
+
 # @radoslavirha/config-tsdown
 
 Pre-configured tsdown build configurations for TypeScript libraries with dual ESM/CJS output. Simplifies library bundling with TypeScript declaration generation and tree-shaking support.

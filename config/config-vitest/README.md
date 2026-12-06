@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/config-vitest'
+description: Shared Vitest configuration with coverage thresholds and decorator support for Ts.ED applications.
+tags: [testing, vitest]
+---
+
 # @radoslavirha/config-vitest
 
 Pre-configured Vitest test runner. Includes coverage thresholds and settings for Ts.ED applications. TypeScript, decorators and decorator metadata are compiled by Vite's built-in Oxc transform, which reads them from the package's own `tsconfig.json`.

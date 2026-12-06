@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-common'
+description: Base models, typed serialization and AJV/Zod schema validation for Ts.ED applications.
+tags: [tsed, validation]
+---
+
 # @radoslavirha/tsed-common
 
 Base models and common utilities for Ts.ED applications. Provides standardized model patterns with automatic timestamp handling and a typed serialization/deserialization wrapper around `@tsed/json-mapper`.

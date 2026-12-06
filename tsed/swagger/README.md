@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-swagger'
+description: Multi-version OpenAPI/Swagger documentation for Ts.ED applications, with branding and security scheme configuration.
+tags: [tsed, openapi]
+---
+
 # @radoslavirha/tsed-swagger
 
 Automated OpenAPI/Swagger documentation for Ts.ED applications with multi-version support, custom branding, and security scheme configuration. This package provides a declarative configuration approach for setting up Swagger UI with versioned API documentation, pre-configured security schemes, and seamless integration with Ts.ED's dependency injection system.

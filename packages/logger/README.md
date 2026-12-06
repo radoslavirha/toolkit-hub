@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/logger'
+description: OTEL-compliant structured JSON logger for Node.js, backed by Winston and free of Ts.ED.
+tags: [observability, opentelemetry]
+---
+
 # @radoslavirha/logger
 
 OTEL-compliant structured logger for Node.js backed by Winston. Produces one JSON line per call with OTEL-aligned field names.

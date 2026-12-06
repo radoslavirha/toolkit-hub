@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/config-typescript'
+description: Strict base tsconfig presets for Ts.ED services, Node.js packages, React libraries and React Vite apps.
+tags: [build-tooling, typescript]
+---
+
 # @radoslavirha/config-typescript
 
 Base TypeScript compiler configurations for strict, modern projects. Provides targeted presets for Ts.ED services, pure Node.js packages, React libraries, and React Vite apps.

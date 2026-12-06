@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-mongoose'
+description: Clean-architecture MongoDB integration for Ts.ED, with Mongoose repositories and mappers that keep database documents apart from API models.
+tags: [tsed, mongodb]
+---
+
 # @radoslavirha/tsed-mongoose
 
 Mongoose integration utilities for Ts.ED applications providing a clean architecture pattern for MongoDB integration. This package enforces separation between database schemas (Mongoose models) and API models through abstract mapper and service base classes. It provides type-safe bidirectional mapping, automatic population handling, and reusable CRUD patterns for building scalable microservices with clean layered architecture.

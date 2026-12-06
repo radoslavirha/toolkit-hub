@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/types'
+description: TypeScript utility types for dictionaries, enum dictionaries, nullable properties and deep partial objects.
+tags: [typescript]
+---
+
 # @radoslavirha/types
 
 TypeScript utility types for enhanced type safety and reusability. Provides specialized utility types for generic dictionaries, enum dictionaries, nullable properties, and deep partial objects.

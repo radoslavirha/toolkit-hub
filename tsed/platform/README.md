@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-platform'
+description: Express-based Ts.ED platform with server bootstrap, a base server with the standard middleware stack, and a performance-tracked handler pattern.
+tags: [tsed, express]
+---
+
 # @radoslavirha/tsed-platform
 
 > Pre-configured Express-based Ts.ED platform with standard middleware, base server class, and performance-tracked handler pattern for AI-assisted development.

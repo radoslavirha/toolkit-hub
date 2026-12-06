@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-logger'
+description: Ts.ED injectable logger wrapping @radoslavirha/logger, with HTTP request and response logging.
+tags: [tsed, observability, opentelemetry]
+---
+
 # @radoslavirha/tsed-logger
 
 > Ts.ED injectable singleton logger with built-in HTTP request/response logging, wrapping `@radoslavirha/logger` for dependency injection.

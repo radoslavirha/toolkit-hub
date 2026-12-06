@@ -1,3 +1,9 @@
+---
+type: repository
+description: Monorepo of TypeScript utilities, shared build and test configuration, and Ts.ED framework extensions for building microservices.
+tags: [tsed, typescript, build-tooling, testing, observability, config, validation, openapi, mongodb, redaction, agent-guidance]
+---
+
 # Toolkit HUB
 
 A comprehensive monorepo of TypeScript utilities, configurations, and Ts.ED framework extensions designed for building robust microservices. This toolkit provides standardized patterns, reusable utilities, and ready-to-use integrations to accelerate development across multiple projects.

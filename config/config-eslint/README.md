@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/config-eslint'
+description: Shared ESLint v9 flat configuration for TypeScript projects, with TypeScript ESLint and Stylistic rules.
+tags: [build-tooling, eslint]
+---
+
 # @radoslavirha/config-eslint
 
 Shareable ESLint configuration for TypeScript projects using ESLint v9 with TypeScript ESLint and Stylistic plugins. Provides opinionated rules for code quality and consistent formatting across TypeScript microservices.

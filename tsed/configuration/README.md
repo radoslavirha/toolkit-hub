@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/tsed-configuration'
+description: Configuration provider for Ts.ED services that merges JSON files, environment variables and package.json and validates them with Zod.
+tags: [tsed, config, validation]
+---
+
 # @radoslavirha/tsed-configuration
 
 Central configuration provider for Ts.ED microservices. Aggregates configuration data from multiple sources (JSON files, environment variables, package.json) into a unified, type-safe provider with automatic schema validation using Zod. This is a core service used across all microservices to provide consistent configuration management, validation, and access patterns.

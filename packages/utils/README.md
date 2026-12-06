@@ -1,3 +1,10 @@
+---
+type: component
+component: '@radoslavirha/utils'
+description: Common TypeScript helpers for null and type guards, model building, object and array operations, mapping, numbers, geo distance and defaults.
+tags: [typescript, validation]
+---
+
 # @radoslavirha/utils
 
 A collection of TypeScript utility functions providing common operations, object manipulation, mapping helpers, number calculations, geographic utilities, and default value handling. Built on lodash with additional specialized functionality.
