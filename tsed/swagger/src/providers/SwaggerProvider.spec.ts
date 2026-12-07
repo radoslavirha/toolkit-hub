@@ -161,6 +161,26 @@ describe('SwaggerProvider', () => {
             { name: 'v1', url: 'https://api.example.com/path/v1/docs/swagger.json' }
         ]);
     });
+    it('Should list every document in urls with the current one first when serverUrl is set', () => {
+        const configuration = CommonUtils.buildModelStrict(SwaggerConfig, {
+            title: 'My API',
+            version: '1.0.0',
+            description: 'Description',
+            serverUrl: 'https://api.example.com/path',
+            documents: [
+                CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v1', security: [] }),
+                CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v2', security: [] })
+            ],
+            swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, {})
+        });
+
+        const provider = new SwaggerProvider(configuration);
+
+        expect(provider.config[1].options?.urls).toStrictEqual([
+            { name: 'v2', url: 'https://api.example.com/path/v2/docs/swagger.json' },
+            { name: 'v1', url: 'https://api.example.com/path/v1/docs/swagger.json' }
+        ]);
+    });
     it('Should build urls when serverUrl is set and swaggerUIOptions is undefined', () => {
         // e.g. `swaggerUIOptions: config.swagger?.ui` where the optional config block is absent
         const uiOptions: SwaggerUIConfig | undefined = undefined;

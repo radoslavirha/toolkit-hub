@@ -120,12 +120,13 @@ export class SwaggerProvider extends BaseConfigProvider<SwaggerSettings[]> {
         const swaggerUIOptions = serialize(config.swaggerUIOptions ?? {}, { type: SwaggerUIConfig });
 
         if (config.serverUrl && !swaggerUIOptions.urls) {
-            swaggerUIOptions.urls = [
-                {
-                    name: settings.docs,
-                    url: `${ config.serverUrl.replace(/\/+$/, '') }/${ settings.docs }/docs/swagger.json`
-                }
-            ];
+            const serverUrl = config.serverUrl.replace(/\/+$/, '');
+            // Every document stays selectable; the current one goes first so Swagger UI preselects it.
+            const documents = [settings, ...config.documents.filter((doc) => doc !== settings)];
+            swaggerUIOptions.urls = documents.map((doc) => ({
+                name: doc.docs,
+                url: `${ serverUrl }/${ doc.docs }/docs/swagger.json`
+            }));
         }
 
         return <SwaggerSettings>{
