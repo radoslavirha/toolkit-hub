@@ -1,8 +1,8 @@
 ---
 type: component
 component: '@radoslavirha/config-vitest'
-description: Shared Vitest configuration with coverage thresholds and decorator support for Ts.ED applications.
-tags: [testing, vitest]
+description: Shared Vitest configuration with coverage thresholds, decorator support for Ts.ED applications, and a MongoDB 8 testcontainers global setup.
+tags: [testing, vitest, mongodb]
 ---
 
 # @radoslavirha/config-vitest
@@ -18,6 +18,7 @@ Pre-configured Vitest test runner. Includes coverage thresholds and settings for
 - [What's Included](#whats-included)
 - [Usage](#usage)
 - [Customization](#customization)
+- [MongoDB Global Setup](#mongodb-global-setup)
 - [See Also](#see-also)
 - [Related Packages](#related-packages)
 
@@ -65,7 +66,14 @@ export default defineConfig(
 );
 ```
 
-**Features:** decorator support from your tsconfig, 95% default coverage
+**MongoDB tests** (starts `mongo:8.2`, sets `process.env.MONGO_URL`):
+```typescript
+export default defineConfig(mergeConfig(defaultConfig, {
+  test: { globalSetup: [import.meta.resolve('@radoslavirha/config-vitest/mongo-setup')] }
+}));
+```
+
+**Features:** decorator support from your tsconfig, 95% default coverage, MongoDB 8 global setup
 
 **Full documentation below** ↓
 
@@ -86,6 +94,7 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 **Peer dependencies:**
 - `vitest` >= 5.0.0 (Vite 8, whose Oxc transform compiles decorators)
 - `@vitest/coverage-v8` >= 5.0.0
+- `@testcontainers/mongodb` - optional, only for `@radoslavirha/config-vitest/mongo-setup`
 
 **Optional (for config customization):**
 - `@radoslavirha/utils` - For clean configuration merging with `ObjectUtils.mergeDeep()`
@@ -98,6 +107,10 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 - **`Coverage90`** - 90% coverage thresholds
 - **`Coverage95`** - 95% coverage thresholds (default)
 - **`Coverage100`** - 100% coverage thresholds
+
+### Global Setups
+
+- **`@radoslavirha/config-vitest/mongo-setup`** - starts one MongoDB container per run and exports `MONGO_URL`
 
 ### Key Features
 
@@ -256,6 +269,38 @@ export default defineConfig(
     })
 );
 ```
+
+## MongoDB Global Setup
+
+`@radoslavirha/config-vitest/mongo-setup` is a Vitest `globalSetup` file. Before any test runs it
+starts one MongoDB container through [testcontainers](https://node.testcontainers.org/) and writes
+its connection string to `process.env.MONGO_URL`; after the run it stops the container.
+
+`MONGO_URL` is the variable `@tsed/testcontainers-mongo` reads, so `TestContainersMongo` helpers
+(`create`, `bootstrap`, `getMongoConnectionOptions`) work unchanged. Use this setup instead of
+`@tsed/testcontainers-mongo/vitest/setup`, which starts `mongo:6.0.1`.
+
+```bash
+pnpm --filter YOUR_PACKAGE_NAME add -D @testcontainers/mongodb
+```
+
+```typescript
+import { defaultConfig } from '@radoslavirha/config-vitest';
+import { defineConfig, mergeConfig } from 'vitest/config';
+
+export default defineConfig(mergeConfig(defaultConfig, {
+    test: {
+        globalSetup: [import.meta.resolve('@radoslavirha/config-vitest/mongo-setup')]
+    }
+}));
+```
+
+| Setting | Default | Override |
+|---|---|---|
+| Image | `mongo:8.2` | `MONGO_TEST_IMAGE=mongo:<tag>` in the environment of the test run |
+| Connection string | — | read `process.env.MONGO_URL` in tests |
+
+Docker must be running wherever these tests run.
 
 ---
 

@@ -11,6 +11,7 @@ allowBuilds:
   ssh2: false
 
 catalog:
+  '@testcontainers/mongodb': 12.2.1
   '@types/fast-redact': 3.0.4
   '@types/node': 26.6.6
   '@types/supertest': 7.2.1

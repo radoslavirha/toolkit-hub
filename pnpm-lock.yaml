@@ -6,6 +6,9 @@ settings:
 
 catalogs:
   default:
+    '@testcontainers/mongodb':
+      specifier: 12.2.1
+      version: 12.2.1
     '@types/fast-redact':
       specifier: 3.0.4
       version: 3.0.4
@@ -204,6 +207,9 @@ importers:
       '@radoslavirha/config-typescript':
         specifier: workspace:*
         version: link:../config-typescript
+      '@testcontainers/mongodb':
+        specifier: 'catalog:'
+        version: 12.2.1
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.0(vitest@5.1.0)
@@ -613,6 +619,9 @@ importers:
       '@radoslavirha/tsed-common':
         specifier: workspace:*
         version: link:../common
+      '@testcontainers/mongodb':
+        specifier: 'catalog:'
+        version: 12.2.1
       '@tsed/core':
         specifier: catalog:tsed
         version: 8.46.2
