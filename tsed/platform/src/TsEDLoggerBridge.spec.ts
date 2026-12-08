@@ -3,7 +3,7 @@ import { PlatformTest } from '@tsed/platform-http/testing';
 import { BaseServer } from './BaseServer.js';
 import SuperTest from 'supertest';
 import { $log } from '@tsed/logger';
-import { LogLevel } from '@radoslavirha/tsed-logger';
+import { Logger, LogLevel } from '@radoslavirha/tsed-logger';
 import { TsEDLoggerBridge } from './TsEDLoggerBridge.js';
 import { TestController } from './test/TestController.js';
 import { silenceLogs } from './test/silenceLogs.js';
@@ -181,5 +181,46 @@ describe('TsEDLoggerBridge', () => {
         expect(messages[0]).toContain('{"a":1}');
         expect(messages[0]).toContain('42');
         expect(messages[1]).toBe('42');
+    });
+});
+
+describe('TsEDLoggerBridge with the app logger below info', () => {
+    let stdoutSpy: MockInstance;
+    let appLogger: Logger;
+    let previousLevel: string;
+
+    beforeEach(() => {
+        stdoutSpy = silenceLogs().stdout;
+        appLogger = new Logger({ level: LogLevel.TRACE });
+        previousLevel = $log.level;
+        $log.level = 'trace';
+        new TsEDLoggerBridge(appLogger).getTsEDLoggerConfig();
+    });
+
+    afterEach(() => {
+        $log.level = previousLevel;
+        $log.appenders.clear();
+        vi.restoreAllMocks();
+    });
+
+    it('should never emit Ts.ED debug or trace lines, while app debug lines still reach the output', () => {
+        // act
+        $log.debug('Connect to mongodb', { url: 'mongodb://localhost:27017', connectionOpts: { user: 'app', pass: 'secret' } });
+        $log.trace('Ts.ED trace line');
+        appLogger.child('APP').debug('App debug line');
+
+        // assert
+        const logs = parseLogs(stdoutSpy);
+        expect(logs.filter((log) => log.scope === 'TSED')).toEqual([]);
+        expect(JSON.stringify(logs)).not.toContain('secret');
+        expect(logs).toContainEqual(expect.objectContaining({ scope: 'APP', message: 'App debug line' }));
+    });
+
+    it('should still emit Ts.ED info lines', () => {
+        // act
+        $log.info('Ts.ED info line');
+
+        // assert
+        expect(parseLogs(stdoutSpy)).toContainEqual(expect.objectContaining({ scope: 'TSED', message: 'Ts.ED info line' }));
     });
 });

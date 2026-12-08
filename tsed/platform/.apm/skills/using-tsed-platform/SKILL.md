@@ -162,3 +162,7 @@ export class ItemsController {
 `BaseServer` wires Ts.ED's logger to the toolkit logger through `TsEDLoggerBridge`. Inject
 `Logger` and call `logger.child('SCOPE')` rather than configuring transports yourself; the
 scope convention is `SUBSYSTEM` or `SUBSYSTEM:instance`.
+
+Ts.ED's own lines arrive under scope `TSED`. The bridge drops their debug and trace levels
+whatever the app's level, because Ts.ED modules log internals there (`@tsed/mongoose` logs the
+connection options, password included). App-scoped debug lines follow the configured level.

@@ -57,6 +57,9 @@ layout(LAYOUT_NAME, TsEDLoggerBridgeLayout);
 @Injectable()
 @Scope(ProviderScope.SINGLETON)
 export class TsEDLoggerBridge {
+    /** Below info: Ts.ED and its modules log internals here, including credentials. */
+    private static readonly DROPPED_LEVELS: ReadonlySet<LogLevel> = new Set([LogLevel.TRACE, LogLevel.DEBUG]);
+
     private readonly logger: BaseLogger;
 
     constructor(@Inject(Logger) logger: Logger) {
@@ -89,6 +92,12 @@ export class TsEDLoggerBridge {
     }
 
     private processLogEvent(level: LogLevel, event: Record<string, unknown>): void {
+        // Ts.ED's own debug/trace lines are never emitted, whatever the app's level: `@tsed/mongoose`
+        // logs the connection URL and options, user and password included, at debug.
+        if (TsEDLoggerBridge.DROPPED_LEVELS.has(level)) {
+            return;
+        }
+
         let message: string;
 
         // Ts.ED logs are absolutely crazy and not standardised. Sometimes 'message' is in message property, sometimes in event property, sometimes in data array.
