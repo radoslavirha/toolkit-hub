@@ -1,6 +1,6 @@
 ---
 name: using-config-vitest
-description: Use when adding a vitest.config.ts to a package, changing coverage thresholds, excluding files from coverage, or setting up MongoDB testcontainers in tests. Covers the thin-wrapper pattern, the three coverage presets, and why the shared base config is never edited.
+description: Use when adding a vitest.config.ts to a package, changing coverage thresholds, excluding files from coverage, or setting up MongoDB testcontainers in tests. Covers the thin-wrapper pattern, the three coverage presets, the MongoDB 8 global setup, and why the shared base config is never edited.
 ---
 
 # Using @radoslavirha/config-vitest
@@ -30,7 +30,7 @@ Add them in the merge object, not the base:
 ```ts ignore
 export default defineConfig(mergeConfig(defaultConfig, {
     test: {
-        globalSetup: [import.meta.resolve('@tsed/testcontainers-mongo/vitest/setup')],
+        globalSetup: [import.meta.resolve('@radoslavirha/config-vitest/mongo-setup')],
         coverage: {
             exclude: ['src/models/**', 'src/test/**', 'src/types/**']
         }
@@ -40,10 +40,18 @@ export default defineConfig(mergeConfig(defaultConfig, {
 
 - Packages with Ts.ED DI models or test helpers exclude `src/models`, `src/test`, `src/types`
   from coverage — decorated declarations have no meaningful branches to cover.
-- Packages touching MongoDB add the testcontainers `globalSetup`, resolved through
-  `import.meta.resolve` so it works from both source and build output. It starts MongoDB in
-  a container, so **Docker must be running** wherever those tests run — check with
-  `docker info`; without it the setup fails before any test starts.
+- Packages touching MongoDB add the `@radoslavirha/config-vitest/mongo-setup` `globalSetup`,
+  resolved through `import.meta.resolve` so it works from both source and build output. Add
+  `@testcontainers/mongodb` as a dev dependency next to it (optional peer of this package).
+- That setup starts `mongo:8.2` — the major production runs — and writes the connection
+  string to `process.env.MONGO_URL`. `TestContainersMongo` from `@tsed/testcontainers-mongo`
+  reads the same variable, so its helpers keep working. `MONGO_TEST_IMAGE=mongo:<tag>`
+  overrides the image.
+- Never use `@tsed/testcontainers-mongo/vitest/setup` as the `globalSetup`: it starts
+  `mongo:6.0.1`, two majors behind production. Keep that package only for its
+  `TestContainersMongo` helpers.
+- The container needs **Docker running** wherever those tests run — check with `docker info`;
+  without it the setup fails before any test starts.
 
 ## How TypeScript is compiled
 

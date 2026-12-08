@@ -12,13 +12,25 @@
     },
     "type": "module",
     "exports": {
-        "import": {
-            "types": "./dist/esm/index.d.mts",
-            "import": "./dist/esm/index.mjs"
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.mts",
+                "import": "./dist/esm/index.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.cts",
+                "require": "./dist/cjs/index.cjs"
+            }
         },
-        "require": {
-            "types": "./dist/cjs/index.d.cts",
-            "require": "./dist/cjs/index.cjs"
+        "./mongo-setup": {
+            "import": {
+                "types": "./dist/esm/mongo-setup.d.mts",
+                "import": "./dist/esm/mongo-setup.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/mongo-setup.d.cts",
+                "require": "./dist/cjs/mongo-setup.cjs"
+            }
         }
     },
     "main": "./dist/cjs/index.cjs",
@@ -39,6 +51,7 @@
         "@radoslavirha/config-eslint": "workspace:*",
         "@radoslavirha/config-tsdown": "workspace:*",
         "@radoslavirha/config-typescript": "workspace:*",
+        "@testcontainers/mongodb": "catalog:",
         "@vitest/coverage-v8": "catalog:",
         "eslint": "catalog:",
         "tsdown": "catalog:",
@@ -47,8 +60,14 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
+        "@testcontainers/mongodb": "catalog:",
         "@vitest/coverage-v8": "catalog:",
         "vitest": "catalog:"
+    },
+    "peerDependenciesMeta": {
+        "@testcontainers/mongodb": {
+            "optional": true
+        }
     },
     "engines": {
         "node": ">= 24",

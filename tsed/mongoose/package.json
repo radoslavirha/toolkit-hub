@@ -47,6 +47,7 @@
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
         "@radoslavirha/tsed-common": "workspace:*",
+        "@testcontainers/mongodb": "catalog:",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",
         "@tsed/mongoose": "catalog:tsed",

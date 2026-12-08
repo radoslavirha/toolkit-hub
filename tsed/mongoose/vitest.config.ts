@@ -3,7 +3,7 @@ import { defineConfig, mergeConfig } from 'vitest/config';
 
 export default defineConfig(mergeConfig(defaultConfig, {
     test: {
-        globalSetup: [import.meta.resolve('@tsed/testcontainers-mongo/vitest/setup')],
+        globalSetup: [import.meta.resolve('@radoslavirha/config-vitest/mongo-setup')],
         coverage: {
             exclude: [
                 'src/models/**',
