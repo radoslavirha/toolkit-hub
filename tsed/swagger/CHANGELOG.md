@@ -1,5 +1,16 @@
 # @radoslavirha/tsed-swagger
 
+## 9.1.24
+
+### Patch Changes
+
+- [#475](https://github.com/radoslavirha/toolkit-hub/pull/475) [`d60503c`](https://github.com/radoslavirha/toolkit-hub/commit/d60503c22d2de7195af9057a454b2bdb5ed9ad9a) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - Keep every document in the Swagger UI definition selector when `serverUrl` is set
+- Updated dependencies [[`7c9fbe5`](https://github.com/radoslavirha/toolkit-hub/commit/7c9fbe5558e1ba4522260e1926d5b2346eb0af9a), [`47b6923`](https://github.com/radoslavirha/toolkit-hub/commit/47b69233fdfca3756f2d1a29be8dc6007f029aa1)]:
+  - @radoslavirha/tsed-configuration@0.11.4
+  - @radoslavirha/tsed-platform@6.0.9
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-logger@0.8.1
+
 ## 9.1.23
 
 ### Patch Changes

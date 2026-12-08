@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-mongoose
 
+## 5.1.6
+
+### Patch Changes
+
+- [#478](https://github.com/radoslavirha/toolkit-hub/pull/478) [`c3aff56`](https://github.com/radoslavirha/toolkit-hub/commit/c3aff56415dc93f52ec5c57caef4b47b525dac8c) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Run the test suite against MongoDB 8.2 through the `@radoslavirha/config-vitest/mongo-setup` global setup instead of the `mongo:6.0.1` default of `@tsed/testcontainers-mongo`.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-common@0.7.4
+
 ## 5.1.5
 
 ### Patch Changes
