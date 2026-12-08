@@ -41,4 +41,33 @@ describe('SwaggerProvider', () => {
         expect(response.status).toStrictEqual(200);
         expect(response.body.servers).toStrictEqual([{ url: 'https://api.example.com/path' }]);
     });
+
+    it('Should keep every document in the Swagger UI definition selector when serverUrl is set', async () => {
+        const provider = new SwaggerProvider(CommonUtils.buildModelStrict(SwaggerConfig, {
+            title: 'My API',
+            version: '1.0.0',
+            description: 'Behind a path-prefix proxy',
+            serverUrl: 'https://api.example.com/path',
+            documents: [
+                CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v1', security: [] }),
+                CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v2', security: [] })
+            ],
+            swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, {})
+        }));
+
+        await PlatformTest.bootstrap(BaseServer, <ServerConfiguration>{
+            swagger: provider.config,
+            api: { service: 'My API', version: '1.0.0' }
+        })();
+        const request = SuperTest(PlatformTest.callback());
+
+        const response = await request.get('/v1/docs/');
+        const initialOptions = JSON.parse(/const initialOptions = (.*);/.exec(response.text)![1]);
+
+        expect(response.status).toStrictEqual(200);
+        expect(initialOptions.urls).toStrictEqual([
+            { name: 'v1', url: 'https://api.example.com/path/v1/docs/swagger.json' },
+            { name: 'v2', url: 'https://api.example.com/path/v2/docs/swagger.json' }
+        ]);
+    });
 });
