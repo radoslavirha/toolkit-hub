@@ -358,6 +358,18 @@ describe('ConfigDocs', () => {
         expect(md).toContain('| [`store`](#store) | yes | Object store of this service. |');
     });
 
+    it('keeps a member\'s description when a later intersection member has none', () => {
+        const toggle = z.union([
+            z.object({ enabled: z.literal(true), url: z.string() }),
+            z.object({ enabled: z.literal(false).optional() })
+        ]);
+        const md = render(z.object({
+            mongodb: toggle.and(z.object({ enabled: z.literal(true).describe('Must be `true`.') }))
+        }));
+
+        expect(md).toContain('| `mongodb.enabled` | `true` | yes |  | Must be `true`. |');
+    });
+
     it('throws when an intersection can never be satisfied', () => {
         const schema = z.object({ enabled: z.literal(true) }).and(z.object({ enabled: z.literal(false) }));
 
