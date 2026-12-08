@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-configuration
 
+## 0.11.4
+
+### Patch Changes
+
+- [#471](https://github.com/radoslavirha/toolkit-hub/pull/471) [`7c9fbe5`](https://github.com/radoslavirha/toolkit-hub/commit/7c9fbe5558e1ba4522260e1926d5b2346eb0af9a) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs keeps an intersection member's description when a later member has none.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-common@0.7.4
+
 ## 0.11.3
 
 ### Patch Changes

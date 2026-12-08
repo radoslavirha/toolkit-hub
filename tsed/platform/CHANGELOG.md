@@ -1,5 +1,15 @@
 # @radoslavirha/tsed-platform
 
+## 6.0.9
+
+### Patch Changes
+
+- [#476](https://github.com/radoslavirha/toolkit-hub/pull/476) [`47b6923`](https://github.com/radoslavirha/toolkit-hub/commit/47b69233fdfca3756f2d1a29be8dc6007f029aa1) Thanks [@radoslavirha](https://github.com/radoslavirha)! - `TsEDLoggerBridge` no longer emits Ts.ED's own debug and trace lines (scope `TSED`), whatever the app logger's level. `@tsed/mongoose` logs the MongoDB connection options, password included, at debug.
+- Updated dependencies [[`7c9fbe5`](https://github.com/radoslavirha/toolkit-hub/commit/7c9fbe5558e1ba4522260e1926d5b2346eb0af9a)]:
+  - @radoslavirha/tsed-configuration@0.11.4
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-logger@0.8.1
+
 ## 6.0.8
 
 ### Patch Changes
