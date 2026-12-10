@@ -44,7 +44,7 @@
     {
       "name": "knowledge-base-links",
       "description": "Agent guidance for @radoslavirha/knowledge-base-links - markdown link parsing and resolution",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "source": "./packages/knowledge-base-links"
     },
     {
