@@ -45,6 +45,10 @@ marketplace:
       description: Agent guidance for @radoslavirha/config-vitest - test config and coverage
       source: ./config/config-vitest
 
+    - name: knowledge-base-links
+      description: Agent guidance for @radoslavirha/knowledge-base-links - markdown link parsing and resolution
+      source: ./packages/knowledge-base-links
+
     - name: logger
       description: Agent guidance for @radoslavirha/logger - scoped structured logging
       source: ./packages/logger

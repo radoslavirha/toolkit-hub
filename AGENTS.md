@@ -29,6 +29,7 @@ tags: [agent-guidance, tsed, mongodb]
 |---------|---------|-------------|
 | [@radoslavirha/utils](packages/utils/) | Common utility methods | **Always** - When you need common operations (don't reinvent the wheel) for e.g. numeric, string, object operations and more |
 | [@radoslavirha/types](packages/types/) | TypeScript utility types (`Dictionary`, `EnumDictionary`, `NullableProperty`, `FullPartial`) | When you need common reusable types or to avoid lodash type imports |
+| [@radoslavirha/knowledge-base-links](packages/knowledge-base-links/) | Link parsing and resolution for knowledge-base markdown | When code reads or rewrites links between knowledge-base documents |
 | [@radoslavirha/logger](packages/logger/) | OTEL-compliant Winston logger (zero dependencies on Ts.ED) | When you need structured JSON logging outside of Ts.ED, or as the core logger in any Node.js package |
 | [@radoslavirha/redaction](packages/redaction/) | Pre-compiled, config-driven redaction of sensitive fields | When a package logs payloads, headers or query strings — redact **before** calling the logger |
 

@@ -80,6 +80,7 @@ Configs:
 
 | Package | Purpose | Key Exports | When to Use |
 |---------|---------|-------------|-------------|
+| [@radoslavirha/knowledge-base-links](packages/knowledge-base-links/) | Knowledge-base markdown links | `LinkParser`, `LinkClassifier`, `LinkResolver` | Reading or rewriting links between knowledge-base documents |
 | [@radoslavirha/logger](packages/logger/) | OTEL-compliant structured logger | `Logger`, `LogLevel`, `LoggerOptions` | Structured JSON logging outside of Ts.ED, or as the core logger in any Node.js package |
 | [@radoslavirha/types](packages/types/) | TypeScript utility types | `EnumDictionary`, `FullPartial` | Type-safe enum mappings, deep partials |
 | [@radoslavirha/utils](packages/utils/) | Common utility functions | `CommonUtils`, `ObjectUtils`, `NumberUtils`, `GeoUtils`, `DefaultsUtil` | Lodash wrappers + specialized utilities |

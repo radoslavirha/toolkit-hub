@@ -19,6 +19,11 @@
   - any-glob-to-any-file:
     - 'config/config-vitest/*'
 
+'@radoslavirha/knowledge-base-links':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/knowledge-base-links/*'
+
 '@radoslavirha/logger':
 - changed-files:
   - any-glob-to-any-file:

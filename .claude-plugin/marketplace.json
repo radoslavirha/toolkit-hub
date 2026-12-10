@@ -42,6 +42,12 @@
       "source": "./config/config-vitest"
     },
     {
+      "name": "knowledge-base-links",
+      "description": "Agent guidance for @radoslavirha/knowledge-base-links - markdown link parsing and resolution",
+      "version": "0.0.0",
+      "source": "./packages/knowledge-base-links"
+    },
+    {
       "name": "logger",
       "description": "Agent guidance for @radoslavirha/logger - scoped structured logging",
       "version": "0.4.12",
