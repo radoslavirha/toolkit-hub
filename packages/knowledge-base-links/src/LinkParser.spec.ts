@@ -4,6 +4,8 @@ import { LinkParser } from './LinkParser.js';
 const urls = (markdown: string): string[] => LinkParser.links(markdown).map(({ url }) => url);
 const written = (markdown: string): string[] =>
     LinkParser.links(markdown).map(({ start, end }) => markdown.slice(start!, end!));
+const destinations = (markdown: string): (string | null)[] =>
+    LinkParser.links(markdown).map(({ destination }) => destination && markdown.slice(destination.start, destination.end));
 
 describe('LinkParser', () => {
     describe('parse', () => {
@@ -17,8 +19,8 @@ describe('LinkParser', () => {
     describe('links', () => {
         it('lists links and definitions with their offsets, in document order', () => {
             expect(LinkParser.links('See [a](a.md "t").\n\n[r]: b.md')).toStrictEqual([
-                { type: 'link', url: 'a.md', start: 4, end: 17 },
-                { type: 'definition', url: 'b.md', start: 20, end: 29 }
+                { type: 'link', url: 'a.md', start: 4, end: 17, destination: { start: 8, end: 12 } },
+                { type: 'definition', url: 'b.md', start: 20, end: 29, destination: { start: 25, end: 29 } }
             ]);
         });
 
@@ -35,8 +37,35 @@ describe('LinkParser', () => {
 
         it('gives no offsets to an autolink the parser gives no position', () => {
             expect(LinkParser.links('[https://example.com/e')).toStrictEqual([
-                { type: 'link', url: 'https://example.com/e', start: null, end: null }
+                { type: 'link', url: 'https://example.com/e', start: null, end: null, destination: null }
             ]);
+        });
+
+        it('gives where the destination of a link and of a definition is written', () => {
+            expect(destinations('[a](a.md "t")\n\n[r]: b.md')).toStrictEqual(['a.md', 'b.md']);
+        });
+
+        it('leaves the angle brackets out of a destination', () => {
+            expect(destinations('[a](<a b.md>)')).toStrictEqual(['a b.md']);
+        });
+
+        it('gives the destination as typed, while the url is decoded', () => {
+            const markdown = String.raw`[a](a%20b\).md)`;
+
+            expect(destinations(markdown)).toStrictEqual([String.raw`a%20b\).md`]);
+            expect(urls(markdown)).toStrictEqual(['a%20b).md']);
+        });
+
+        it('gives no destination to an empty one', () => {
+            expect(destinations('[a]() [b](<>)')).toStrictEqual([null, null]);
+        });
+
+        it('gives no destination to an autolink, bracketed or bare', () => {
+            expect(destinations('<https://example.com/a> and https://example.com/b')).toStrictEqual([null, null]);
+        });
+
+        it('shifts the destination past a byte order mark', () => {
+            expect(destinations('\uFEFF[a](a.md)\r\n\r\n[r]: b.md')).toStrictEqual(['a.md', 'b.md']);
         });
 
         it('lists no image, inline or by reference', () => {
