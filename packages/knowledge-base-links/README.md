@@ -36,6 +36,8 @@ export const target = LinkResolver.resolve('../b.md#why', source);
 
 - Pass the markdown without its frontmatter. Offsets span the whole node, link text included,
   and are `null` for the rare bare autolink the parser gives no position.
+- `destination` spans only the destination as typed (`url` is decoded), without angle brackets,
+  so it can be replaced in place. It is `null` for an empty destination and for autolinks.
 - `resolve` returns `null` for a URL that names no other document, such as `#heading`.
 - `/x` starts at the content root; in a document under `<mirrorRoot><repo>/` it starts at that
   folder, and a relative link that leaves it is `outside-mirror`.
