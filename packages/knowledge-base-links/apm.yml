@@ -1,0 +1,6 @@
+name: knowledge-base-links
+version: 0.0.0
+description: Agent guidance for @radoslavirha/knowledge-base-links - markdown link parsing and resolution
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill
