@@ -144,7 +144,36 @@ export class Logger extends BaseLogger<LoggerMetadata> {
      */
     private static responseBody($ctx: PlatformContext, status: number): unknown {
         // A handler that threw never set $ctx.data; the error body Ts.ED sent is on the response.
-        return CommonUtils.isUndefined($ctx.data) && status >= 400 ? $ctx.response.data : Logger.serializeResponse($ctx);
+        return CommonUtils.isUndefined($ctx.data) && status >= 400 ? Logger.stripQueryString($ctx.response.data, $ctx.request.url) : Logger.serializeResponse($ctx);
+    }
+
+    /**
+     * Ts.ED error messages embed `request.url` (e.g. `ResourceNotFound`), query string included.
+     * Replace it with the path alone so the `query` redaction options cannot be bypassed.
+     */
+    private static stripQueryString(body: unknown, url: string): unknown {
+        const [path] = url.split('?') as [string];
+
+        if (path === url) {
+            return body;
+        }
+
+        if (StringUtils.isString(body)) {
+            return (body as string).split(url).join(path);
+        }
+
+        if (CommonUtils.isNil(body) || typeof body !== 'object') {
+            return body;
+        }
+
+        try {
+            const escape = (value: string): string => JSON.stringify(value).slice(1, -1);
+            const text = JSON.stringify(body).split(escape(url)).join(escape(path));
+
+            return JSON.parse(text) as unknown;
+        } catch {
+            return body;
+        }
     }
 
     private static serializeResponse($ctx: PlatformContext): unknown {

@@ -420,6 +420,20 @@ describe('Logger (integration)', () => {
             expect(responsePayload['status']).toBe('***');
             expect(responsePayload['enabled']).toBe(true);
         });
+
+        it('does not leak a redacted query value through the 404 of an unknown route', async () => {
+            const response = await request
+                .get('/test/unknown')
+                .query({ token: 's3cret-token' });
+
+            expect(response.status).toBe(404);
+
+            const logs = parseLogs(stderrSpy);
+            const entry = logs.find((l: unknown) => (l as Record<string, unknown>)?.['message'] === 'Request failed') as Record<string, unknown>;
+
+            expect(JSON.parse(String(entry['query']))).toEqual({ token: '***' });
+            expect(JSON.stringify(entry)).not.toContain('s3cret-token');
+        });
     });
 
     describe('with request logging disabled', () => {
