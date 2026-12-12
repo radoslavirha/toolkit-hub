@@ -192,11 +192,23 @@ describe('ConfigDocs', () => {
         expect(md).toContain('| `polling.intervalMs` | number |  | `1000` |  |');
     });
 
-    it('fills a required toggle in the minimal example with true, matching the keys it lists', () => {
+    it('marks a toggle optional when its false variant leaves it out', () => {
         const md = render(z.object({
             mongodb: z.union([
                 z.object({ enabled: z.literal(true), url: z.string() }),
                 z.object({ enabled: z.literal(false).optional(), url: z.string().optional() })
+            ])
+        }));
+
+        expect(md).toContain('| `mongodb.enabled` | boolean |  |  | Set to `false` to disable.');
+        expect(md).toContain('| `mongodb.url` | string | yes |');
+    });
+
+    it('fills a required toggle in the minimal example with true, matching the keys it lists', () => {
+        const md = render(z.object({
+            mongodb: z.union([
+                z.object({ enabled: z.literal(true), url: z.string() }),
+                z.object({ enabled: z.literal(false), url: z.string().optional() })
             ])
         }));
 
