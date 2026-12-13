@@ -1,5 +1,12 @@
 # @radoslavirha/tsed-platform
 
+## 6.0.11
+
+### Patch Changes
+
+- Updated dependencies [[`39d1e11`](https://github.com/radoslavirha/toolkit-hub/commit/39d1e11b9ade5f5274e8cfe2cf6dcfb0ad6c4037)]:
+  - @radoslavirha/tsed-configuration@0.11.5
+
 ## 6.0.10
 
 ### Patch Changes
