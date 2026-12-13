@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.2
+
+### Patch Changes
+
+- [#485](https://github.com/radoslavirha/toolkit-hub/pull/485) [`7da022e`](https://github.com/radoslavirha/toolkit-hub/commit/7da022e3f00a620bd16b1e165db3e7e9083f17c5) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - Stop the logged error response body from leaking the request query string (e.g. the `ResourceNotFound` message of an unknown route), which bypassed the `query` redaction options.
+
 ## 0.8.1
 
 ### Patch Changes
