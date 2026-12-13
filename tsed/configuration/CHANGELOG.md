@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-configuration
 
+## 0.11.5
+
+### Patch Changes
+
+- [#460](https://github.com/radoslavirha/toolkit-hub/pull/460) [`39d1e11`](https://github.com/radoslavirha/toolkit-hub/commit/39d1e11b9ade5f5274e8cfe2cf6dcfb0ad6c4037) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - ConfigDocs no longer marks an `enabled` toggle as required when its `false` variant leaves it optional.
+
 ## 0.11.4
 
 ### Patch Changes
