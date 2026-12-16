@@ -62,13 +62,13 @@
     {
       "name": "tsed-logger",
       "description": "Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes",
-      "version": "0.8.2",
+      "version": "0.8.3",
       "source": "./tsed/logger"
     },
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.1.26",
+      "version": "9.1.27",
       "source": "./tsed/swagger"
     },
     {
@@ -80,25 +80,25 @@
     {
       "name": "tsed-common",
       "description": "Agent guidance for @radoslavirha/tsed-common - models, serialization, validation",
-      "version": "0.7.4",
+      "version": "0.7.5",
       "source": "./tsed/common"
     },
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.11.5",
+      "version": "0.11.6",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "6.0.11",
+      "version": "6.0.12",
       "source": "./tsed/platform"
     },
     {
       "name": "tsed-mongoose",
       "description": "Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern",
-      "version": "5.1.6",
+      "version": "5.1.7",
       "source": "./tsed/mongoose"
     },
     {

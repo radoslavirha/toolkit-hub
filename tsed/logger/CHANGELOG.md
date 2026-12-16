@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.3
+
+### Patch Changes
+
+- [#488](https://github.com/radoslavirha/toolkit-hub/pull/488) [`38bbd2d`](https://github.com/radoslavirha/toolkit-hub/commit/38bbd2d680f2fe2139f2b6f09d5adde3b025fe6d) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Update Ts.ED to 8.53.0.
+
 ## 0.8.2
 
 ### Patch Changes
