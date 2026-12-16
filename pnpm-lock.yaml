@@ -90,17 +90,17 @@ catalogs:
       version: 2.8.6
   tsed:
     '@tsed/ajv':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/core':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/di':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/json-mapper':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/logger':
       specifier: 8.0.7
       version: 8.0.7
@@ -108,35 +108,35 @@ catalogs:
       specifier: 8.0.7
       version: 8.0.7
     '@tsed/mongoose':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/openspec':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/platform-express':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/platform-http':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/platform-log-request':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/platform-params':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/platform-views':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/schema':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/swagger':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     '@tsed/testcontainers-mongo':
-      specifier: 8.46.2
-      version: 8.46.2
+      specifier: 8.53.0
+      version: 8.53.0
     ajv:
       specifier: 8.20.0
       version: 8.20.0
@@ -478,13 +478,13 @@ importers:
         version: link:../../config/config-vitest
       '@tsed/core':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/json-mapper':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/supertest':
         specifier: 'catalog:'
         version: 7.2.1
@@ -539,16 +539,16 @@ importers:
         version: link:../../config/config-vitest
       '@tsed/core':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/di':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/json-mapper':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
@@ -603,25 +603,25 @@ importers:
         version: link:../../config/config-vitest
       '@tsed/core':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/di':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/json-mapper':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/platform-express':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))(@tsed/platform-views@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(body-parser@2.4.0)(express@5.3.0)(multer@2.5.0)
+        version: 8.53.0(7e4b2230c93b6c636337b348e2a16652)
       '@tsed/platform-http':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+        version: 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
       '@tsed/platform-params':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/body-parser':
         specifier: catalog:express
         version: 1.19.6
@@ -688,22 +688,22 @@ importers:
         version: 12.2.1
       '@tsed/core':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/di':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/mongoose':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/ajv@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0))(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(mongoose@9.12.0)
+        version: 8.53.0(@tsed/ajv@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0))(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/logger@8.0.7)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(mongoose@9.12.0)
       '@tsed/platform-http':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+        version: 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@tsed/testcontainers-mongo':
         specifier: catalog:tsed
-        version: 8.46.2(@testcontainers/mongodb@12.2.1)(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))(mongodb@7.8.0)(testcontainers@12.2.1)
+        version: 8.53.0(@testcontainers/mongodb@12.2.1)(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(mongodb@7.8.0)(testcontainers@12.2.1)
       '@vitest/coverage-v8':
         specifier: 'catalog:'
         version: 5.1.0(vitest@5.1.0)
@@ -776,28 +776,28 @@ importers:
         version: link:../logger
       '@tsed/ajv':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)
       '@tsed/core':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/di':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/platform-express':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))(@tsed/platform-views@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(body-parser@2.4.0)(express@5.3.0)(multer@2.5.0)
+        version: 8.53.0(7e4b2230c93b6c636337b348e2a16652)
       '@tsed/platform-http':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+        version: 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
       '@tsed/platform-log-request':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/platform-middlewares@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/platform-params@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))
       '@tsed/platform-params':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/body-parser':
         specifier: catalog:express
         version: 1.19.6
@@ -867,28 +867,28 @@ importers:
         version: link:../platform
       '@tsed/di':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/json-mapper':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/openspec':
         specifier: catalog:tsed
-        version: 8.46.2
+        version: 8.53.0
       '@tsed/platform-http':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+        version: 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
       '@tsed/platform-params':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/platform-views':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/schema':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+        version: 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@tsed/swagger':
         specifier: catalog:tsed
-        version: 8.46.2(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))
+        version: 8.53.0(@tsed/hooks@8.53.0)(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(@tsed/platform-router@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))
       '@types/html-minifier-terser':
         specifier: 7.0.2
         version: 7.0.2
@@ -1443,8 +1443,8 @@ packages:
   '@testcontainers/mongodb@12.2.1':
     resolution: {integrity: sha512-63fM+g33Bi8jyeVZFHVUxbu5SyGOEnUhK5IMjSfovzKvK8XhgxrYAqEHd14IkiObjrjN36EeMbZvXNQM9mOvvg==}
 
-  '@tsed/ajv@8.46.2':
-    resolution: {integrity: sha512-fYGcbk7SFdqVL8OFAbGs4evQRrhepUVY/zR37JQj1jYPmTs9yfRgNI6nufQtNspT1G2qAKo3C1mJybCYDpc34g==}
+  '@tsed/ajv@8.53.0':
+    resolution: {integrity: sha512-nsLH8wZ2PXIo4Lmxu/WyfjLDFLNfW0y9ONl6wXTAbWdlW1q2MMM9/Cy4jUsazoVhiRE/mR6bEOH2aEVk2nStrw==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
@@ -1453,11 +1453,16 @@ packages:
       ajv: '>=8.9.0'
       ajv-errors: '>=3.0.0'
 
-  '@tsed/core@8.46.2':
-    resolution: {integrity: sha512-EleGSlWxBNC/cMdmQ1K1RDWAzhL+eD/rhkFx4kS8q0i7zs/PtUo8UI6OUnLg5U1jwHUwXLFLc2CJ6SZO4J9hKQ==}
+  '@tsed/core@8.53.0':
+    resolution: {integrity: sha512-CmJzJ9fvCEpChS7ri/d3k/kIUWGeQHy59ex+eq9Suq1CDA5rZqLjXJygyaoltURfGIk+k+cwfFmNZK7ZnLxr+g==}
+    peerDependencies:
+      rxjs: '>=7'
+    peerDependenciesMeta:
+      rxjs:
+        optional: true
 
-  '@tsed/di@8.46.2':
-    resolution: {integrity: sha512-/c1DXilE5Gysmte9Y9VzqnNKAypaNp+veeX7+DIQ3dAJ4DD32LXHJhlpaXlHdj2ZYoK89P79dRa/AbIK+5vWDg==}
+  '@tsed/di@8.53.0':
+    resolution: {integrity: sha512-a+4YTl6q/1K5d32R3fBmEVjVQFAmYkg6cdqAEjgPTKYAf4Wa+eBEwD5BrKZxQZv4mLDK6JynafS4MOX8gcK5CA==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/hooks': '>=8.0.0'
@@ -1466,16 +1471,16 @@ packages:
   '@tsed/engines@8.44.0':
     resolution: {integrity: sha512-2aM9IQn6AjpabXLr4i+Bpps8lbecvs32tPpEd6cOVEus/Sd7R1DY3Kq6DpRg3+kTlI+649FaU0Bigvy90HWtjQ==}
 
-  '@tsed/exceptions@8.46.2':
-    resolution: {integrity: sha512-Pq5p+DJdE/xSYCptvGbj2RwK1QGyhz6A27NMBiGZYMrkOPxzsdD8UVR3NuoZeqhBRYCMUVoBiQ87tBl1dUj4RQ==}
+  '@tsed/exceptions@8.53.0':
+    resolution: {integrity: sha512-41aATrXFL6a1W+pYMFoPnVEtnPkNsSS67qX1Yp3V8Uz+0e2Jzbw7SCx7q6YLYTf9DIg5a694MM2T3Z5UgI1xDQ==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
 
-  '@tsed/hooks@8.46.2':
-    resolution: {integrity: sha512-11WzdQB8K/9hm4c3pohxbLsgCb5n4Aj8fDYbUwTmLvOEAqh3TAHd0NZgkhq+2V+z0OkW8MiiDZ//80IhLnHt3g==}
+  '@tsed/hooks@8.53.0':
+    resolution: {integrity: sha512-4RgQjJY1eMRmyGo0p70X6xB82N2RhRkIoJkXugq0krb1sJzk+hS9cJgK51TFZPnOaoeRjOSTiBLZlgSkZVVKqA==}
 
-  '@tsed/json-mapper@8.46.2':
-    resolution: {integrity: sha512-TYygPRlHyFd0S0/aZxpEnuUua/c3u5O1OCLDO7pasMHEJE6xcANDjY/cYis2TaaDjq+7Nc44ps3q0poSfnebTQ==}
+  '@tsed/json-mapper@8.53.0':
+    resolution: {integrity: sha512-iq6U1PSYPnO+AKwZkwwoVyXtvSusU6s6vHmQWootnmOVTue4tnrAj8Uot8uuc0rgRq511NwcXMjzLKAw8FLS2g==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
@@ -1493,8 +1498,8 @@ packages:
   '@tsed/logger@8.0.7':
     resolution: {integrity: sha512-uPQ2amykSHRki/AZUWyGFT783V8zytjBC345+EdwotpCdRet7ffy0MAMAcY8SH7KjGmeqE8AAERxXyMRH6YxBQ==}
 
-  '@tsed/mongoose@8.46.2':
-    resolution: {integrity: sha512-QtWvSXf93Dyp7P07+unBh1g7nvRa1T/AmWjFIQ49YpOGtiyNMWGPIxUAc1SXgEvg4utm24zFPPh3OJ3/c7sHiQ==}
+  '@tsed/mongoose@8.53.0':
+    resolution: {integrity: sha512-kouiiVoxGQdafHEbr2WJZ+0oue+OGc/d1tO6q0WG/ob9rP5EdWiQQgcuA8e3/SIQmo5sD4pHznOmX/hXxyiUoA==}
     peerDependencies:
       '@tsed/ajv': '>=8.0.0'
       '@tsed/core': '>=8.0.0'
@@ -1504,22 +1509,26 @@ packages:
       '@tsed/schema': '>=8.0.0'
       mongoose: '>=6.0.0'
 
-  '@tsed/normalize-path@8.46.2':
-    resolution: {integrity: sha512-DU93Qpsi9Qz2ErKsTGskEcyDp2P6jWYh45KU8oy2eGunqqAgSWdT0wsRXC/MhndJljOJKC9EJZIF2XCI9Btnzw==}
+  '@tsed/normalize-path@8.53.0':
+    resolution: {integrity: sha512-V3Itq4CKvXrYfHuOb+7Hpye7Puz33zx2atKMoOw6/KgZsHHuGnLCcD/Uaj/+7XABaqy6VLFUWDmnZZW8Wunh/Q==}
 
-  '@tsed/openapi-utils@8.46.2':
-    resolution: {integrity: sha512-EkQa+WKsfIwkZU6uWWJflXHmvEF+tFYYoxHNm3POlQN/19jo/6UJMP8JS8l44WYe4P+tt0ppR2EkEzwYw6xUug==}
+  '@tsed/openapi-utils@8.53.0':
+    resolution: {integrity: sha512-do6edm8NIOzYU9RQBCwNqEjnSHAHcMdjdCp9RM/EIY7t/GU46uQkPjCIk/ixJlAv6zNr50QnT/uz2yoH/Tolmw==}
     peerDependencies:
+      '@tsed/hooks': '>=8.0.0'
+      '@tsed/normalize-path': '>=8.0.0'
       '@tsed/platform-http': '>=8.0.0'
+      '@tsed/platform-router': '>=8.0.0'
 
-  '@tsed/openspec@8.46.2':
-    resolution: {integrity: sha512-n54pPIxE2Obfk/naKiJXKLWASYKAedYhHfL2dHQXco3w1jRKvVRyiPDXfmdlaIM2SgPhXofs7LTSapxVYfnvrQ==}
+  '@tsed/openspec@8.53.0':
+    resolution: {integrity: sha512-cEkIj1J3dhF0JW6ZCF/0TTB+1RKmA9dEG2RDIcvwLYpdIKyyUpHxTaHpvJ/uoixy1YDnvCflTq8x47qeuLOqMQ==}
 
-  '@tsed/platform-accept-mimes@8.46.2':
-    resolution: {integrity: sha512-DoZTru/CBk2nQvzoSZJVqBKLDUfPnERn3CddBfcbUqp1BFlwMzMN9pYX8DQzQSVNpvufVSD+TcACK8RuyDvwYw==}
+  '@tsed/platform-accept-mimes@8.53.0':
+    resolution: {integrity: sha512-7XwlRYrGDXuNGsi6k8DuBw6SJi88jCgM2+vPAIowGulOWBYH1rQegDwx4yhxv2dTL38udkcrrbM091hK0KT4xg==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
+      '@tsed/exceptions': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
     peerDependenciesMeta:
       '@tsed/core':
@@ -1529,23 +1538,26 @@ packages:
       '@tsed/schema':
         optional: true
 
-  '@tsed/platform-exceptions@8.46.2':
-    resolution: {integrity: sha512-AXDj8GyXN7+flKzdImQBtR0NNcBuhKIkNKNYl+eXPM+cCcBO361wYYAhMnT2mrI6J+uigDnO1beMOxtu5yd/hQ==}
+  '@tsed/platform-exceptions@8.53.0':
+    resolution: {integrity: sha512-RV1fEztvAsaP/gtoIZkgXxUGCeX5KGcUpCqvdbG54zMzUi6yAB3rZpwh8TdMHw5RRTmuoqrTn504FZUIgEbZfw==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
       '@tsed/exceptions': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
 
-  '@tsed/platform-express@8.46.2':
-    resolution: {integrity: sha512-ESy3hS5vkCKaEmIbLdealvbvkbSlSnVYkhiOt6n3TbnZg6FKNIfLJLKQKN/0eCXflbR+neOoyONWRKyPAU43Rw==}
+  '@tsed/platform-express@8.53.0':
+    resolution: {integrity: sha512-jijFuZe1PKoKhojbLqXmBo84+bRM4JN/OoIRX2mLmf0rru0XSf3hdrzgLyHVqvuayKTZFWa8k/XNUbJoWILbrg==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
       '@tsed/json-mapper': '>=8.0.0'
       '@tsed/logger': '>=8.0.0'
       '@tsed/openspec': '>=8.0.0'
+      '@tsed/platform-exceptions': '>=8.0.0'
       '@tsed/platform-http': '>=8.0.0'
+      '@tsed/platform-multer': '>=8.0.0'
+      '@tsed/platform-router': '>=8.0.0'
       '@tsed/platform-views': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
       body-parser: '>=1.19.0'
@@ -1555,23 +1567,25 @@ packages:
       '@tsed/platform-views':
         optional: true
 
-  '@tsed/platform-http@8.46.2':
-    resolution: {integrity: sha512-yPtmDKEv/VtQ5Hl6P6LjwiTQHR/PH4thctgxj3FiP3xooQJwZgXrRx40u8piljKduHAEcv5NvpZDc7zU1goKJg==}
+  '@tsed/platform-http@8.53.0':
+    resolution: {integrity: sha512-hspqIW87N/9F2/EiqrIHeL1ucmSHwx2TZBltp8WnA8xi0Uf8dRTl9eUuPJXWredp7SF2DSRT8hF47GxaNID0PA==}
     peerDependencies:
       '@tsed/logger': '>=8.0.0'
 
-  '@tsed/platform-log-request@8.46.2':
-    resolution: {integrity: sha512-fO8ceBCdjRNY0KZ3bfShyB6QWKQUltrKE1Gla5gmpsyp/d5vAl6xfBPpJXJfvDhoDPwzTfukKF2Dbx/OdkSxXg==}
+  '@tsed/platform-log-request@8.53.0':
+    resolution: {integrity: sha512-GYYRsSXZr3YlL5bpYt0C9zf55WGlpIALyMoPpAU0n0IR9lBalFTDZtKwsGIteK1ZjwhKlRBGWerfE590WQkYHA==}
     peerDependencies:
+      '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
       '@tsed/platform-middlewares': '>=8.0.0'
       '@tsed/platform-params': '>=8.0.0'
 
-  '@tsed/platform-middlewares@8.46.2':
-    resolution: {integrity: sha512-SxInNWYrEg1qI9sXyCq81QNglDZ3SrDZ6lymDjOhrz+weUMIJpW0JG7aRYTTvNLlvjraekfN6GbGhrDI169hNQ==}
+  '@tsed/platform-middlewares@8.53.0':
+    resolution: {integrity: sha512-sYCAwAiButXNAsjBnVqBwktaCbI3qv3GCd06xribfFJWUMAJW78EQEp8cONnVlzSrST+gEC1DA9p+RfmbIj+PA==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
+      '@tsed/hooks': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
     peerDependenciesMeta:
       '@tsed/core':
@@ -1581,20 +1595,28 @@ packages:
       '@tsed/schema':
         optional: true
 
-  '@tsed/platform-multer@8.46.2':
-    resolution: {integrity: sha512-p5Jyh1Rv+EyMHx3Z37GXF02Z3dW0wffvLA9909i/g1BDGPmIR7hcCyq+YlizAX+8zr/lmqm1ChZisdm5r8yhjQ==}
+  '@tsed/platform-multer@8.53.0':
+    resolution: {integrity: sha512-mlTsKvqlE6/pac5pTZF26uIbU5Bl3vspzXMTfVuIyLJMPxShQnm/q8j19nY0HQGJFw1C3qvGxzHsq1fokJXqlw==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
+      '@tsed/exceptions': '>=8.0.0'
       '@tsed/json-mapper': '>=8.0.0'
       '@tsed/logger': '>=8.0.0'
       '@tsed/openspec': '>=8.0.0'
       '@tsed/platform-middlewares': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
       '@types/multer': '>=2.0.0'
+      fastify-plugin: '>=5'
+      koa: '>=2.13.0'
+    peerDependenciesMeta:
+      fastify-plugin:
+        optional: true
+      koa:
+        optional: true
 
-  '@tsed/platform-params@8.46.2':
-    resolution: {integrity: sha512-f923KA7Qbma/WtCKbjKJ9R8xwzlZpF4tQIaMzXmTX9DgnOloWIokqCB+g5iEfRbleYV3qrHWLMQwS8Bt86L9Ag==}
+  '@tsed/platform-params@8.53.0':
+    resolution: {integrity: sha512-6Eizvlrw98DoE9apXbPZoTvX/RcfL0VBBr2yf5KQ6k7NJsCqQ1eWJ1mNLOeeRrVlcUAGPDoXi7DtqicEYnYX7Q==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
@@ -1602,8 +1624,8 @@ packages:
       '@tsed/json-mapper': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
 
-  '@tsed/platform-response-filter@8.46.2':
-    resolution: {integrity: sha512-TmK+JRFswEq7CjG/m3TIsqWiMC++TcO9nP3bfu0cagiUQwY2fh0usOsKb1iK+O5PhzY2uNGECiiYdahjVECbZg==}
+  '@tsed/platform-response-filter@8.53.0':
+    resolution: {integrity: sha512-HvO4DY55cRRRoEbt5CWwNENQ+r0qtNgfR/rHIP+YD0kkUwD6mIymK6J2c1WIzYLSeYhjiS6tJwEORnPmYsDUTw==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
@@ -1611,39 +1633,42 @@ packages:
       '@tsed/json-mapper': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
 
-  '@tsed/platform-router@8.46.2':
-    resolution: {integrity: sha512-ufi1SZ2b8pbvLnOfUNXc/BYq2by7hmtr940tpM8ylaAWa4Rboj0UcQmMR58DVst0jvaUo5ZrFahRmrcWTQgE/Q==}
+  '@tsed/platform-router@8.53.0':
+    resolution: {integrity: sha512-usWdOJWIK4R67Z8GtsqPk1zXEt6g4Xmgn5AhO9eiZi19t96IMMzmvuQ/p4w1k9fcbSZb7awiBA5EdwhSsF8rXg==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
       '@tsed/exceptions': '>=8.0.0'
+      '@tsed/hooks': '>=8.0.0'
       '@tsed/json-mapper': '>=8.0.0'
       '@tsed/platform-params': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
 
-  '@tsed/platform-views@8.46.2':
-    resolution: {integrity: sha512-6pp4tHS0pmfdXuAcuFGu4z+PNtmlbCn1039t0FswPc+M6VI5wJfcP7r0HjATNsGgfGx2JOv60rrFmTOMKbL0iQ==}
+  '@tsed/platform-views@8.53.0':
+    resolution: {integrity: sha512-osmAvuMXroQQpVPRfmhNwQNxqqV7W0iheYTrxMD02nAOUNU7KFcVRWjeF2cUJhK1VOJRbnpG5TA4G2bvK1WsMQ==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/di': '>=8.0.0'
       '@tsed/engines': '>=8.0.0'
       '@tsed/exceptions': '>=8.0.0'
+      '@tsed/hooks': '>=8.0.0'
       '@tsed/schema': '>=8.0.0'
 
-  '@tsed/schema@8.46.2':
-    resolution: {integrity: sha512-lbqIeiZUJr9mRCGkDrpwRFaU+FyR8e708oXWvsZkQMocnGcwAVI48sdCjOKDYb8NYrYze+sd2VFUM+FRKDe2Fw==}
+  '@tsed/schema@8.53.0':
+    resolution: {integrity: sha512-tD3CFAWK+p1gXYBlAtvxHJvK1kzyXTrJdr6SxsNQ3wwaPwZkaAuMbAdpapObAt5B7/k7W6/et8jC/fi//8DYkw==}
     peerDependencies:
       '@tsed/core': '>=8.0.0'
       '@tsed/hooks': '>=8.0.0'
       '@tsed/openspec': '>=8.0.0'
 
-  '@tsed/swagger@8.46.2':
-    resolution: {integrity: sha512-3AxI6HVM2AzG46Tvy33jDfiyswgI+qu83XwBiJLl8LnctmL56bzBdXFygrr2KISTPn1DhZmq6Lk1wo5Um/w39A==}
+  '@tsed/swagger@8.53.0':
+    resolution: {integrity: sha512-cr780uGC0XalgZf517IqgW6jp0UCoCLFLloGZbtbD3zwVJWjB8qv6eBeQhXrj/wyXlvlCSiV0bUzN/L8PJMSZw==}
     peerDependencies:
       '@tsed/platform-http': '>=8.0.0'
+      '@tsed/platform-router': '>=8.0.0'
 
-  '@tsed/testcontainers-mongo@8.46.2':
-    resolution: {integrity: sha512-2L04zqirTehtjl/0now8XVyVMTImvtMMwkipb8HEB7xr59yfQKTa8blNIOlx2g6jmoKYzpntN3j5hLqpFmQs3A==}
+  '@tsed/testcontainers-mongo@8.53.0':
+    resolution: {integrity: sha512-pr6nlgVXd7XsbONPR59KVNW0VzXatWoEJDJSx0L2168dOlNIShipIXYnxwGxxOTS3/vuOnN0kG7JZqA2nbICHg==}
     peerDependencies:
       '@testcontainers/mongodb': '>=10.11.0'
       '@tsed/core': '>=8.0.0'
@@ -3762,10 +3787,6 @@ packages:
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==}
 
-  uuid@14.0.0:
-    resolution: {integrity: sha512-Qo+uWgilfSmAhXCMav1uYFynlQO7fMFiMVZsQqZRMIXp0O7rR7qjkj+cPvBHLgBqi960QCoo/PH2/6ZtVqKvrg==}
-    hasBin: true
-
   uuid@14.0.3:
     resolution: {integrity: sha512-Sc5u1VVln93y1Xnz4R+CunOZc7R9LUcTmhj7Rc7Eg3HVcf7rVn2FOoa812fe0W8p3jD7xeoGSYbfqCGGH2B6xw==}
     hasBin: true
@@ -4436,51 +4457,51 @@ snapshots:
       - react-native-b4a
       - supports-color
 
-  '@tsed/ajv@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)':
+  '@tsed/ajv@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       ajv: 8.20.0
       ajv-errors: 3.0.0(ajv@8.20.0)
       ajv-formats: 3.0.1(ajv@8.20.0)
       tslib: 2.9.1
 
-  '@tsed/core@8.46.2':
+  '@tsed/core@8.53.0':
     dependencies:
       reflect-metadata: 0.2.2
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)':
+  '@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/hooks': 8.46.2
+      '@tsed/core': 8.53.0
+      '@tsed/hooks': 8.53.0
       '@tsed/logger': 8.0.7
-      tslib: 2.8.1
+      tslib: 2.9.1
       uuid: 14.0.3
 
   '@tsed/engines@8.44.0':
     dependencies:
       tslib: 2.9.1
 
-  '@tsed/exceptions@8.46.2(@tsed/core@8.46.2)':
+  '@tsed/exceptions@8.53.0(@tsed/core@8.53.0)':
     dependencies:
-      '@tsed/core': 8.46.2
+      '@tsed/core': 8.53.0
       change-case: 5.4.4
       statuses: 2.0.2
       tslib: 2.9.1
 
-  '@tsed/hooks@8.46.2':
+  '@tsed/hooks@8.53.0':
     dependencies:
       reflect-metadata: 0.2.2
       tslib: 2.9.1
 
-  '@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
+      tslib: 2.9.1
 
   '@tsed/logger-connect@8.0.7(@tsed/logger@8.0.7)':
     dependencies:
@@ -4501,189 +4522,206 @@ snapshots:
       semver: 7.8.5
       tslib: 2.8.1
 
-  '@tsed/mongoose@8.46.2(@tsed/ajv@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0))(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(mongoose@9.12.0)':
+  '@tsed/mongoose@8.53.0(@tsed/ajv@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0))(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/logger@8.0.7)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(mongoose@9.12.0)':
     dependencies:
-      '@tsed/ajv': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+      '@tsed/ajv': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/logger': 8.0.7
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       change-case: 5.4.4
       mongoose: 9.12.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/normalize-path@8.46.2':
+  '@tsed/normalize-path@8.53.0':
     dependencies:
       normalize-path: 3.0.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/openapi-utils@8.46.2(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))':
+  '@tsed/openapi-utils@8.53.0(@tsed/hooks@8.53.0)(@tsed/normalize-path@8.53.0)(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(@tsed/platform-router@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))':
     dependencies:
-      '@tsed/openspec': 8.46.2
-      '@tsed/platform-http': 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+      '@tsed/hooks': 8.53.0
+      '@tsed/normalize-path': 8.53.0
+      '@tsed/openspec': 8.53.0
+      '@tsed/platform-http': 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
+      '@tsed/platform-router': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       micromatch: 4.0.8
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/openspec@8.46.2': {}
+  '@tsed/openspec@8.53.0': {}
 
-  '@tsed/platform-accept-mimes@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-accept-mimes@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      tslib: 2.8.1
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      tslib: 2.9.1
     optionalDependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
 
-  '@tsed/platform-exceptions@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-exceptions@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
+      tslib: 2.9.1
 
-  '@tsed/platform-express@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))(@tsed/platform-views@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(body-parser@2.4.0)(express@5.3.0)(multer@2.5.0)':
+  '@tsed/platform-express@8.53.0(7e4b2230c93b6c636337b348e2a16652)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/logger': 8.0.7
-      '@tsed/openspec': 8.46.2
-      '@tsed/platform-http': 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/openspec': 8.53.0
+      '@tsed/platform-exceptions': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-http': 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
+      '@tsed/platform-multer': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(@types/multer@2.3.0)
+      '@tsed/platform-router': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       body-parser: 2.4.0
       express: 5.3.0
       multer: 2.5.0
-      tslib: 2.8.1
+      tslib: 2.9.1
     optionalDependencies:
-      '@tsed/platform-views': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+      '@tsed/platform-views': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
 
-  '@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)':
+  '@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/hooks': 8.46.2
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/hooks': 8.53.0
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/logger': 8.0.7
       '@tsed/logger-std': 8.0.7(@tsed/logger@8.0.7)
-      '@tsed/platform-accept-mimes': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-exceptions': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-middlewares': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-multer': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@tsed/platform-middlewares@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(@types/multer@2.3.0)
-      '@tsed/platform-params': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-response-filter': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-router': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/platform-params@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-views': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/platform-accept-mimes': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-exceptions': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-middlewares': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-multer': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(@types/multer@2.3.0)
+      '@tsed/platform-params': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-response-filter': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-router': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-views': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/json-schema': 7.0.15
       accepts: 1.3.8
       cookie: 2.0.1
       encodeurl: 2.0.0
-      tslib: 2.8.1
-      uuid: 14.0.0
+      tslib: 2.9.1
     transitivePeerDependencies:
       - '@tsed/engines'
       - '@tsed/openspec'
       - '@types/multer'
+      - fastify-plugin
+      - koa
+      - rxjs
 
-  '@tsed/platform-log-request@8.46.2(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/platform-middlewares@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/platform-params@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))':
+  '@tsed/platform-log-request@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))':
     dependencies:
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/platform-middlewares': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-params': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/platform-middlewares': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-params': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      tslib: 2.9.1
 
-  '@tsed/platform-middlewares@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
+      '@tsed/hooks': 8.53.0
       tslib: 2.9.1
     optionalDependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
 
-  '@tsed/platform-multer@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@tsed/platform-middlewares@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))(@types/multer@2.3.0)':
+  '@tsed/platform-multer@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@tsed/platform-middlewares@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))(@types/multer@2.3.0)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       '@tsed/logger': 8.0.7
-      '@tsed/openspec': 8.46.2
-      '@tsed/platform-middlewares': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/openspec': 8.53.0
+      '@tsed/platform-middlewares': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       '@types/multer': 2.3.0
       multer: 2.5.0
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/platform-params@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
+      tslib: 2.9.1
 
-  '@tsed/platform-response-filter@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-response-filter@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
+      tslib: 2.9.1
 
-  '@tsed/platform-router@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/platform-params@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-router@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/json-mapper': 8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/platform-params': 8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/json-mapper@8.46.2(@tsed/core@8.46.2)(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
-      tslib: 2.8.1
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/hooks': 8.53.0
+      '@tsed/json-mapper': 8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/platform-params': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
+      tslib: 2.9.1
 
-  '@tsed/platform-views@8.46.2(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.46.2(@tsed/core@8.46.2))(@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2))':
+  '@tsed/platform-views@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/engines@8.44.0)(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
       '@tsed/engines': 8.44.0
-      '@tsed/exceptions': 8.46.2(@tsed/core@8.46.2)
-      '@tsed/schema': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)
+      '@tsed/exceptions': 8.53.0(@tsed/core@8.53.0)
+      '@tsed/hooks': 8.53.0
+      '@tsed/schema': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)
       ejs: 3.1.10
       tslib: 2.9.1
 
-  '@tsed/schema@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/openspec@8.46.2)':
+  '@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)':
     dependencies:
-      '@tsed/core': 8.46.2
-      '@tsed/hooks': 8.46.2
-      '@tsed/openspec': 8.46.2
+      '@tsed/core': 8.53.0
+      '@tsed/hooks': 8.53.0
+      '@tsed/openspec': 8.53.0
       change-case: 5.4.4
       json-schema: 0.4.0
       picomatch: 4.0.4
       statuses: 2.0.2
-      tslib: 2.8.1
+      tslib: 2.9.1
 
-  '@tsed/swagger@8.46.2(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))':
+  '@tsed/swagger@8.53.0(@tsed/hooks@8.53.0)(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(@tsed/platform-router@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))':
     dependencies:
-      '@tsed/normalize-path': 8.46.2
-      '@tsed/openapi-utils': 8.46.2(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))
-      '@tsed/openspec': 8.46.2
-      '@tsed/platform-http': 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+      '@tsed/normalize-path': 8.53.0
+      '@tsed/openapi-utils': 8.53.0(@tsed/hooks@8.53.0)(@tsed/normalize-path@8.53.0)(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(@tsed/platform-router@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))
+      '@tsed/openspec': 8.53.0
+      '@tsed/platform-http': 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
+      '@tsed/platform-router': 8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/hooks@8.53.0)(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/platform-params@8.53.0(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.0(@tsed/core@8.53.0))(@tsed/json-mapper@8.53.0(@tsed/core@8.53.0)(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0)))(@tsed/schema@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/openspec@8.53.0))
       swagger-ui-dist: 5.34.0
-      tslib: 2.8.1
+      tslib: 2.9.1
+    transitivePeerDependencies:
+      - '@tsed/hooks'
 
-  '@tsed/testcontainers-mongo@8.46.2(@testcontainers/mongodb@12.2.1)(@tsed/core@8.46.2)(@tsed/di@8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7))(@tsed/platform-http@8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0))(mongodb@7.8.0)(testcontainers@12.2.1)':
+  '@tsed/testcontainers-mongo@8.53.0(@testcontainers/mongodb@12.2.1)(@tsed/core@8.53.0)(@tsed/di@8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7))(@tsed/platform-http@8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0))(mongodb@7.8.0)(testcontainers@12.2.1)':
     dependencies:
       '@testcontainers/mongodb': 12.2.1
-      '@tsed/core': 8.46.2
-      '@tsed/di': 8.46.2(@tsed/core@8.46.2)(@tsed/hooks@8.46.2)(@tsed/logger@8.0.7)
-      '@tsed/platform-http': 8.46.2(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.46.2)(@types/multer@2.3.0)
+      '@tsed/core': 8.53.0
+      '@tsed/di': 8.53.0(@tsed/core@8.53.0)(@tsed/hooks@8.53.0)(@tsed/logger@8.0.7)
+      '@tsed/platform-http': 8.53.0(@tsed/engines@8.44.0)(@tsed/logger@8.0.7)(@tsed/openspec@8.53.0)(@types/multer@2.3.0)
       mongodb: 7.8.0
       semver: 7.8.5
       testcontainers: 12.2.1
-      tslib: 2.8.1
+      tslib: 2.9.1
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
@@ -7047,8 +7085,6 @@ snapshots:
       punycode: 2.3.1
 
   util-deprecate@1.0.2: {}
-
-  uuid@14.0.0: {}
 
   uuid@14.0.3: {}
 

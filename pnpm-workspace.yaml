@@ -44,25 +44,49 @@ catalogs:
     cors: 2.8.6
     method-override: 3.0.0
   tsed:
-    '@tsed/ajv': 8.46.2
-    '@tsed/core': 8.46.2
-    '@tsed/di': 8.46.2
-    '@tsed/json-mapper': 8.46.2
+    '@tsed/ajv': 8.53.0
+    '@tsed/core': 8.53.0
+    '@tsed/di': 8.53.0
+    '@tsed/json-mapper': 8.53.0
     '@tsed/logger': 8.0.7
     '@tsed/logger-connect': 8.0.7
-    '@tsed/mongoose': 8.46.2
-    '@tsed/openspec': 8.46.2
-    '@tsed/platform-express': 8.46.2
-    '@tsed/platform-http': 8.46.2
-    '@tsed/platform-log-request': 8.46.2
-    '@tsed/platform-params': 8.46.2
-    '@tsed/platform-views': 8.46.2
-    '@tsed/schema': 8.46.2
-    '@tsed/swagger': 8.46.2
-    '@tsed/testcontainers-mongo': 8.46.2
+    '@tsed/mongoose': 8.53.0
+    '@tsed/openspec': 8.53.0
+    '@tsed/platform-express': 8.53.0
+    '@tsed/platform-http': 8.53.0
+    '@tsed/platform-log-request': 8.53.0
+    '@tsed/platform-params': 8.53.0
+    '@tsed/platform-views': 8.53.0
+    '@tsed/schema': 8.53.0
+    '@tsed/swagger': 8.53.0
+    '@tsed/testcontainers-mongo': 8.53.0
     ajv: 8.20.0
     ajv-formats: 3.0.1
 
 minimumReleaseAgeExclude:
   - '@changesets/cli@3.0.1'
   - '@changesets/write@1.0.1'
+  - '@tsed/ajv@8.53.0'
+  - '@tsed/core@8.53.0'
+  - '@tsed/di@8.53.0'
+  - '@tsed/exceptions@8.53.0'
+  - '@tsed/hooks@8.53.0'
+  - '@tsed/json-mapper@8.53.0'
+  - '@tsed/mongoose@8.53.0'
+  - '@tsed/normalize-path@8.53.0'
+  - '@tsed/openapi-utils@8.53.0'
+  - '@tsed/openspec@8.53.0'
+  - '@tsed/platform-accept-mimes@8.53.0'
+  - '@tsed/platform-exceptions@8.53.0'
+  - '@tsed/platform-express@8.53.0'
+  - '@tsed/platform-http@8.53.0'
+  - '@tsed/platform-log-request@8.53.0'
+  - '@tsed/platform-middlewares@8.53.0'
+  - '@tsed/platform-multer@8.53.0'
+  - '@tsed/platform-params@8.53.0'
+  - '@tsed/platform-response-filter@8.53.0'
+  - '@tsed/platform-router@8.53.0'
+  - '@tsed/platform-views@8.53.0'
+  - '@tsed/schema@8.53.0'
+  - '@tsed/swagger@8.53.0'
+  - '@tsed/testcontainers-mongo@8.53.0'
