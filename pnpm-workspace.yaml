@@ -4,7 +4,7 @@ packages:
   - tsed/*
 
 allowBuilds:
-  '@scarf/scarf': true
+  '@scarf/scarf': false
   cpu-features: false
   esbuild: true
   protobufjs: false

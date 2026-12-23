@@ -9,23 +9,24 @@ jobs:
   release:
     name: Release packages
     runs-on: ubuntu-latest
+    # Every package comes from the registry and is checked against the lockfile.
+    cache-mode: none
     permissions:
       contents: write
       packages: write
       pull-requests: write
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Use pnpm 11
-        uses: pnpm/action-setup@v6.1.1
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
           version: 11
           run_install: false
       - name: Use Node.js 22
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
-          cache: pnpm
           registry-url: https://npm.pkg.github.com/
           scope: '@radoslavirha'
       - name: Install dependencies
@@ -34,7 +35,7 @@ jobs:
       - name: Build workspaces
         run: pnpm build
       - name: Install APM CLI
-        uses: microsoft/apm-action@v1
+        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad # v1.12.0
         with:
           setup-only: true
           apm-version: '0.28.0'
@@ -44,7 +45,7 @@ jobs:
         run: apm install
       - name: Create Release Pull Request and Publish to GitHub Packages
         id: changesets
-        uses: changesets/action@v2
+        uses: changesets/action@8e7ff653316c02f4d48119ea3c54515d9625d65a # v2.2.0
         with:
           pr-title: Publish packages
           commit-message: Publish packages

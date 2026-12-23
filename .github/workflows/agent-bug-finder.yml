@@ -19,14 +19,17 @@ jobs:
     name: Find bugs
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    cache-mode: read
     steps:
       - name: Create agent token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
           private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
+          permission-contents: read
+          permission-issues: write
+          permission-pull-requests: read
       # The schedule is a ceiling: skip while 6+ issues (two days of resolver
       # budget) already wait. Manual runs always go.
       - name: Check backlog
@@ -44,7 +47,7 @@ jobs:
           echo "skip=$skip" >> "$GITHUB_OUTPUT"
       - name: Checkout repository
         if: steps.backlog.outputs.skip != 'true'
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           token: ${{ steps.app-token.outputs.token }}
           fetch-depth: 0
@@ -61,7 +64,7 @@ jobs:
       - name: Run Claude
         if: steps.backlog.outputs.skip != 'true'
         id: claude
-        uses: anthropics/claude-code-action@v1
+        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
         with:
