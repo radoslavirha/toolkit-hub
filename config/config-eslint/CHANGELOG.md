@@ -1,5 +1,11 @@
 # @radoslavirha/config-eslint
 
+## 0.5.4
+
+### Patch Changes
+
+- [#498](https://github.com/radoslavirha/toolkit-hub/pull/498) [`43d1514`](https://github.com/radoslavirha/toolkit-hub/commit/43d1514b52c3284b9b38c07f63c4745a8b39f7e7) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Remove the export `./toolkit`, which pointed to a file that is not in the package. The rules are in `@radoslavirha/utils/eslint`.
+
 ## 0.5.3
 
 ### Patch Changes

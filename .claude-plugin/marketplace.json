@@ -20,7 +20,7 @@
     {
       "name": "config-eslint",
       "description": "Agent guidance for @radoslavirha/config-eslint - shared flat config",
-      "version": "0.5.3",
+      "version": "0.5.4",
       "source": "./config/config-eslint"
     },
     {
@@ -32,7 +32,7 @@
     {
       "name": "config-typescript",
       "description": "Agent guidance for @radoslavirha/config-typescript - shared tsconfig bases",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "source": "./config/config-typescript"
     },
     {
@@ -68,7 +68,7 @@
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.1.28",
+      "version": "9.1.29",
       "source": "./tsed/swagger"
     },
     {
@@ -86,19 +86,19 @@
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.11.7",
+      "version": "0.11.8",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "6.0.13",
+      "version": "6.0.14",
       "source": "./tsed/platform"
     },
     {
       "name": "tsed-mongoose",
       "description": "Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern",
-      "version": "5.1.8",
+      "version": "5.1.9",
       "source": "./tsed/mongoose"
     },
     {

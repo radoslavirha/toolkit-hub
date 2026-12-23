@@ -1,5 +1,11 @@
 # @radoslavirha/config-typescript
 
+## 1.2.1
+
+### Patch Changes
+
+- [#498](https://github.com/radoslavirha/toolkit-hub/pull/498) [`c1f45b7`](https://github.com/radoslavirha/toolkit-hub/commit/c1f45b779b97f07012fc7aeaa5b8d750217a4a59) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The skill says that the Ts.ED and Node.js presets set `rootDir` and `include` themselves. No configuration changed.
+
 ## 1.2.0
 
 ### Minor Changes

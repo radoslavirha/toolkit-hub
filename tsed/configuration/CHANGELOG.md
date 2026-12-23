@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-configuration
 
+## 0.11.8
+
+### Patch Changes
+
+- [#498](https://github.com/radoslavirha/toolkit-hub/pull/498) [`c1f45b7`](https://github.com/radoslavirha/toolkit-hub/commit/c1f45b779b97f07012fc7aeaa5b8d750217a4a59) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The skill says that `NODE_ENV` only picks the configuration file, and no longer suggests branching on `isTest`. No runtime code changed.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-common@0.7.6
+
 ## 0.11.7
 
 ### Patch Changes
