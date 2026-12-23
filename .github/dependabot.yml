@@ -1,9 +1,18 @@
 version: 2
 updates:
   - package-ecosystem: "github-actions"
-    directory: "/"
+    # "/" covers .github/workflows only, not our own composite actions.
+    directories:
+      - "/"
+      - "/.github/actions/*"
     schedule:
       interval: "weekly"
+    # Actions are pinned to a commit hash with the version behind it. One pull
+    # request a week moves them all.
+    groups:
+      actions:
+        patterns:
+          - "*"
 
 # npm is handled by Renovate (renovate.json), not Dependabot. Dependabot only
 # ever opened manifest-level PRs, and every alert this repo accumulates lives in

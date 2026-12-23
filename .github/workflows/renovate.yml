@@ -23,7 +23,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # RENOVATE_TOKEN has to be a PAT, never GITHUB_TOKEN: pull requests opened
       # with GITHUB_TOKEN do not trigger workflow runs, so Test and Lint & Build
       # would never run on a Renovate branch — and a lock file refresh here can
@@ -37,7 +37,7 @@ jobs:
             exit 1
           fi
       - name: Self-hosted Renovate
-        uses: renovatebot/github-action@v48.0.3
+        uses: renovatebot/github-action@cd01a7e29b5091242878d716318b19d554f7ee30 # v48.0.3
         with:
           token: ${{ secrets.RENOVATE_TOKEN }}
         env:

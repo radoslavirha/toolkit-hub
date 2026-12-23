@@ -11,7 +11,7 @@ Changesets drives versions; APM metadata rides along automatically.
 
 1. **You add a changeset** — a `.changeset/<name>.md` file naming the packages and bump
    types. It travels in the feature PR.
-2. **Merge to `main`** → `release.yml` runs `changesets/action@v2`:
+2. **Merge to `main`** → `release.yml` runs `changesets/action` (v2):
    - **Changesets present** → runs `pnpm run version`, which is
      `changeset version && pnpm sync:apm-versions && pnpm build:marketplace`, and opens the
      **Version Packages** PR containing bumped `package.json` files, CHANGELOGs, each
