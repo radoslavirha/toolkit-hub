@@ -10,11 +10,15 @@ tags: [knowledge-base, typescript]
 Parsing and resolution of links between knowledge-base markdown documents. No Ts.ED and no DI,
 so a service and a build-time tool can share one set of rules.
 
-## 🤖 Quick Reference for AI Agents
+## Installation
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/knowledge-base-links
 ```
+
+The [root README](../../README.md#installation) has the registry set-up.
+
+## Usage
 
 | Export | For |
 |---|---|
@@ -42,8 +46,3 @@ export const target = LinkResolver.resolve('../b.md#why', source);
 - `/x` starts at the content root; in a document under `<mirrorRoot><repo>/` it starts at that
   folder, and a relative link that leaves it is `outside-mirror`.
 - Nothing is looked up: whether a target exists is the caller's question.
-
-## See Also
-
-- [AGENTS.md](../../AGENTS.md) - cross-package guidance
-- [@radoslavirha/utils](../utils/README.md) - guards and common operations

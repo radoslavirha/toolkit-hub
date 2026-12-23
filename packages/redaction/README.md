@@ -13,36 +13,45 @@ transport.
 
 Backed by [`fast-redact`](https://github.com/davidmarkclements/fast-redact).
 
----
+## Installation
 
-## Contents
+```bash
+pnpm --filter YOUR_PACKAGE add @radoslavirha/redaction
+```
 
-- [🤖 Quick Reference for AI Agents](#-quick-reference-for-ai-agents)
-- [Why a profile](#why-a-profile)
-- [API](#api)
-- [Configuration](#configuration)
-- [Notes](#notes)
+The [root README](../../README.md#installation) has the registry set-up.
 
-## 🤖 Quick Reference for AI Agents
+## Usage
 
-```typescript
+| Export | For |
+|---|---|
+| `RedactionProfile` | redacting a set of named fields, compiled once from configuration |
+| `createRedactionSchema` | a Zod schema for the redaction settings of a service, with default selectors per field |
+| `SENSITIVE_HEADER_SELECTORS` | the default selectors for HTTP headers |
+| `RedactionFieldOptionsSchema` | the schema of one field, when you build the object yourself |
+| `RedactionUtils` | one redactor without a profile. **Cache what `compileRedactor` returns** |
+
+```ts check
 import { RedactionProfile } from '@radoslavirha/redaction';
 
-// ONCE — at construction. Compiles a redactor per enabled field.
+// Once, at construction: compiles a redactor for each enabled field
 const profile = new RedactionProfile({
-  headers:  { enabled: true,  redactPaths: ['authorization'] },
-  request:  { enabled: true,  redactPaths: ['password'] },
-  response: { enabled: false, redactPaths: [] }
+    headers: { enabled: true, redactPaths: ['authorization'] },
+    request: { enabled: true, redactPaths: ['password'] },
+    response: { enabled: false, redactPaths: [] }
 });
 
-// PER CALL — invokes the compiled functions only, no recompilation.
-logger.info('Request completed', {
-  method, url, status,
-  ...profile.collect({ headers, request, response })
+// Per call: only runs the compiled functions
+export const meta = profile.collect({
+    headers: { authorization: 'Bearer abc' },
+    request: { user: 'me', password: 'secret' },
+    response: { token: 'abc' }
 });
-// → headers: '{"authorization":"***"}', request: '{"user":"me","password":"***"}'
-//   response omitted entirely (disabled)
+// { headers: '{"authorization":"***"}', request: '{"user":"me","password":"***"}' }
 ```
+
+A field that is disabled or not configured is **left out** of the result, so it is never logged
+unredacted.
 
 ## Why a profile
 
@@ -53,27 +62,7 @@ and `redact()` only invoke the already-compiled functions.
 Build one profile per long-lived thing — a logger, an HTTP provider entry, a repository — and
 reuse it for the lifetime of the process.
 
-## API
-
-| Export | Purpose |
-|---|---|
-| `RedactionProfile` | Pre-compiled, named redactors built from configuration. |
-| `RedactionUtils.compileRedactor(paths)` | Low-level: compile one redactor. **Cache the result.** |
-| `RedactionUtils.stringifyForLog(value)` | Serialisation used by redactors, with safe fallbacks. |
-| `RedactionUtils.REDACTED_VALUE` | The censor string (`***`). |
-| `RedactionFieldOptionsSchema` | Zod `{ enabled, redactPaths }` — the shared config vocabulary. |
-| `createRedactionSchema(fields)` | Build a Zod schema for a fixed field set with per-field default selectors. |
-| `SENSITIVE_HEADER_SELECTORS` | The credential-bearing HTTP header selectors, ready to use as a default. |
-
-### `RedactionProfile`
-
-- `collect(values)` — redacts every enabled field present in `values`, returning an object safe
-  to spread into a log payload. Disabled, unconfigured and absent fields are **omitted**, so a
-  disabled field is never emitted unredacted.
-- `redact(field, value)` — one field; `undefined` when disabled or unconfigured.
-- `isEnabled(field)` — whether a redactor was compiled for the field.
-
-### Selector syntax
+## Selector syntax
 
 | Selector | Matches |
 |---|---|
@@ -89,9 +78,9 @@ reuse it for the lifetime of the process.
 `authorization` also redacts `Authorization`; the original spelling is kept in the output.
 Nested and wildcard selectors, and every other field (body, query, …), stay case-sensitive.
 
-### Serialisation fallbacks
+## What a redactor accepts
 
-`stringifyForLog` returns strings unchanged, `undefined` as `'undefined'`, and otherwise
+A redactor without selectors returns strings unchanged, `undefined` as `'undefined'`, and otherwise
 JSON-stringifies — falling back to `String(value)` when that yields `undefined` (e.g. symbols)
 and to `[[ UNSERIALIZABLE ]]` on circular references.
 
@@ -109,32 +98,29 @@ JSON held in bytes (e.g. `Buffer.from(await res.arrayBuffer())`) is redacted too
 
 ## Configuration
 
-```typescript
-import { SENSITIVE_HEADER_SELECTORS, createRedactionSchema } from '@radoslavirha/redaction';
+```ts check
+import { RedactionProfile, SENSITIVE_HEADER_SELECTORS, createRedactionSchema } from '@radoslavirha/redaction';
 
-// per-field default selectors; callers may override or disable any field
+// Default selectors per field; the configuration may override or disable any field
 export const HttpRedactionSchema = createRedactionSchema({
-  headers: [...SENSITIVE_HEADER_SELECTORS],
-  query: [],
-  request: [],
-  response: []
+    headers: [...SENSITIVE_HEADER_SELECTORS],
+    query: [],
+    request: [],
+    response: []
 });
-```
 
-Parsed output feeds straight into `new RedactionProfile(...)`.
+export const profile = new RedactionProfile(HttpRedactionSchema.parse({}));
+```
 
 A configured `redactPaths` **replaces** the field's default — it is never appended to it, so a
 caller gets exactly the list it wrote, and an explicit `[]` means "redact nothing here". The
 default survives a partially configured field too: `headers: { enabled: true }` keeps the
 default selectors rather than falling back to an empty list.
 
-### `SENSITIVE_HEADER_SELECTORS`
+### Header selectors
 
-```typescript
-['authorization', 'cookie', '["set-cookie"]', '["proxy-authorization"]', '["x-api-key"]']
-```
-
-Header names are the one category of sensitive field knowable in advance — HTTP fixes them,
+`SENSITIVE_HEADER_SELECTORS` holds the names of headers that commonly carry a credential. Header names
+are the one category of sensitive field knowable in advance — HTTP fixes them,
 the application does not. Body and query field names are application-specific, so this package
 never guesses at those. Vendor headers that would rarely match are deliberately left out: a
 selector that never fires makes the list look more complete than it is.

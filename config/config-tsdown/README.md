@@ -7,38 +7,21 @@ tags: [build-tooling]
 
 # @radoslavirha/config-tsdown
 
-Pre-configured tsdown build configurations for TypeScript libraries with dual ESM/CJS output. Simplifies library bundling with TypeScript declaration generation and tree-shaking support.
+Shared tsdown configuration for library packages: ESM and CommonJS output, each with its type
+declarations. An app needs no build with it, and neither does a package that only holds
+configuration files.
 
----
+## Installation
 
-## Contents
-
-- [🤖 Quick Reference for AI Agents](#-quick-reference-for-ai-agents)
-- [Installation](#installation)
-- [What's Included](#whats-included)
-- [Usage](#usage)
-- [Configuration Reference](#configuration-reference)
-- [Customization](#customization)
-- [Advanced Patterns](#advanced-patterns)
-- [Output Structure](#output-structure)
-- [Integration Examples](#integration-examples)
-- [Why Dual Format?](#why-dual-format)
-- [Troubleshooting](#troubleshooting)
-- [See Also](#see-also)
-- [Related Packages](#related-packages)
-
-## 🤖 Quick Reference for AI Agents
-
-**Purpose:** Pre-configured TypeScript library builds with dual ESM/CJS output.
-
-**Install in pnpm monorepo:**
 ```bash
-# Install in packages that need building
-pnpm --filter YOUR_PACKAGE_NAME add -D tsdown @radoslavirha/config-tsdown
+pnpm --filter YOUR_PACKAGE add -D @radoslavirha/config-tsdown tsdown
 ```
 
-**Essential Usage:**
-```typescript
+The [root README](../../README.md#installation) has the registry set-up.
+
+## Usage
+
+```ts check
 // tsdown.config.ts
 import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
 import { defineConfig } from 'tsdown';
@@ -46,454 +29,36 @@ import { defineConfig } from 'tsdown';
 export default defineConfig([cjsConfig, esmConfig]);
 ```
 
-```json
-// package.json
-{
-  "scripts": {
-    "build": "tsdown"
-  },
-  "main": "./dist/cjs/index.cjs",
-  "module": "./dist/esm/index.mjs",
-  "types": "./dist/esm/index.d.mts",
-  "exports": {
-    ".": {
-      "import": { "types": "./dist/esm/index.d.mts", "default": "./dist/esm/index.mjs" },
-      "require": { "types": "./dist/cjs/index.d.cts", "default": "./dist/cjs/index.cjs" }
-    }
-  }
-}
-```
-
-**Available Configs:**
-- `esmConfig` - ESM only
-- `cjsConfig` - CJS only
-
-**Features:** Tree-shaking, TypeScript declarations, source maps, external dependencies, minification.
-
-**Full documentation below** ↓
-
----
-
-## Installation
-
-```bash
-# Simple repository
-pnpm add -D tsdown @radoslavirha/config-tsdown
-
-# Monorepo - install at workspace root (shared config)
-pnpm add -D -w tsdown @radoslavirha/config-tsdown
-```
-
-See [root README](../../README.md#-installation) for registry setup and monorepo details.
-
-**Peer dependencies:**
-- `tsdown` >= 0.14.0
-
-## What's Included
-
-### Build Configurations
-
-- **`cjsConfig`** - CommonJS build configuration
-- **`esmConfig`** - ES Module build configuration
-
-### Key Features
-
-✅ **Dual Output** - Generate both ESM and CJS bundles  
-✅ **TypeScript Declarations** - Auto-generate `.d.ts` files  
-✅ **Clean Builds** - Removes output directory before building  
-✅ **Tree-shakeable** - ESM output supports tree-shaking  
-✅ **Zero Config** - Works with sensible defaults
-
-## Usage
-
-### Basic Setup (Dual Output)
-
-Create `tsdown.config.ts`:
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([cjsConfig, esmConfig]);
-```
-
-### Add Build Script
-
-Add to your `package.json`:
+Both start at `src/index.ts`, clean their own output folder and bundle no dependency. `package.json`
+has to point at the files they write:
 
 ```json
 {
-    "scripts": {
-        "build": "tsdown"
-    }
-}
-```
-
-### Configure Package.json Exports
-
-Set up proper module exports for dual format:
-
-```json
-{
-    "name": "@yourscope/your-library",
-    "version": "1.0.0",
     "type": "module",
     "main": "./dist/cjs/index.cjs",
     "module": "./dist/esm/index.mjs",
     "types": "./dist/esm/index.d.mts",
     "exports": {
         ".": {
-            "import": {
-                "types": "./dist/esm/index.d.mts",
-                "default": "./dist/esm/index.mjs"
-            },
-            "require": {
-                "types": "./dist/cjs/index.d.cts",
-                "default": "./dist/cjs/index.cjs"
-            }
+            "import": { "types": "./dist/esm/index.d.mts", "default": "./dist/esm/index.mjs" },
+            "require": { "types": "./dist/cjs/index.d.cts", "default": "./dist/cjs/index.cjs" }
         }
     },
-    "files": [
-        "dist",
-        "package.json",
-        "README.md"
-    ]
+    "files": ["dist"],
+    "scripts": { "build": "tsdown" }
 }
 ```
 
-### Run Build
+To change an option, spread the configuration and do it for both formats:
 
-```bash
-pnpm build
-```
-
-## Configuration Reference
-
-### cjsConfig
-
-CommonJS build configuration.
-
-```typescript
-{
-    name: 'CJS build',
-    format: 'cjs',
-    outDir: 'dist/cjs',
-    entry: ['src/index.ts'],
-    dts: true,
-    clean: true,
-    tsconfig: './tsconfig.json'
-}
-```
-
-**Output:**
-- `dist/cjs/index.cjs` - CommonJS bundle
-- `dist/cjs/index.d.cts` - TypeScript declarations
-
----
-
-### esmConfig
-
-ES Module build configuration.
-
-```typescript
-{
-    name: 'ESM build',
-    format: 'esm',
-    outDir: 'dist/esm',
-    entry: ['src/index.ts'],
-    dts: true,
-    clean: true,
-    tsconfig: './tsconfig.json'
-}
-```
-
-**Output:**
-- `dist/esm/index.mjs` - ES Module bundle
-- `dist/esm/index.d.mts` - TypeScript declarations
-
----
-
-## Customization
-
-### Override Entry Points
-
-```typescript
+```ts check
 import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
 import { defineConfig } from 'tsdown';
 
-export default defineConfig([
-    {
-        ...cjsConfig,
-        entry: ['src/main.ts']
-    },
-    {
-        ...esmConfig,
-        entry: ['src/main.ts']
-    }
-]);
-```
-
-### Multiple Entry Points
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
+const entry = { index: 'src/index.ts', cli: 'src/cli.ts' };
 
 export default defineConfig([
-    {
-        ...cjsConfig,
-        entry: {
-            index: 'src/index.ts',
-            cli: 'src/cli.ts'
-        }
-    },
-    {
-        ...esmConfig,
-        entry: {
-            index: 'src/index.ts',
-            cli: 'src/cli.ts'
-        }
-    }
+    { ...cjsConfig, entry },
+    { ...esmConfig, entry }
 ]);
 ```
-
-### Minification
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        minify: true,
-        sourcemap: true
-    },
-    {
-        ...esmConfig,
-        minify: true,
-        sourcemap: true
-    }
-]);
-```
-
-### External Dependencies
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        deps: { neverBundle: ['lodash', '@tsed/core'] }  // Don't bundle these
-    },
-    {
-        ...esmConfig,
-        deps: { neverBundle: ['lodash', '@tsed/core'] }
-    }
-]);
-```
-
-### Custom tsconfig Path
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    { ...cjsConfig, tsconfig: './tsconfig.build.json' },
-    { ...esmConfig, tsconfig: './tsconfig.build.json' }
-]);
-```
-
-## Advanced Patterns
-
-### Separate Dev and Prod Builds
-
-```typescript
-// tsdown.config.ts
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-const isDev = process.env.NODE_ENV === 'development';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        minify: !isDev,
-        sourcemap: isDev
-    },
-    {
-        ...esmConfig,
-        minify: !isDev,
-        sourcemap: isDev
-    }
-]);
-```
-
-```json
-{
-    "scripts": {
-        "build": "NODE_ENV=production tsdown",
-        "build:dev": "NODE_ENV=development tsdown"
-    }
-}
-```
-
-### Watch Mode for Development
-
-```typescript
-import { esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig({
-    ...esmConfig,
-    watch: process.env.WATCH === 'true'
-});
-```
-
-```json
-{
-    "scripts": {
-        "build": "tsdown",
-        "build:watch": "WATCH=true tsdown"
-    }
-}
-```
-
-### Custom Output Extensions
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        outExtensions: () => ({ js: '.cjs' })
-    },
-    {
-        ...esmConfig,
-        outExtensions: () => ({ js: '.mjs' })
-    }
-]);
-```
-
-## Output Structure
-
-```
-dist/
-├── cjs/
-│   ├── index.cjs
-│   └── index.d.cts
-└── esm/
-    ├── index.mjs
-    └── index.d.mts
-```
-
-## Integration Examples
-
-### Monorepo Package
-
-```typescript
-// packages/my-library/tsdown.config.ts
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        deps: { neverBundle: [/@radoslavirha\/.*/] }  // Externalize other workspace packages
-    },
-    {
-        ...esmConfig,
-        deps: { neverBundle: [/@radoslavirha\/.*/] }
-    }
-]);
-```
-
-### CLI Tool
-
-```typescript
-import { esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig({
-    ...esmConfig,
-    entry: {
-        index: 'src/index.ts',
-        cli: 'src/cli.ts'
-    },
-    // Make CLI executable
-    banner: {
-        js: '#!/usr/bin/env node'
-    }
-});
-```
-
-### Plugin System
-
-```typescript
-import { cjsConfig, esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig([
-    {
-        ...cjsConfig,
-        entry: ['src/index.ts', 'src/plugins/*.ts'],  // Multiple entries
-    },
-    {
-        ...esmConfig,
-        entry: ['src/index.ts', 'src/plugins/*.ts']
-    }
-]);
-```
-
-## Why Dual Format?
-
-### CommonJS (CJS)
-- ✅ Supported by all Node.js versions
-- ✅ Required for some legacy tools
-- ✅ Works with `require()`
-
-### ES Modules (ESM)
-- ✅ Modern JavaScript standard
-- ✅ Supports tree-shaking
-- ✅ Better static analysis
-- ✅ Future-proof
-
-**Best practice:** Provide both formats for maximum compatibility.
-
-## Troubleshooting
-
-### "Cannot find module" errors
-
-Ensure your `package.json` has correct `exports` field and `type: "module"`.
-
-### Type definitions not generated
-
-Check that:
-1. `dts: true` is set in config
-2. TypeScript is installed
-3. `tsconfig.json` exists
-
-### Build output not cleaned
-
-The `clean: true` option is included. If issues persist, manually clean:
-```bash
-rm -rf dist
-pnpm build
-```
-
----
-
-## See Also
-
-For integration patterns and architecture guidance, see [AGENTS.md](../../AGENTS.md)
-
-## Related Packages
-
-- [@radoslavirha/config-typescript](../config-typescript/) - TypeScript compiler configuration
-- [@radoslavirha/config-eslint](../config-eslint/) - Linting before build
-- [@radoslavirha/config-vitest](../config-vitest/) - Testing built packages

@@ -203,27 +203,6 @@ What are you building?
 
 ---
 
-## 🔗 Quick Links to Package Documentation
-
-### Framework Packages
-- [tsed-platform README](tsed/platform/README.md#-quick-reference-for-ai-agents) - Server bootstrap
-- [tsed-configuration README](tsed/configuration/README.md#-quick-reference-for-ai-agents) - Config management
-- [tsed-swagger README](tsed/swagger/README.md#-quick-reference-for-ai-agents) - API documentation
-- [tsed-mongoose README](tsed/mongoose/README.md#-quick-reference-for-ai-agents) - MongoDB integration
-- [tsed-common README](tsed/common/README.md#-quick-reference-for-ai-agents) - Base models, serialization & validation
-
-### Utility Packages
-- [utils README](packages/utils/README.md#-quick-reference-for-ai-agents) - guards, model building, mapping
-- [types README](packages/types/README.md#-quick-reference-for-ai-agents) - TypeScript types
-
-### Config Packages
-- [config-eslint README](config/config-eslint/README.md#-quick-reference-for-ai-agents) - ESLint rules
-- [config-typescript README](config/config-typescript/README.md#-quick-reference-for-ai-agents) - TypeScript config
-- [config-tsdown README](config/config-tsdown/README.md#-quick-reference-for-ai-agents) - Build config
-- [config-vitest README](config/config-vitest/README.md#-quick-reference-for-ai-agents) - Test config
-
----
-
 ## 🗂️ Design history
 
 Specs, past decisions and the reasons behind non-obvious code live in a private knowledge base, not
