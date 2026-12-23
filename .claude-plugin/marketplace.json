@@ -20,13 +20,13 @@
     {
       "name": "config-eslint",
       "description": "Agent guidance for @radoslavirha/config-eslint - shared flat config",
-      "version": "0.5.2",
+      "version": "0.5.3",
       "source": "./config/config-eslint"
     },
     {
       "name": "config-tsdown",
       "description": "Agent guidance for @radoslavirha/config-tsdown - dual ESM/CJS builds",
-      "version": "0.2.8",
+      "version": "0.2.9",
       "source": "./config/config-tsdown"
     },
     {
@@ -38,7 +38,7 @@
     {
       "name": "config-vitest",
       "description": "Agent guidance for @radoslavirha/config-vitest - test config and coverage",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "source": "./config/config-vitest"
     },
     {
@@ -62,13 +62,13 @@
     {
       "name": "tsed-logger",
       "description": "Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes",
-      "version": "0.8.3",
+      "version": "0.8.4",
       "source": "./tsed/logger"
     },
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.1.27",
+      "version": "9.1.28",
       "source": "./tsed/swagger"
     },
     {
@@ -80,25 +80,25 @@
     {
       "name": "tsed-common",
       "description": "Agent guidance for @radoslavirha/tsed-common - models, serialization, validation",
-      "version": "0.7.5",
+      "version": "0.7.6",
       "source": "./tsed/common"
     },
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.11.6",
+      "version": "0.11.7",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "6.0.12",
+      "version": "6.0.13",
       "source": "./tsed/platform"
     },
     {
       "name": "tsed-mongoose",
       "description": "Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern",
-      "version": "5.1.7",
+      "version": "5.1.8",
       "source": "./tsed/mongoose"
     },
     {
