@@ -43,7 +43,6 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
           permission-checks: read
-          permission-statuses: read
           permission-actions: read
       # At most 3 agent PRs a night, up to 5 when the extra ones are tiny.
       # Runs the owner starts (agent-todo label, manual dispatch) aren't capped.

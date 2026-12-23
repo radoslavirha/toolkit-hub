@@ -49,7 +49,6 @@ jobs:
           permission-issues: write
           permission-pull-requests: write
           permission-checks: read
-          permission-statuses: read
           permission-actions: read
       - name: Acknowledge comment
         if: github.event_name == 'issue_comment'
