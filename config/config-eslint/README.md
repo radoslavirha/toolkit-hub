@@ -1,13 +1,13 @@
 ---
 type: component
 component: '@radoslavirha/config-eslint'
-description: Shared ESLint v9 flat configuration for TypeScript projects, with TypeScript ESLint and Stylistic rules.
+description: Shared ESLint 10 flat configuration for TypeScript projects, with TypeScript ESLint and Stylistic rules.
 tags: [build-tooling, eslint]
 ---
 
 # @radoslavirha/config-eslint
 
-Shareable ESLint configuration for TypeScript projects using ESLint v9 with TypeScript ESLint and Stylistic plugins. Provides opinionated rules for code quality and consistent formatting across TypeScript microservices.
+Shareable ESLint configuration for TypeScript projects using ESLint 10 with TypeScript ESLint and Stylistic plugins. Provides opinionated rules for code quality and consistent formatting across TypeScript microservices.
 
 ---
 
@@ -57,7 +57,7 @@ export default config;
 **Configured Rules:**
 - TypeScript ESLint recommended
 - Stylistic formatting (semicolons, quotes, indentation)
-- Auto-ignores: node_modules, dist, coverage, .tsed
+- Auto-ignores: node_modules, dist, coverage
 
 **Customization:**
 ```javascript
@@ -86,9 +86,6 @@ pnpm add -D -w @radoslavirha/config-eslint eslint
 
 See [root README](../../README.md#-installation) for registry setup and monorepo details.
 
-**Peer dependencies:**
-- `eslint` >= 9.0.0
-
 **Dependencies (included):**
 - `typescript-eslint` - TypeScript ESLint integration
 - `@stylistic/eslint-plugin` - Code style rules
@@ -104,7 +101,7 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 
 ### Key Features
 
-- **ESLint v9 Flat Config** - Uses modern flat config format
+- **Flat Config** - Uses modern flat config format
 - **TypeScript Support** - Full TypeScript rule coverage
 - **Code Style Enforcement** - Semi-colons, single quotes, 4-space indentation
 - **Ready to Use** - No additional configuration needed

@@ -73,7 +73,6 @@ const platform = await Platform.bootstrap({
 **Key Exports:**
 - `ConfigProvider<T>` — Central provider with multi-source aggregation
 - `BaseConfig` — Zod schema that all app config schemas extend
-- `ServerConfig` — Zod schema for the `server` block
 
 **Full documentation below** ↓
 
@@ -108,7 +107,6 @@ See [root README](../../README.md#-installation) for registry setup and monorepo
 ### Schemas & Models
 
 - **`BaseConfig`** — Base Zod schema for JSON configuration files (all custom config schemas should extend this via `.extend()`)
-- **`ServerConfig`** — Zod schema for the `server` block in config files (requires `httpPort`, which may be a numeric string such as one supplied by an environment variable mapping; accepts any additional TsED `Configuration` properties via `z.looseObject`)
 - **`APIInformation`** — Composite model aggregating service metadata from multiple providers (for logging, monitoring, etc.)
 - **`getServerDefaultConfig()`** — Returns sensible Ts.ED server defaults
 - **`getHelmetDefaultDirectives()`** — Swagger-compatible Helmet CSP directives
@@ -258,7 +256,7 @@ try {
 
     const configuration: ServerConfiguration = {
         rootModule: Server,
-        api: api
+        api: api,
         ...server
     };
 
@@ -314,14 +312,7 @@ type ConfigProviderOptions<T extends BaseConfig> = {
 
 Base Zod schema for JSON configuration files. Extend this schema to define your application's configuration shape.
 
-**Schema:**
-```typescript
-const BaseConfig = z.object({
-    server: ServerConfig.describe('...'),                // Required — TsED server settings
-    serviceName: z.string().optional().describe('...'), // Defaults to package.json name if not set
-    publicURL: z.string().optional().describe('...')    // Full public URL including path (e.g. https://api.example.com/v1)
-});
-```
+The `server` block requires `httpPort`, which may be a numeric string such as one supplied by an environment variable mapping, and forwards every other key to Ts.ED untouched.
 
 **Extending:**
 ```typescript
@@ -336,28 +327,6 @@ export const AppConfigSchema = BaseConfig.extend({
 });
 
 export type AppConfig = z.infer<typeof AppConfigSchema>;
-```
-
----
-
-### `ServerConfig`
-
-Zod schema for the `server` block. Requires `httpPort`. Uses `z.looseObject()` so any additional TsED `Configuration` properties in the JSON file (e.g. `httpsPort`, `acceptMimes`) are forwarded to the server untouched.
-
-**Schema:**
-```typescript
-const ServerConfig = z.looseObject({
-    httpPort: z.number()   // Required — HTTP port to listen on
-});
-```
-
-**JSON example:**
-```json
-{
-    "server": {
-        "httpPort": 4000
-    }
-}
 ```
 
 ---

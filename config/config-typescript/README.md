@@ -70,10 +70,6 @@ pnpm add -D -w @radoslavirha/config-typescript tslib typescript
 
 See [root README](../../README.md#-installation) for registry setup and monorepo details.
 
-**Peer dependencies:**
-- `typescript` >= 5.0.0
-- `tslib` >= 2.0.0
-
 ## Presets
 
 ### `tsconfig.tsed.json` — Ts.ED packages
@@ -90,11 +86,7 @@ For Ts.ED services and framework packages that use decorators and DI.
 
 ```json
 {
-    "extends": "@radoslavirha/config-typescript/tsconfig.tsed.json",
-    "compilerOptions": {
-        "rootDir": "./src",
-        "composite": false
-    }
+    "extends": "@radoslavirha/config-typescript/tsconfig.tsed.json"
 }
 ```
 
@@ -106,11 +98,7 @@ For pure Node.js packages with no Ts.ED dependency (`utils`, `logger`, `types`, 
 
 ```json
 {
-    "extends": "@radoslavirha/config-typescript/tsconfig.node.json",
-    "compilerOptions": {
-        "rootDir": "./src",
-        "composite": false
-    }
+    "extends": "@radoslavirha/config-typescript/tsconfig.node.json"
 }
 ```
 

@@ -71,7 +71,7 @@ Configs:
 
 | Package | Purpose | Key Features | When to Use |
 |---------|---------|--------------|-------------|
-| [@radoslavirha/config-eslint](config/config-eslint/) | ESLint v9 configuration | TypeScript + stylistic rules | Standardize linting across projects |
+| [@radoslavirha/config-eslint](config/config-eslint/) | ESLint 10 configuration | TypeScript + stylistic rules | Standardize linting across projects |
 | [@radoslavirha/config-typescript](config/config-typescript/) | Base TypeScript config | Strict Node.js ESNext settings | Shared tsconfig via extends |
 | [@radoslavirha/config-tsdown](config/config-tsdown/) | Build configurations | Dual ESM/CJS output with tsdown | Bundling libraries with TypeScript |
 | [@radoslavirha/config-vitest](config/config-vitest/) | Vitest test runner config | Coverage thresholds, Oxc-compiled decorators | TypeScript testing |
@@ -90,8 +90,8 @@ Configs:
 | Package | Purpose | Key Exports | When to Use |
 |---------|---------|-------------|-------------|
 | [@radoslavirha/tsed-common](tsed/common/) | Base Ts.ED models | `BaseModel` | Standard API model with timestamps |
-| [@radoslavirha/tsed-configuration](tsed/configuration/) | Configuration system | `ConfigProvider`, `ConfigJsonProvider`, `EnvironmentVariablesProvider` | Type-safe server configuration with validation |
-| [@radoslavirha/tsed-mongoose](tsed/mongoose/) | Mongoose integration | `MongoMapper`, `MongoService`, `BaseMongo` | Clean separation: DB ↔ API models |
+| [@radoslavirha/tsed-configuration](tsed/configuration/) | Configuration system | `ConfigProvider`, `BaseConfig` | Type-safe server configuration with validation |
+| [@radoslavirha/tsed-mongoose](tsed/mongoose/) | Mongoose integration | `MongoMapper`, `MongoRepository`, `BaseMongo` | Clean separation: DB ↔ API models |
 | [@radoslavirha/tsed-platform](tsed/platform/) | Express platform setup | `Platform`, `BaseServer`, `BaseHandler` | Pre-configured Express server with middleware |
 | [@radoslavirha/tsed-swagger](tsed/swagger/) | Swagger/OpenAPI docs | `SwaggerProvider`, `SwaggerController` | Multi-version API documentation |
 
@@ -105,7 +105,7 @@ toolkit-hub/
 ```
 
 **Dependency relationships:**
-- `tsed-mongoose` → depends on → `tsed-common`, `utils`, `types`
+- `tsed-mongoose` → depends on → `tsed-common`, `utils`
 - `tsed-platform` → depends on → `tsed-configuration`
 - `tsed-swagger` → depends on → `tsed-configuration`
 - All Ts.ED packages use Ts.ED framework decorators and DI

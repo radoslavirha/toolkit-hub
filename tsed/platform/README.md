@@ -59,7 +59,9 @@ await platform.listen();
 // 3. Optional: Use BaseHandler for business logic
 @Injectable()
 class Handler extends BaseHandler<Request, Response> {
-  constructor(private service: Service) {}
+  constructor(private service: Service) {
+    super();
+  }
   protected async performOperation(req: Request): Promise<Response> {
     return this.service.process(req);
   }
@@ -203,7 +205,9 @@ import { BaseHandler } from '@radoslavirha/tsed-platform';
 
 @Injectable()
 export class Handler extends BaseHandler<Request, Response> {
-    constructor(private service: Service) {}
+    constructor(private service: Service) {
+        super();
+    }
 
     protected async performOperation(request: Request): Promise<Response> {
         // Business logic here
@@ -382,7 +386,9 @@ Abstract handler class providing performance tracking and error handling wrapper
 ```typescript
 @Injectable()
 export class Handler extends BaseHandler<void, Response> {
-    constructor(private service: Service) {}
+    constructor(private service: Service) {
+        super();
+    }
 
     protected async performOperation(): Promise<Response> {
     }
@@ -393,7 +399,9 @@ export class Handler extends BaseHandler<void, Response> {
 ```typescript
 @Injectable()
 export class Handler extends BaseHandler<Request, Response> {
-    constructor(private service: Service) {}
+    constructor(private service: Service) {
+        super();
+    }
 
     protected async performOperation(request: Request, id: string): Promise<Response> {
     }

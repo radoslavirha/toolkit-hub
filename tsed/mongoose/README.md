@@ -38,7 +38,7 @@ pnpm --filter YOUR_SERVICE_NAME add @radoslavirha/tsed-mongoose @radoslavirha/ts
 import { CommonUtils } from '@radoslavirha/utils';
 
 // 1. Mongoose Schema
-@Model({ collection: 'entities', timestamps: true })
+@Model({ collection: 'entities', schemaOptions: { timestamps: true } })
 class EntityMongo extends BaseMongo { @Property() name: string; }
 
 // 2. API Model
@@ -212,10 +212,11 @@ This package provides three base classes that work together to create a complete
 Create a Mongoose schema that represents your database collection structure. All schemas should extend `BaseMongo` to get standard fields (`_id`, `createdAt`, `updatedAt`).
 
 ```typescript
-import { Model, ObjectID, Property } from '@tsed/mongoose';
+import { Model, ObjectID } from '@tsed/mongoose';
+import { Property } from '@tsed/schema';
 import { BaseMongo } from '@radoslavirha/tsed-mongoose';
 
-@Model({ collection: 'users', timestamps: true })
+@Model({ collection: 'users', schemaOptions: { timestamps: true } })
 export class UserMongo extends BaseMongo {
     @Property()
     public name: string;
@@ -230,7 +231,7 @@ export class UserMongo extends BaseMongo {
 
 **Key Points:**
 - Use `@Model()` decorator with collection name
-- Set `timestamps: true` to auto-manage `createdAt` and `updatedAt`
+- Set `schemaOptions: { timestamps: true }` to auto-manage `createdAt` and `updatedAt`
 - Extend `BaseMongo` for standard fields
 - Use `@Property()` for all fields
 
@@ -555,7 +556,7 @@ Base class for all Mongoose schemas. Provides standard fields that all documents
 import { Model } from '@tsed/mongoose';
 import { BaseMongo } from '@radoslavirha/tsed-mongoose';
 
-@Model({ collection: 'items', timestamps: true })
+@Model({ collection: 'items', schemaOptions: { timestamps: true } })
 export class ItemMongo extends BaseMongo {
     // Your custom fields here
 }
@@ -819,7 +820,7 @@ When working with referenced documents, you may need to handle both populated an
 ```typescript
 import { Ref } from '@tsed/mongoose';
 
-@Model({ collection: 'posts', timestamps: true })
+@Model({ collection: 'posts', schemaOptions: { timestamps: true } })
 export class PostMongo extends BaseMongo {
     @Property()
     public title: string;

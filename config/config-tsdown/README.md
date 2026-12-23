@@ -257,19 +257,6 @@ export default defineConfig([
 ]);
 ```
 
-### Add Code Splitting
-
-```typescript
-import { esmConfig } from '@radoslavirha/config-tsdown';
-import { defineConfig } from 'tsdown';
-
-export default defineConfig({
-    ...esmConfig,
-    splitting: true,  // Enable code splitting for ESM
-    treeshake: true   // Enable tree-shaking
-});
-```
-
 ### Minification
 
 ```typescript
@@ -455,12 +442,10 @@ export default defineConfig([
     {
         ...cjsConfig,
         entry: ['src/index.ts', 'src/plugins/*.ts'],  // Multiple entries
-        splitting: false  // Keep plugins separate
     },
     {
         ...esmConfig,
-        entry: ['src/index.ts', 'src/plugins/*.ts'],
-        splitting: false
+        entry: ['src/index.ts', 'src/plugins/*.ts']
     }
 ]);
 ```
