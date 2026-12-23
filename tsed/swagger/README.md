@@ -14,8 +14,9 @@ page that links them.
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-swagger @radoslavirha/tsed-configuration \
-    @radoslavirha/tsed-logger @radoslavirha/tsed-platform @tsed/di @tsed/json-mapper @tsed/openspec \
-    @tsed/platform-http @tsed/platform-params @tsed/platform-views @tsed/schema @tsed/swagger
+    @radoslavirha/tsed-logger @radoslavirha/tsed-platform @radoslavirha/utils @tsed/di \
+    @tsed/json-mapper @tsed/openspec @tsed/platform-http \
+    @tsed/platform-params @tsed/platform-views @tsed/schema @tsed/swagger
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
