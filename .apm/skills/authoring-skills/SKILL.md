@@ -127,6 +127,9 @@ a PR branch cannot rewrite its own instructions. Keep that property:
 
 - A prompt that needs another prompt reads it from the default branch —
   `git show origin/main:.github/claude/<file>` — never from the checked-out branch.
+- Rules for every agent go into `.github/actions/agent-setup/shared-rules.md`, which is added to
+  each prompt. One of them: threads are read with `agent-thread`, never with `gh issue view`,
+  `gh pr view` or `gh api`, so that text by strangers does not reach an agent.
 - Point at a skill for a convention instead of restating it, and give the fallback path
   `.apm/skills/<name>/SKILL.md`, because `apm install` is allowed to fail in CI.
 - A procedure with more than a few steps opens with a one-line step list the agent can copy

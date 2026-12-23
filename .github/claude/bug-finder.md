@@ -11,9 +11,9 @@ Read AGENTS.md first.
 # Scope
 Pick the package with the review log — never by date arithmetic or your own choice:
 1. Find the open issue labeled `agent-review-log` titled `Agent review log`:
-     gh api "search/issues?q=repo:radoslavirha/toolkit-hub+is:issue+is:open+label:agent-review-log"
+     gh search issues --repo radoslavirha/toolkit-hub --label agent-review-log --state open --json number,title
    If none exists, create it with that title and label.
-2. Read all its comments. Each records one review as `<package-path> <UTC timestamp>`,
+2. Read all its comments with `agent-thread <N>`. Each records one review as `<package-path> <UTC timestamp>`,
    e.g. `tsed/mongoose/ 2026-10-03T14:07:00Z`. A package's last review is its
    newest comment.
 3. List the packages: `ls -d tsed/*/ packages/*/`.
@@ -33,8 +33,9 @@ types, behavior that contradicts the package's README or skill.
 NOT bugs: style, naming, refactors, missing docs, type-only nits, "could be cleaner".
 
 # Deduplicate before filing
-Search issues and PRs, open AND closed, by file path and by symptom. Use REST
-search (`gh search issues ...` or `gh api search/issues`), not `gh issue list`.
+Search issues and PRs, open AND closed, by file path and by symptom, with
+  gh search issues --repo radoslavirha/toolkit-hub --include-prs --json number,title,state,labels,author ...
+not `gh issue list`. `agent-thread <N>` shows a hit in full.
 Skip a candidate if an open issue or PR covers it, or a closed issue covers it
 with reason "not planned" (it was rejected).
 
