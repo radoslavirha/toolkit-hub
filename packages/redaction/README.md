@@ -16,7 +16,7 @@ Backed by [`fast-redact`](https://github.com/davidmarkclements/fast-redact).
 ## Installation
 
 ```bash
-pnpm --filter YOUR_PACKAGE add @radoslavirha/redaction
+pnpm --filter YOUR_PACKAGE add @radoslavirha/redaction zod
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.

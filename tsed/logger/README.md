@@ -14,7 +14,7 @@ is configured. Outside of Ts.ED use `@radoslavirha/logger` itself.
 ## Installation
 
 ```bash
-pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-logger
+pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-logger @tsed/core @tsed/di @tsed/json-mapper @tsed/platform-http
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.

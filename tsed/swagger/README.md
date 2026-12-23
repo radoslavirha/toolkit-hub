@@ -13,7 +13,9 @@ page that links them.
 ## Installation
 
 ```bash
-pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-swagger @tsed/swagger
+pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-swagger @radoslavirha/tsed-configuration \
+    @radoslavirha/tsed-logger @radoslavirha/tsed-platform @tsed/di @tsed/json-mapper @tsed/openspec \
+    @tsed/platform-http @tsed/platform-params @tsed/platform-views @tsed/schema @tsed/swagger
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
@@ -82,7 +84,7 @@ runtime, and after a build it silently matches nothing.
 import { BaseServer } from '@radoslavirha/tsed-platform';
 import { SwaggerController } from '@radoslavirha/tsed-swagger';
 import { Configuration } from '@tsed/di';
-import '@tsed/swagger';
+import '@tsed/swagger'; // registers the module that serves the documents
 import * as v1 from './controllers/v1/index.js';
 import * as v2 from './controllers/v2/index.js';
 
