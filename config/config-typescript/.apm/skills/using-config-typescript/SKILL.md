@@ -9,10 +9,7 @@ Every package extends a shared base rather than declaring compiler options itsel
 
 ```json
 {
-    "extends": "@radoslavirha/config-typescript/tsconfig.node.json",
-    "compilerOptions": {
-        "rootDir": "./src"
-    }
+    "extends": "@radoslavirha/config-typescript/tsconfig.node.json"
 }
 ```
 
@@ -49,6 +46,7 @@ used only in a constructor signature with `import type`; otherwise the build fai
 
 ## What still belongs in the package
 
-`rootDir` (normally `./src`), and genuinely package-specific flags such as extra `types`
-entries. Everything else — strictness, module resolution, target — comes from the base and
+Genuinely package-specific flags such as extra `types` entries. With a React base also `include`
+and, for a build with output, `rootDir` and `outDir`: the Ts.ED and Node.js bases set `rootDir` and
+`include` to `src`, the React bases do not. Everything else — strictness, module resolution, target — comes from the base and
 should not be restated, or packages drift apart silently.

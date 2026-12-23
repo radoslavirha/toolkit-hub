@@ -202,14 +202,13 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
      * remain cast-free. Call sites are protected at compile time by
      * `D extends MongoCreate<MONGO>`.
      *
-     * @param type The Mongoose document class constructor
      * @param data The create payload — base fields are forbidden by the type constraint
      * @returns A typed `MongoCreate<MONGO>` payload
      *
      * @example
      * ```typescript
      * buildMongoCreate(model: ItemModel): MongoCreate<Item> {
-     *   return this.buildMongoPayload(Item, {
+     *   return this.buildMongoPayload({
      *     name: this.getModelValue(model, 'name'),
      *   });
      * }
@@ -227,14 +226,13 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
      * remain cast-free. Call sites are protected at compile time by
      * `D extends MongoUpdate<MONGO>`.
      *
-     * @param type The Mongoose document class constructor
      * @param data The update payload — base fields are forbidden by the type constraint
      * @returns A typed `MongoUpdate<MONGO>` payload
      *
      * @example
      * ```typescript
      * buildMongoUpdate(model: ItemModel): MongoUpdate<Item> {
-     *   return this.buildMongoUpdatePayload(Item, {
+     *   return this.buildMongoUpdatePayload({
      *     name: this.getModelValue(model, 'name', true),
      *   });
      * }
@@ -262,18 +260,18 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
      * 
      * @example
      * ```typescript
-     * async modelToMongoCreateObject(model: ItemModel): Promise<MongoCreate<Item>> {
-     *   return {
+     * buildMongoCreate(model: ItemModel): MongoCreate<Item> {
+     *   return this.buildMongoPayload({
      *     name: this.getModelValue(model, 'name'),
      *     status: this.getModelValue(model, 'status'), // Uses default if undefined
-     *   };
+     *   });
      * }
      * 
      * // For updates, use patch mode to avoid overwriting with defaults
-     * async modelToMongoUpdateObject(model: ItemModel): Promise<MongoUpdate<Item>> {
-     *   return {
+     * buildMongoUpdate(model: ItemModel): MongoUpdate<Item> {
+     *   return this.buildMongoUpdatePayload({
      *     name: this.getModelValue(model, 'name', true), // Won't use default
-     *   };
+     *   });
      * }
      * ```
      */

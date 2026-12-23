@@ -7,544 +7,130 @@ tags: [tsed, openapi]
 
 # @radoslavirha/tsed-swagger
 
-Automated OpenAPI/Swagger documentation for Ts.ED applications with multi-version support, custom branding, and security scheme configuration. This package provides a declarative configuration approach for setting up Swagger UI with versioned API documentation, pre-configured security schemes, and seamless integration with Ts.ED's dependency injection system.
-
----
-
-## Contents
-
-- [🤖 Quick Reference for AI Agents](#-quick-reference-for-ai-agents)
-- [Installation](#installation)
-- [What's Included](#whats-included)
-- [Architecture Pattern](#architecture-pattern)
-- [Usage](#usage)
-- [API Reference](#api-reference)
-- [Advanced Patterns](#advanced-patterns)
-- [See Also](#see-also)
-- [Related Packages](#related-packages)
-
-## 🤖 Quick Reference for AI Agents
-
-**Purpose:** Automated OpenAPI/Swagger documentation with multi-version support for Ts.ED applications.
-
-**Install in pnpm monorepo:**
-```bash
-# From repository root
-pnpm --filter YOUR_SERVICE_NAME add @radoslavirha/tsed-swagger @radoslavirha/tsed-configuration @radoslavirha/tsed-platform @tsed/swagger @tsed/schema @tsed/di
-```
-
-**Essential Usage:**
-```typescript
-// 1. Bootstrap configuration (index.ts)
-import { SwaggerConfig, SwaggerProvider } from '@radoslavirha/tsed-swagger';
-
-const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
-  title: config.api.service,
-  version: config.api.version,
-  documents: [
-    CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-      docs: 'v1',
-      security: [SwaggerSecurityScheme.BEARER_JWT]
-    })
-  ]
-});
-const swaggerProvider = new SwaggerProvider(swaggerConfig);
-
-// 2. Server configuration
-import { SwaggerController } from '@radoslavirha/tsed-swagger';
-
-@Configuration({
-  mount: { '/api': controllers },
-  swagger: swaggerProvider.config  // Add Swagger settings
-})
-export class Server extends BaseServer {}
-
-// 3. Document controllers
-import { Docs } from '@radoslavirha/tsed-swagger';
-
-@Controller('/users')
-@Docs('v1')  // Include in v1 documentation
-export class UserController {
-  @Get('/:id')
-  @Returns(200, User)
-  async get(@PathParams('id') id: string): Promise<User> {}
-}
-```
-
-**Key Components:**
-- `SwaggerConfig` - Main configuration model
-- `SwaggerProvider` - Converts config to Ts.ED SwaggerSettings
-- `SwaggerController` - Custom-branded UI with version selector
-- `@Docs(version)` - Decorator to include controllers in specific API versions
-
-**Full documentation below** ↓
-
----
+Swagger UI and OpenAPI documents for a Ts.ED service, one document for each API version, and a landing
+page that links them.
 
 ## Installation
 
 ```bash
-# Install the package
-pnpm add @radoslavirha/tsed-swagger
-
-# Monorepo - install in specific workspace package
-pnpm --filter my-service add @radoslavirha/tsed-swagger
-
-# Install peer dependencies
-pnpm add @radoslavirha/tsed-configuration @radoslavirha/tsed-platform @tsed/di @tsed/json-mapper @tsed/openspec @tsed/platform-http @tsed/platform-params @tsed/platform-views @tsed/schema @tsed/swagger
+pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-swagger @radoslavirha/tsed-configuration \
+    @radoslavirha/tsed-logger @radoslavirha/tsed-platform @radoslavirha/utils @tsed/di \
+    @tsed/json-mapper @tsed/openspec @tsed/platform-http \
+    @tsed/platform-params @tsed/platform-views @tsed/schema @tsed/swagger
 ```
 
-See [root README](../../README.md#-installation) for registry setup and monorepo details.
-
-**Peer dependencies:**
-- `@radoslavirha/tsed-configuration` - Base configuration provider and API information
-- `@radoslavirha/tsed-platform` - Server bootstrapping and platform utilities
-- `@tsed/di` - Dependency injection decorators and services
-- `@tsed/json-mapper` - JSON serialization utilities
-- `@tsed/openspec` - OpenAPI specification types
-- `@tsed/platform-http` - HTTP platform abstraction
-- `@tsed/platform-params` - Parameter decorators for controllers
-- `@tsed/platform-views` - View rendering for custom Swagger UI
-- `@tsed/schema` - Schema and validation decorators
-- `@tsed/swagger` - Ts.ED's Swagger integration
-
-**Bundled dependencies:**
-- `@radoslavirha/types` - TypeScript utility types (included, no separate install needed)
-
-## What's Included
-
-### Core Components
-
-- **`SwaggerProvider`** - Converts declarative config into Ts.ED `SwaggerSettings[]`
-- **`SwaggerController`** - Custom-branded Swagger UI controller with version selector
-- **`SwaggerConfig`** - Main configuration model with all Swagger settings
-- **`SwaggerDocumentConfig`** - Per-version document configuration
-- **`SwaggerSecurityScheme`** - Enum for security schemes (BASIC, BEARER_JWT)
-
-## Architecture Pattern
-
-This package provides a declarative approach to configuring Swagger documentation in Ts.ED applications:
-
-```
-Configuration Layer
-    ↓
-SwaggerConfig + SwaggerDocumentConfig (Declarative Models)
-    ↓
-SwaggerProvider (Transformation Layer)
-    ↓
-Ts.ED SwaggerSettings[] (Framework Format)
-    ↓
-Server Configuration
-    ↓
-Swagger UI (Multiple Versions: /v1/docs, /v2/docs)
-```
-
-**Key Benefits:**
-- ✅ **Multi-Version Support:** Document different API versions separately (v1, v2, internal)
-- ✅ **Declarative Configuration:** Type-safe models instead of raw objects
-- ✅ **Security Schemes:** Pre-configured Basic and Bearer JWT authentication
-- ✅ **Custom Branding:** Branded landing page with version selector
-- ✅ **Reverse Proxy Support:** Automatic URL handling for proxied environments
-- ✅ **Integration:** Seamless integration with @radoslavirha/tsed-configuration
-- ✅ **Export Specs:** Optional OpenAPI spec file export for tooling
+The [root README](../../README.md#installation) has the registry set-up.
 
 ## Usage
 
-This package provides a complete solution for adding versioned Swagger documentation to your Ts.ED application. Follow these steps to set up comprehensive API documentation with multiple versions and security schemes.
+| Export | For |
+|---|---|
+| `SwaggerProvider` | turning a `SwaggerConfig` into the `swagger` settings of Ts.ED |
+| `SwaggerConfig`, `SwaggerDocumentConfig`, `SwaggerUIConfig` | the models of that configuration |
+| `SwaggerSecurityScheme` | naming a security scheme, in the configuration and in `@Security()` |
+| `SwaggerController` | the landing page with a link to each document |
 
-**Prerequisites:**
-Before setting up Swagger, ensure you have created a `ConfigService` following the [@radoslavirha/tsed-configuration](../configuration/#4-create-configservice-recommended-pattern) pattern. This provides access to API metadata (service name, version, description, publicURL) used in Swagger configuration.
+### 1. Describe the documents
 
-### 1. Create Swagger Configuration (Bootstrap/Index)
+`version` and `description` usually come from the configuration of the service, see
+[@radoslavirha/tsed-configuration](../configuration/README.md).
 
-Create your Swagger configuration in your application's bootstrap file (usually `index.ts` or `main.ts`). This configuration defines your API metadata, versions, and security requirements.
-
-```typescript
-// src/index.ts
-import { Logger } from '@radoslavirha/tsed-logger';
-import { injector } from '@tsed/di';
-import { Platform, ServerConfiguration } from '@radoslavirha/tsed-platform';
-import { 
-    SwaggerConfig, 
-    SwaggerDocumentConfig, 
-    SwaggerProvider,
-    SwaggerSecurityScheme 
-} from '@radoslavirha/tsed-swagger';
+```ts check
 import { CommonUtils } from '@radoslavirha/utils';
-import { Server } from './Server';
-import { ConfigService } from './config/ConfigService';
+import {
+    SwaggerConfig, SwaggerDocumentConfig, SwaggerProvider, SwaggerSecurityScheme, SwaggerUIConfig
+} from '@radoslavirha/tsed-swagger';
 
-const logger = injector().get<Logger>(Logger);
-
-try {
-    // Load application configuration
-    const config = injector().get<ConfigService>(ConfigService);
-
-    // Build Swagger configuration
-    const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
-        title: config.api.service,
-        version: config.api.version,
-        description: config.api.description,
-        serverUrl: config.api.publicURL, // For reverse proxy support
-        documents: [
-            // v1 API documentation
-            CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-                docs: 'v1',
-                security: [
-                    SwaggerSecurityScheme.BASIC,
-                    SwaggerSecurityScheme.BEARER_JWT
-                ],
-                outFile: './docs/swagger-v1.json' // Optional: export spec
-            }),
-            // v2 API documentation (JWT only)
-            CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-                docs: 'v2',
-                security: [SwaggerSecurityScheme.BEARER_JWT]
-            })
-        ],
-        swaggerUIOptions: {
-            validatorUrl: null, // Disable spec validation
-            deepLinking: true,
-            displayRequestDuration: true
-        }
-    });
-
-    // Convert config to Ts.ED format
-    const swaggerProvider = new SwaggerProvider(swaggerConfig);
-
-    // Bootstrap server with Swagger configuration
-    const configuration: ServerConfiguration = {
-        rootModule: Server,
-        ...config.server,
-        api: config.api,
-        swagger: swaggerProvider.config  // Inject Swagger settings
-    };
-
-    const platform = await Platform.bootstrap(configuration);
-    await platform.listen();
-} catch (error) {
-    logger.error('Bootstrap failed.', { error: error });
-    process.exit(1);
-}
-```
-
-**Key Points:**
-- `serverUrl` is crucial for reverse proxy/load balancer setups
-- Each document in `documents` array creates a separate Swagger UI
-- `outFile` optionally exports OpenAPI spec for client generation
-- `swaggerUIOptions` customizes Swagger UI appearance and behavior
-
-### 2. Mount Swagger Controller (Server Configuration)
-
-Mount the `SwaggerController` in your Ts.ED server configuration. This controller provides a custom-branded landing page that lists all your API versions.
-
-```typescript
-// src/Server.ts
-import { Configuration } from '@tsed/di';
-import { BaseServer } from '@radoslavirha/tsed-platform';
-import { SwaggerController } from '@radoslavirha/tsed-swagger';
-
-@Configuration({
-    mount: {
-        '/': [SwaggerController],  // Serves custom Swagger UI landing page at root
-        '/api/v1': [`${__dirname}/controllers/v1/**/*.ts`],
-        '/api/v2': [`${__dirname}/controllers/v2/**/*.ts`]
-    }
-})
-export class Server extends BaseServer {
-    $beforeRoutesInit(): void {
-        this.registerMiddlewares();
-    }
-}
-```
-
-**Key Points:**
-- Mount `SwaggerController` at root (`'/'`) for the documentation landing page
-- The controller automatically serves Swagger UI for each configured version
-- Version-specific controllers go in separate directories (v1, v2, etc.)
-- Landing page displays all versions with clickable links
-
-**What gets served:**
-- `GET /` - Custom landing page with version selector
-- `GET /v1/docs` - Swagger UI for v1 API
-- `GET /v1/docs/swagger.json` - OpenAPI spec for v1
-- `GET /v2/docs` - Swagger UI for v2 API
-- `GET /v2/docs/swagger.json` - OpenAPI spec for v2
-
-### 3. Document Controllers with @Docs() Decorator
-
-Assign controllers to specific API versions using the `@Docs()` decorator from `@tsed/swagger`. The decorator value must match the `docs` property in your `SwaggerDocumentConfig`.
-
-**Example: V1 Controller
-
-```typescript
-// src/controllers/v1/UserController.ts
-import { Controller, Inject } from '@tsed/di';
-import { Get, Post, Put, Delete, Returns, Security } from '@tsed/schema';
-import { Docs } from '@tsed/swagger';
-import { BodyParams, PathParams } from '@tsed/platform-params';
-import { SwaggerSecurityScheme } from '@radoslavirha/tsed-swagger';
-import { UserService } from '../../services/UserService';
-import { UserModel } from '../../models/UserModel';
-
-@Controller('/users')
-@Docs('v1')  // Associates this controller with v1 documentation
-export class UserControllerV1 {
-    @Inject()
-    private userService: UserService;
-
-    @Get('/')
-    @Returns(200, Array).Of(UserModel)
-    @Returns(401).Description('Unauthorized')
-    @Security(SwaggerSecurityScheme.BEARER_JWT)  // Requires JWT token
-    async getAll(): Promise<UserModel[]> {
-        return this.userService.findAll();
-    }
-}
-```
-
-**Key Points:**
-- `@Docs('v1')` value must match `SwaggerDocumentConfig.docs: 'v1'`
-- Use `@Security()` decorator to require authentication on endpoints
-- Apply `@Security()` at class level for global endpoint security
-- `@Security(name, ...scopes)` takes one scheme; extra arguments are OAuth scopes of that scheme, not further schemes
-- Stacking `@Security()` decorators requires all of the schemes (logical AND)
-- Use `@Returns()` for comprehensive response documentation
-- Controllers without `@Docs()` appear in all versions
-
-## API Reference
-
-### SwaggerConfig
-
-Main configuration model for the Swagger module. Defines global API metadata, document versions, and Swagger UI options.
-
-**Properties:**
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `title` | `string` | Yes | API title displayed in Swagger UI header |
-| `version` | `string` | Yes | Application version (from package.json or config) |
-| `description` | `string` | Yes | API description supporting Markdown |
-| `documents` | `SwaggerDocumentConfig[]` | Yes | Array of document version configurations |
-| `swaggerUIOptions` | `SwaggerUIConfig` | No | Swagger UI customization options |
-| `serverUrl` | `string` | No | Public server URL for reverse proxy setups; also published as the spec `servers` entry |
-
-**Example:**
-```typescript
 const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
-    title: 'E-Commerce API',
-    version: '2.1.0',
-    description: 'Comprehensive REST API for e-commerce platform',
-    serverUrl: 'https://api.example.com',
+    title: 'My API',
+    version: '1.0.0',
+    description: 'What the API is for',
     documents: [
         CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
             docs: 'v1',
-            security: [SwaggerSecurityScheme.BASIC]
+            security: [SwaggerSecurityScheme.BEARER_JWT]
         }),
         CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
             docs: 'v2',
-            security: [SwaggerSecurityScheme.BEARER_JWT]
+            security: [SwaggerSecurityScheme.BEARER_JWT, SwaggerSecurityScheme.BASIC],
+            outFile: './openapi-v2.json' // optional: also writes the document to a file
         })
     ],
-    swaggerUIOptions: {
-        deepLinking: true,
-        filter: true
-    }
+    swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, { validatorUrl: null })
 });
+
+export const swagger = new SwaggerProvider(swaggerConfig).config;
 ```
 
----
+Build the models with `CommonUtils.buildModelStrict`, not as object literals: it applies their defaults, and
+the compiler reports a missing property.
 
-### SwaggerDocumentConfig
+### 2. Pass the settings to the server
 
-Configuration model for a single API version/document. Each document represents a separate Swagger UI instance with its own security schemes and endpoints.
-
-**Properties:**
-
-| Property | Type | Required | Description |
-|----------|------|----------|-------------|
-| `docs` | `string` | Yes | Document identifier (e.g., 'v1', 'v2', 'internal') |
-| `security` | `SwaggerSecurityScheme[]` | No | Security schemes available in this document (defaults to `[]` — no authentication) |
-| `outFile` | `string` | No | File path to export OpenAPI spec |
-
-**Example:**
-```typescript
-const docConfig = CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-    docs: 'v1',
-    security: [
-        SwaggerSecurityScheme.BASIC,
-        SwaggerSecurityScheme.BEARER_JWT
-    ],
-    outFile: './docs/swagger-v1.json'
-});
-```
-
-**Usage Notes:**
-- `docs` value creates URL path: `/{docs}/docs` (e.g., `/v1/docs`)
-- `docs` must match `@Docs('v1')` decorator parameter in controllers
-- Multiple security schemes allow endpoints to choose authentication methods
-- `outFile` exports spec for client generation and documentation tools
-
----
-
-### SwaggerProvider
-
-Provider class that converts declarative {@link SwaggerConfig} into Ts.ED's `SwaggerSettings[]` format. Extends `BaseConfigProvider` from `@radoslavirha/tsed-configuration`.
-
-**Constructor:**
-```typescript
-new SwaggerProvider(config: SwaggerConfig)
-```
-
-**Property:**
-- `config: SwaggerSettings[]` - Ts.ED-compatible Swagger settings array
-
-**Behavior:**
-1. Transforms each `SwaggerDocumentConfig` into a `SwaggerSettings` object
-2. Generates OpenAPI 3.0.3 specification structure
-3. Configures security schemes based on `SwaggerDocumentConfig.security`
-4. Sets up Swagger UI paths and options
-5. Handles `serverUrl` for reverse proxy scenarios
-
-**Example Usage:**
-```typescript
-const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, { /* ... */ });
-const swaggerProvider = new SwaggerProvider(swaggerConfig);
-
+```ts
 const configuration: ServerConfiguration = {
-    swagger: swaggerProvider.config  // Use in server config
+    rootModule: Server,
+    ...config.server,
+    api: config.api,
+    swagger
 };
 ```
 
----
+### 3. Mount the controllers
 
-### SwaggerController
+Mount `SwaggerController` at the root path, and your own controllers by value. A glob is resolved at
+runtime, and after a build it silently matches nothing.
 
-Controller that serves a custom-branded landing page listing all Swagger document versions. Hidden from Swagger documentation itself.
+```ts
+import { BaseServer } from '@radoslavirha/tsed-platform';
+import { SwaggerController } from '@radoslavirha/tsed-swagger';
+import { Configuration } from '@tsed/di';
+import '@tsed/swagger'; // registers the module that serves the documents
+import * as v1 from './controllers/v1/index.js';
+import * as v2 from './controllers/v2/index.js';
 
-**Routes:**
-- `GET /` - Custom landing page with version selector
-- `GET /{version}/docs` - Swagger UI for specific version (handled by @tsed/swagger)
-- `GET /{version}/docs/swagger.json` - OpenAPI spec (handled by @tsed/swagger)
-
-**Features:**
-- Custom EJS view template
-- Automatic URL detection (handles proxies via headers)
-- Service name and version display
-- Clickable version cards
-
-**Usage:**
-```typescript
 @Configuration({
     mount: {
-        '/': [SwaggerController]
+        '/': [SwaggerController],
+        '/v1': Object.values(v1),
+        '/v2': Object.values(v2)
     }
 })
 export class Server extends BaseServer {}
 ```
 
----
+The landing page is at `/`, each document at `/{docs}/docs`, and its JSON at `/{docs}/docs/swagger.json`.
 
-### SwaggerSecurityScheme (Enum)
+### 4. Assign controllers to a document
 
-Enumeration of pre-configured security schemes for OpenAPI authentication.
+`@Docs()` comes from `@tsed/swagger` and takes the `docs` value of the document. A controller without it
+appears in no document.
 
-**Values:**
+```ts
+import { SwaggerSecurityScheme } from '@radoslavirha/tsed-swagger';
+import { Controller } from '@tsed/di';
+import { Get, Returns, Security } from '@tsed/schema';
+import { Docs } from '@tsed/swagger';
 
-| Value | Description | OpenAPI Mapping |
-|-------|-------------|-----------------|
-| `BASIC` | HTTP Basic authentication | `{ type: 'http', scheme: 'basic' }` |
-| `BEARER_JWT` | Bearer token with JWT format | `{ type: 'http', scheme: 'bearer', bearerFormat: 'JWT' }` |
-
-**Usage in Controllers:**
-```typescript
-// Single security scheme
+@Docs('v1')
+@Controller('/items')
 @Security(SwaggerSecurityScheme.BEARER_JWT)
-@Get('/profile')
-getProfile() {}
-
-// Multiple schemes, all required (logical AND)
-// Note: the second argument of @Security() is a scope, not another scheme
-@Security(SwaggerSecurityScheme.BASIC)
-@Security(SwaggerSecurityScheme.BEARER_JWT)
-@Post('/users')
-createUser() {}
-
-// Global security at class level
-@Controller('/admin')
-@Security(SwaggerSecurityScheme.BEARER_JWT)
-export class AdminController {
-    // All endpoints require JWT
+export class ItemController {
+    @Get('/')
+    @(Returns(200, Array).Of(ItemModel))
+    list() { /* … */ }
 }
 ```
 
-## Advanced Patterns
+`@Security()` takes one scheme: its further arguments are scopes, not schemes. Several decorators on one
+operation mean that all of the schemes are required. A scheme also has to be listed in `security` of the
+document, which is empty by default. The decorator only documents: it checks no credentials.
 
-### Reverse Proxy / Load Balancer Setup
+## Behind a proxy
 
-When your API is behind a reverse proxy or load balancer, use `serverUrl` to ensure Swagger UI generates correct request URLs:
+Set `serverUrl` to the public address, with the path prefix that the proxy strips, for example
+`https://api.example.com/my-api`. It is where Swagger UI loads the documents from, and the server that "Try
+it out" sends requests to. Without it both lose the prefix.
 
-```typescript
-const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
-    title: 'API',
-    version: '1.0.0',
-    serverUrl: 'https://api.example.com',  // Public-facing URL
-    documents: [
-        CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-            docs: 'v1',
-            security: [SwaggerSecurityScheme.BEARER_JWT]
-        })
-    ]
-});
-```
-
-**Scenario:** 
-- Internal server: `http://localhost:4000`
-- Nginx proxy: `https://api.example.com` → `http://localhost:4000`
-- Without `serverUrl`: Swagger UI tries to call `http://localhost:4000` (fails from client)
-- With `serverUrl`: Swagger UI correctly calls `https://api.example.com`
-
-`serverUrl` sets both where Swagger UI loads `swagger.json` from and the spec's `servers` entry
-(`servers: [{ url: serverUrl }]`), which is the base URL "Try it out" sends requests to. A proxy
-that strips a path prefix (`serverUrl: 'https://api.example.com/path'`) therefore keeps `/path`
-in "Try it out" requests.
-
-### Export Swagger Spec for Code Generation
-
-Export OpenAPI specifications to files for client generation and documentation:
-
-```typescript
-const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
-    title: 'API',
-    version: '1.0.0',
-    documents: [
-        CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-            docs: 'v1',
-            security: [SwaggerSecurityScheme.BEARER_JWT],
-            outFile: './docs/openapi-v1.json'  // Export spec to file
-        }),
-        CommonUtils.buildModelStrict(SwaggerDocumentConfig, {
-            docs: 'v2',
-            security: [SwaggerSecurityScheme.BEARER_JWT],
-            outFile: './docs/openapi-v2.json'
-        })
-    ]
-});
-```
-
-**Use cases:**
-- **Client Generation:** Use with `openapi-generator` or `swagger-codegen`
-- **Documentation Hosting:** Upload to external documentation platforms
-- **Contract Testing:** Validate API responses against spec
-- **Version Control:** Track API changes over time
-
-## See Also
-
-For integration patterns and architecture guidance, see [AGENTS.md](../../AGENTS.md)
-
-## Related Packages
-
-- [@radoslavirha/tsed-configuration](../configuration/) - Configuration management and API information
-- [@radoslavirha/tsed-platform](../platform/) - Server bootstrapping and platform utilities
-- [@radoslavirha/utils](../../packages/utils/) - Common utilities including `CommonUtils.buildModelStrict()`
-- [@radoslavirha/types](../../packages/types/) - TypeScript utility types including `EnumDictionary`
+The links on the landing page do not use `serverUrl`. They use `publicURL` of the
+[service configuration](../configuration/README.md), else the `Host` and `X-Forwarded-Proto` headers.

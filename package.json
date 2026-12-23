@@ -33,7 +33,7 @@
         "lint:fix": "pnpm --stream --recursive run lint:fix",
         "prepare": "husky",
         "sync:apm-versions": "bash scripts/sync-apm-versions.sh",
-        "test": "pnpm --stream --recursive --sequential run test",
+        "test": "node --test 'scripts/*.test.mjs' && pnpm --stream --recursive --sequential run test",
         "verify": "pnpm run lint && pnpm run build && pnpm run test",
         "version": "changeset version && pnpm sync:apm-versions && pnpm build:marketplace"
     },

@@ -84,8 +84,8 @@ stay additive — no breaking change to an exported API. Never edit
 .github/claude/ or .github/workflows/.
 Don't edit AGENTS.md unless the owner explicitly asks for it.
 If the fix changes documented behavior, update the package README and its skill
-(<package>/.apm/skills/) to match — see the `writing-package-readmes` and
-`authoring-skills` skills.
+(<package>/.apm/skills/) to match — see the rule
+`.apm/instructions/readmes.instructions.md` and the `authoring-skills` skill.
 If the right fix is ambiguous, needs an API break, or touches more than the one
 package: comment on the issue with your analysis and options, replace
 `agent-in-progress` with `agent-needs-human`, and stop without a PR.

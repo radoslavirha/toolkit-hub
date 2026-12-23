@@ -14,7 +14,6 @@
     "type": "module",
     "exports": {
         ".": "./src/index.mjs",
-        "./toolkit": "./src/toolkit.mjs",
         "./nullable": "./src/nullable.mjs"
     },
     "main": "src/index.mjs",

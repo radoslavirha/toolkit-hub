@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-10-02T18:01:41.648672+00:00'
+generated_at: '2026-12-23T18:26:34.956806+00:00'
 apm_version: 0.28.0
 dependencies: []
 deployments:
@@ -95,6 +95,24 @@ deployments:
   content_hash: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
 - kind: project-relative
   target: claude
+  value: .claude/rules/package-source.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:1b6ee3e88bca43aa2c09594a24f6894afb0b5f3ffa8075e25bab0e7d86130e20
+- kind: project-relative
+  target: claude
+  value: .claude/rules/readmes.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
+- kind: project-relative
+  target: claude
   value: .claude/skills/authoring-skills
   runtime: null
   scope: project
@@ -110,25 +128,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:242a5cbab94aa1e9de4f71ac35243e6bedc61b3b445ff7ed0238f0811f1e2523
-- kind: project-relative
-  target: claude
-  value: .claude/skills/maintaining-agents-md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/maintaining-agents-md/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:b6397f9ccc2dd5068e89e81109ad6a2b3aeb7094c65f0b49c7929b4f670363ff
+  content_hash: sha256:fa0d56e50a8a227486019790c91313d5e20abb333afe919f58d2e95dffb9bdff
 - kind: project-relative
   target: claude
   value: .claude/skills/releasing-packages
@@ -147,24 +147,6 @@ deployments:
   - .
   active_owner: .
   content_hash: sha256:ef415f13a9797096559e2b1515e8a89f24d069e4373844a2c9068265028f8cc6
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-package-readmes
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: null
-- kind: project-relative
-  target: claude
-  value: .claude/skills/writing-package-readmes/SKILL.md
-  runtime: null
-  scope: project
-  owners:
-  - .
-  active_owner: .
-  content_hash: sha256:64f0837b26be1bbf698688d80f8650feb9c438002697202c183b5a326502b104
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-tests
@@ -194,14 +176,12 @@ local_deployed_files:
 - .agents/skills/release-flow/SKILL.md
 - .agents/skills/tests
 - .agents/skills/tests/SKILL.md
+- .claude/rules/package-source.md
+- .claude/rules/readmes.md
 - .claude/skills/authoring-skills
 - .claude/skills/authoring-skills/SKILL.md
-- .claude/skills/maintaining-agents-md
-- .claude/skills/maintaining-agents-md/SKILL.md
 - .claude/skills/releasing-packages
 - .claude/skills/releasing-packages/SKILL.md
-- .claude/skills/writing-package-readmes
-- .claude/skills/writing-package-readmes/SKILL.md
 - .claude/skills/writing-tests
 - .claude/skills/writing-tests/SKILL.md
 local_deployed_file_hashes:
@@ -210,8 +190,8 @@ local_deployed_file_hashes:
   .agents/skills/package-skill-authoring/SKILL.md: sha256:d9dc5c8b5cc5cc22d0f6afb04072d4ff2f210342eb3aeb1851dce700c01c1456
   .agents/skills/release-flow/SKILL.md: sha256:65cfa6229b162e28a87fd985f5115726a292f30783d4906d699058793853ff48
   .agents/skills/tests/SKILL.md: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
-  .claude/skills/authoring-skills/SKILL.md: sha256:242a5cbab94aa1e9de4f71ac35243e6bedc61b3b445ff7ed0238f0811f1e2523
-  .claude/skills/maintaining-agents-md/SKILL.md: sha256:b6397f9ccc2dd5068e89e81109ad6a2b3aeb7094c65f0b49c7929b4f670363ff
+  .claude/rules/package-source.md: sha256:1b6ee3e88bca43aa2c09594a24f6894afb0b5f3ffa8075e25bab0e7d86130e20
+  .claude/rules/readmes.md: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
+  .claude/skills/authoring-skills/SKILL.md: sha256:fa0d56e50a8a227486019790c91313d5e20abb333afe919f58d2e95dffb9bdff
   .claude/skills/releasing-packages/SKILL.md: sha256:ef415f13a9797096559e2b1515e8a89f24d069e4373844a2c9068265028f8cc6
-  .claude/skills/writing-package-readmes/SKILL.md: sha256:64f0837b26be1bbf698688d80f8650feb9c438002697202c183b5a326502b104
   .claude/skills/writing-tests/SKILL.md: sha256:23decd8f5ea4ecb13edaf3b0645c6ad8324c07d2897870048067ef8b027b62f2

@@ -65,8 +65,8 @@ config/
 
 **`default.json` → `{NODE_ENV}.json` → environment variables.** Everything is merged and then
 validated against the schema, so a missing or malformed value fails at startup rather than at
-first read. `isTest` exists so code can branch on the test environment without re-reading
-`NODE_ENV` itself.
+first read. `NODE_ENV` only picks the file: do not branch on it or on `isTest`, add a key to the
+schema for that.
 
 Put a value in `default.json` when it is a sensible baseline, in an environment file when it
 genuinely differs per environment, and in an environment variable when it is a secret or
