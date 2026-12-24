@@ -46,8 +46,7 @@ export class ConfigService extends ConfigProvider<AppConfig> {
 ```
 
 `ConfigProvider` exposes typed accessors that a service should prefer over reaching into raw
-values: `config` (your validated object), `api`, `server`, `envs`, `packageJson`, and
-`isTest`. Sources — JSON files, environment variables, `package.json` — are merged and
+values: `config` (your validated object), `api`, `server`, `envs` and `packageJson`. Sources — JSON files, environment variables, `package.json` — are merged and
 validated before any of them are readable, so an invalid configuration fails at startup
 rather than at first use.
 
@@ -65,12 +64,18 @@ config/
 
 **`default.json` → `{NODE_ENV}.json` → environment variables.** Everything is merged and then
 validated against the schema, so a missing or malformed value fails at startup rather than at
-first read. `NODE_ENV` only picks the file: do not branch on it or on `isTest`, add a key to the
+first read. `NODE_ENV` only picks the file: do not branch on it, add a key to the
 schema for that.
 
 Put a value in `default.json` when it is a sensible baseline, in an environment file when it
 genuinely differs per environment, and in an environment variable when it is a secret or
 provided by the deployment.
+
+`server` holds the settings of Ts.ED plus `errorDetails`, off by default: it puts the message and the
+stack of an error into the answer. Set it in the JSON file of the place that should show them.
+
+A key of `server` replaces the default of `getServerDefaultConfig()` whole. Setting `ajv` therefore
+brings the rejected value back into validation errors; spread `getServerDefaultConfig().ajv` into yours.
 
 ## Read it the same way everywhere
 
@@ -101,12 +106,10 @@ it('CONFIGURATION.md matches the schema', async () => {
 });
 ```
 
-One size rule keeps the page short on GitHub: at every depth, an object, the items of an array or
-map, or a union variant whose table would hold more than `collapseThreshold` rows (default 5) gets
-its own closed `<details>` block, with its unions and its own big children inside; smaller ones
-stay open. A union's `one of N` heading and a section's own table always stay visible. Pass
-`collapseThreshold: Infinity` to keep everything open.
-Pass `collapseSections: true` to fold every top-level section's tables the same way.
+At every depth, an object, the items of an array or map, and a union variant get a closed
+`<details>` block of their own. A section's own table and a union's `one of N` heading stay visible;
+`collapseSections: true` folds the tables of the top-level sections too. `intro` replaces the text
+under the title.
 
 `vitest -u` rewrites the page. The page describes the **input** shape: a key with a default is
 optional, a transform's output is not shown, and a default that only a `z.preprocess` step

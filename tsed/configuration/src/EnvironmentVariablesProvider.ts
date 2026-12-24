@@ -20,13 +20,12 @@ export interface ENVS<TValue = string | undefined> {
  * 
  * @example
  * ```typescript
- * // PORT=3000 NODE_ENV=development node dist/index.js
+ * // PORT=3000 node dist/index.js
  * 
  * const envProvider = new EnvironmentVariablesProvider();
  * const env = envProvider.config;
  * 
  * const port = env.PORT; // '3000'
- * const nodeEnv = env.NODE_ENV; // 'development'
  * 
  * // Type-safe access with defaults
  * const apiUrl = env.API_URL ?? 'http://localhost:3000';

@@ -124,14 +124,6 @@ export class ConfigProvider<T extends BaseConfig> {
     public get server() {
         return ObjectUtils.cloneDeep(this._server); 
     }
-    
-    /**
-     * Checks if the current environment is test.
-     * @returns true if NODE_ENV is 'test'
-     */
-    public get isTest() {
-        return this.envs.NODE_ENV === 'test'; 
-    }
 
     /**
      * Creates a new configuration provider.
@@ -160,8 +152,7 @@ export class ConfigProvider<T extends BaseConfig> {
 
         this._server = <Partial<TsED.Configuration>>{
             ...getServerDefaultConfig(),
-            ...this._config.server,
-            envs: this.envs
+            ...this._config.server
         };
     }
 }

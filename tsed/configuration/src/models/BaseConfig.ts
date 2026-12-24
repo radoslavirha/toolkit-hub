@@ -22,7 +22,7 @@ import { ServerConfig } from './ServerConfig.js';
  */
 export const BaseConfig = z.object({
     /** TsED server configuration settings. */
-    server: ServerConfig.describe('Ts.ED server settings. Keys other than httpPort are passed to the Ts.ED server configuration unchanged.'),
+    server: ServerConfig.describe('Ts.ED server settings. Keys that are not described here are passed to the Ts.ED server configuration unchanged.'),
     /** Service name. If not set, the name from package.json will be used. */
     serviceName: z.string().optional().describe('Service name. Defaults to the name in package.json.'),
     /** Public URL of the service including protocol, domain and path if deployed behind a reverse proxy. */

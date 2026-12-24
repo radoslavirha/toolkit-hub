@@ -49,13 +49,15 @@ describe('ConfigProvider', () => {
             expect(loader.config).toStrictEqual({
                 test: 'value',
                 server: {
-                    httpPort: 4000
+                    httpPort: 4000,
+                    errorDetails: false
                 },
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });
             expect(loader.server).toStrictEqual({
                 httpPort: 4000,
+                errorDetails: false,
                 acceptMimes: ['application/json'],
                 httpsPort: false,
                 exclude: ['**/*.spec.ts'],
@@ -64,13 +66,14 @@ describe('ConfigProvider', () => {
                     additionalProperties: false
                 },
                 ajv: {
-                    returnsCoercedValues: true
+                    returnsCoercedValues: true,
+                    errorFormatter: expect.any(Function)
                 },
                 logger: {
                     ignoreUrlPatterns: ['^/health(/|$)', '^/healthz$']
-                },
-                envs: expect.any(Object)
+                }
             });
+            expect(loader.envs).toStrictEqual({ ...process.env });
         });
 
         it('Should pass with debug enabled', async () => {
@@ -84,13 +87,6 @@ describe('ConfigProvider', () => {
             expect(loader.config).toBeDefined();
         });
     
-        it('Should pass - isTest', async () => {
-            const loader = injector().get(ConfigProvider, { useOpts: options });
-            loader._envs.NODE_ENV = 'test';
-    
-            expect(loader.isTest).toStrictEqual(true);
-        });
-        
         it('Should load package.json', async () => {
             const loader = injector().get(ConfigProvider, { useOpts: options });
 
@@ -131,13 +127,15 @@ describe('ConfigProvider', () => {
             expect(loader.config).toStrictEqual({
                 test: 'value',
                 server: {
-                    httpPort: 4000
+                    httpPort: 4000,
+                    errorDetails: false
                 },
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });
             expect(loader.server).toStrictEqual({
                 httpPort: 4000,
+                errorDetails: false,
                 acceptMimes: ['application/json'],
                 httpsPort: false,
                 exclude: ['**/*.spec.ts'],
@@ -146,20 +144,14 @@ describe('ConfigProvider', () => {
                     additionalProperties: false
                 },
                 ajv: {
-                    returnsCoercedValues: true
+                    returnsCoercedValues: true,
+                    errorFormatter: expect.any(Function)
                 },
                 logger: {
                     ignoreUrlPatterns: ['^/health(/|$)', '^/healthz$']
-                },
-                envs: expect.any(Object)
+                }
             });
-        });
-    
-        it('Should pass - isTest', async () => {
-            const loader = new ConfigProvider<ConfigModel>(options);
-            loader._envs.NODE_ENV = 'test';
-    
-            expect(loader.isTest).toStrictEqual(true);
+            expect(loader.envs).toStrictEqual({ ...process.env });
         });
 
         it('Should pass with debug enabled', async () => {

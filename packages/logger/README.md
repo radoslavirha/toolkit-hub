@@ -65,8 +65,13 @@ export function report(error: Error, id: string): void {
 
 | Where the `Error` is | What is written |
 |---|---|
-| the metadata itself | `error_name`, `error_message`, `error_stack`, and its own enumerable properties such as `code` |
-| a top-level key of the metadata (`{ error }`), an own property of an `Error` (`originalError`), or a key from `metaProvider` | `name`, `message`, `stack` and its own enumerable properties, under that key |
+| the metadata itself | `error_name`, `error_message`, `error_stack` |
+| anywhere below it (`{ error }`, `{ job: { error } }`), or in the fields of `metaProvider` | `name`, `message`, `stack`, under its key |
+
+Nothing else of an error is written: HTTP clients and drivers keep requests and connection data on their
+errors. A property you need, such as `code`, goes into the metadata under a name of its own:
+`log.error('Read failed', { error, code: error.code })`. `error_name` holds the `code` of an error that has
+no name.
 
 ## Reserved keys
 

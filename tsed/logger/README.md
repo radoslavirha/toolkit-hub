@@ -129,7 +129,7 @@ What is logged is set in the configuration of the service. Everything is on by d
             "headers": { "enabled": false },
             "query": { "redactPaths": ["token"] },
             "request": { "redactPaths": ["password", "user.secret"] },
-            "response": { "redactPaths": ["items.*.token", "errors.*.data"] },
+            "response": { "redactPaths": ["items.*.token"] },
             "stack": false,
             "ignorePaths": ["/health", "/metrics"]
         }
@@ -149,8 +149,9 @@ What is logged is set in the configuration of the service. Everything is on by d
   the headers as they are. `"headers": { "enabled": true }` keeps the default.
 - **`response` is what the client receives:** fields hidden by `@Ignore` or `@Groups` are absent, and the
   selectors use the names of `@Name`. When a request failed and the handler returned nothing, it is the
-  error body of Ts.ED. A validation error carries the rejected value in `errors[].data`, so add
-  `errors.*.data` if it may hold a secret.
+  error body of Ts.ED. A validation error in it holds no rejected value with the
+  [server defaults](../configuration/README.md#server-defaults) of `@radoslavirha/tsed-configuration`; without
+  them the value is in the message and in `errors[].data`.
 
 ### Paths without a log line
 

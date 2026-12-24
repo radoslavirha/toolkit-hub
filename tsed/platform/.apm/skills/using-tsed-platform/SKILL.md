@@ -1,6 +1,6 @@
 ---
 name: using-tsed-platform
-description: Use when bootstrapping a Ts.ED service, writing a Server class, adding Express middleware, mounting controllers, or writing a handler that a controller delegates to. Covers Platform.bootstrap, extending BaseServer, the BaseHandler execute/performOperation split, and the mount and constructor mistakes that break dependency injection.
+description: Use when bootstrapping a Ts.ED service, writing a Server class, adding Express middleware, mounting controllers, writing a handler that a controller delegates to, or deciding what an error answer says. Covers Platform.bootstrap, extending BaseServer, the BaseHandler execute/performOperation split, the errorDetails setting, and the mount and constructor mistakes that break dependency injection.
 ---
 
 # Using @radoslavirha/tsed-platform
@@ -128,6 +128,22 @@ const config = injector().get<ConfigService>(ConfigService);
 // right — everywhere else
 constructor(private config: ConfigService) {}
 ```
+
+## Error answers
+
+`BaseServer` replaces Ts.ED's error filters. One setting decides, never the environment:
+`server.errorDetails` in the JSON configuration, `false` by default.
+
+- **Off:** an error that is not an HTTP exception answers only `InternalServerError`. An HTTP
+  exception (`NotFound`, `BadRequest`, …) answers with name, message and status.
+- **On:** both answer with name, message, status and stack.
+
+So throw an exception of `@tsed/exceptions` for everything the client should understand, with a
+message the client may read, and let the rest become a 500. Do not catch an error only to hide its
+message, and do not add a filter that branches on the environment.
+
+Import a filter of your own for `Error` or `Exception` **after** `@radoslavirha/tsed-platform`:
+Ts.ED keeps the one registered last, and in the other order yours never runs.
 
 ## Strict request validation
 

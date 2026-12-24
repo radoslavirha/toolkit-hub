@@ -48,6 +48,7 @@
         "@radoslavirha/config-tsdown": "workspace:*",
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
+        "@tsed/ajv": "catalog:tsed",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",
         "@tsed/json-mapper": "catalog:tsed",
@@ -62,6 +63,7 @@
         "zod": "catalog:"
     },
     "peerDependencies": {
+        "@tsed/ajv": "catalog:tsed",
         "@tsed/di": "catalog:tsed",
         "@tsed/schema": "catalog:tsed",
         "zod": "catalog:"

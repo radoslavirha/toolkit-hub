@@ -16,9 +16,11 @@ const numericString = (value: unknown): unknown =>
  * are forwarded to the server without being stripped.
  *
  * `httpPort` accepts a numeric string (as supplied by an environment variable mapping).
+ * `errorDetails` is read by the error filter of `@radoslavirha/tsed-platform`.
  */
 export const ServerConfig = z.looseObject({
-    httpPort: z.preprocess(numericString, z.number()).describe('HTTP port the server listens on. A numeric string (from an environment variable) is accepted.')
+    httpPort: z.preprocess(numericString, z.number()).describe('HTTP port the server listens on. A numeric string (from an environment variable) is accepted.'),
+    errorDetails: z.boolean().default(false).describe('Put the message and the stack of an error into the answer. When false, an unexpected error answers only InternalServerError, and an HTTP exception answers without its stack.')
 });
 
 /**
