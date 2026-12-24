@@ -140,7 +140,9 @@ constructor(private config: ConfigService) {}
 
 So throw an exception of `@tsed/exceptions` for everything the client should understand, with a
 message the client may read, and let the rest become a 500. Do not catch an error only to hide its
-message, and do not add a filter that branches on the environment.
+message, and do not add a filter that branches on the environment. Do not pass the caught error as
+second argument either (`new BadGateway('Upstream failed', error)`): Ts.ED appends its message to
+yours. Log it instead.
 
 Import a filter of your own for `Error` or `Exception` **after** `@radoslavirha/tsed-platform`:
 Ts.ED keeps the one registered last, and in the other order yours never runs.

@@ -51,4 +51,12 @@ describe('formatValidationError', () => {
         expect(formatValidationError(error)).toBe('Item.name Name is wrong');
         expect(JSON.stringify(error)).not.toContain('rejected');
     });
+
+    it('formats an error of a custom keyword that has no params', () => {
+        const error: Partial<AjvErrorObject> = createError({ message: 'must be even', data: 3 });
+        delete error.params;
+
+        expect(formatValidationError(error as AjvErrorObject)).toBe('Item.name must be even');
+        expect(error).not.toHaveProperty('data');
+    });
 });

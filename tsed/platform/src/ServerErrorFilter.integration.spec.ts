@@ -2,7 +2,7 @@ import SuperTest from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { BaseServer } from './BaseServer.js';
 import { Platform } from './Platform.js';
-import { ErrorController } from './test/ErrorController.js';
+import { TestErrorController } from './test/TestErrorController.js';
 import { silenceLogs } from './test/silenceLogs.js';
 
 // Not PlatformTest: it sets Ts.ED's `env` itself, and these tests are about the answer not depending on it.
@@ -10,7 +10,7 @@ const start = (errorDetails?: boolean): ReturnType<typeof Platform.bootstrap> =>
     Platform.bootstrap({
         rootModule: BaseServer,
         api: { service: 'test', version: '0.0.1' },
-        mount: { '/': [ErrorController] },
+        mount: { '/': [TestErrorController] },
         ...(errorDetails === undefined ? {} : { errorDetails })
     });
 
@@ -76,16 +76,16 @@ describe('ServerErrorFilter', () => {
                 message: 'broken inside',
                 status: 500,
                 errors: [],
-                stack: expect.stringContaining('ErrorController')
+                stack: expect.stringContaining('TestErrorController')
             });
 
             const database = await agent.get('/errors/database');
             expect(database.status).toBe(500);
-            expect(database.body).toMatchObject({ message: 'broken inside', status: 500, stack: expect.stringContaining('ErrorController') });
+            expect(database.body).toMatchObject({ message: 'broken inside', status: 500, stack: expect.stringContaining('TestErrorController') });
 
             const http = await agent.get('/errors/http');
             expect(http.status).toBe(404);
-            expect(http.body).toMatchObject({ name: 'NOT_FOUND', message: 'x', status: 404, stack: expect.stringContaining('ErrorController') });
+            expect(http.body).toMatchObject({ name: 'NOT_FOUND', message: 'x', status: 404, stack: expect.stringContaining('TestErrorController') });
         });
     });
 
@@ -108,7 +108,7 @@ describe('ServerErrorFilter', () => {
         expect(requestLog()).toMatchObject({
             error_name: 'Error',
             error_message: 'broken inside',
-            error_stack: expect.stringContaining('ErrorController')
+            error_stack: expect.stringContaining('TestErrorController')
         });
     });
 

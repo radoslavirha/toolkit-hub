@@ -38,7 +38,7 @@ export class ErrorBody {
 }
 
 @Controller('/errors')
-export class ErrorController {
+export class TestErrorController {
     @Get('/unexpected')
     public unexpected(): void {
         throw new Error('broken inside');

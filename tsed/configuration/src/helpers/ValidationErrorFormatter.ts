@@ -1,12 +1,13 @@
 import { type AjvErrorObject, defaultErrorFormatter } from '@tsed/ajv';
 
-type ValidationError = Pick<AjvErrorObject, 'data' | 'params'>;
+/** An error that a custom keyword reports may lack `params`. */
+type ValidationError = Pick<AjvErrorObject, 'data'> & Partial<Pick<AjvErrorObject, 'params'>>;
 
 /** `tagValue` is the value of a discriminator; `errors` are those that a custom message (`ajv-errors`) stands for. */
 const dropValues = (error: ValidationError): void => {
     delete error.data;
-    delete error.params.tagValue;
-    (error.params.errors as ValidationError[] | undefined)?.forEach(dropValues);
+    delete error.params?.tagValue;
+    (error.params?.errors as ValidationError[] | undefined)?.forEach(dropValues);
 };
 
 /**
