@@ -1,5 +1,5 @@
 ---
-"@radoslavirha/tsed-swagger": patch
+"@radoslavirha/tsed-swagger": minor
 ---
 
 - `validatorUrl` of Swagger UI is `null` unless `swaggerUIOptions` sets it, so no online validator is called.
