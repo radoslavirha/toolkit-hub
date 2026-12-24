@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-mongoose
 
+## 5.1.9
+
+### Patch Changes
+
+- [#498](https://github.com/radoslavirha/toolkit-hub/pull/498) [`43d1514`](https://github.com/radoslavirha/toolkit-hub/commit/43d1514b52c3284b9b38c07f63c4745a8b39f7e7) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Correct the doc comments of `MongoMapper`: `buildMongoPayload` and `buildMongoUpdatePayload` take only the data, not the document class. No runtime change.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.11.0
+  - @radoslavirha/tsed-common@0.7.6
+
 ## 5.1.8
 
 ### Patch Changes
