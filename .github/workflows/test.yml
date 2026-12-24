@@ -14,16 +14,14 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       actions: read
-      contents: read
-      pull-requests: read
     outputs:
-      tested: ${{ steps.check.outputs.tested }}
+      tested: ${{ steps.check.outputs.should_skip }}
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Check
+      - name: Look for a passed run on the same files
         id: check
-        uses: ./.github/actions/already-tested
+        # An error of this step only means that the checks run.
+        continue-on-error: true
+        uses: fkirc/skip-duplicate-actions@68d9818f695f5790eaca026a4c1531c4985ccc4b # v5.3.3
 
   test:
     name: Test
