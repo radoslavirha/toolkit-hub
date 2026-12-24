@@ -61,7 +61,7 @@ describe('SwaggerProvider', () => {
                         }
                     }
                 },
-                options: {}
+                options: { validatorUrl: null }
             },
             {
                 path: '/v2/docs',
@@ -84,7 +84,7 @@ describe('SwaggerProvider', () => {
                         }
                     }
                 },
-                options: {}
+                options: { validatorUrl: null }
             }
         ]);
     });
@@ -135,6 +135,7 @@ describe('SwaggerProvider', () => {
                     }
                 },
                 options: {
+                    validatorUrl: null,
                     urls: [
                         {
                             name: 'v1',
@@ -198,6 +199,21 @@ describe('SwaggerProvider', () => {
         expect(provider.config[0].options?.urls).toStrictEqual([
             { name: 'v1', url: 'https://api.example.com/v1/docs/swagger.json' }
         ]);
+    });
+    it.each([
+        ['is null without swaggerUIOptions', undefined, null],
+        ['is null when the options do not name it', { deepLinking: true }, null],
+        ['keeps a value that is set', { validatorUrl: 'https://validator.example.com' }, 'https://validator.example.com']
+    ])('validatorUrl %s', (_, swaggerUIOptions, expected) => {
+        const provider = new SwaggerProvider(CommonUtils.buildModel(SwaggerConfig, {
+            title: 'My API',
+            version: '1.0.0',
+            description: 'Description',
+            documents: [CommonUtils.buildModel(SwaggerDocumentConfig, { docs: 'v1' })],
+            swaggerUIOptions
+        }));
+
+        expect(provider.config[0].options?.validatorUrl).toBe(expected);
     });
     it('Should build settings for a document without security schemes', () => {
         const configuration = deserialize<SwaggerConfig>({

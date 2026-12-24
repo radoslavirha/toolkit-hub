@@ -1,5 +1,5 @@
 import fastRedact from 'fast-redact';
-import { CommonUtils, NumberUtils, ObjectUtils, StringUtils } from '@radoslavirha/utils';
+import { ArrayUtils, CommonUtils, NumberUtils, ObjectUtils, StringUtils } from '@radoslavirha/utils';
 
 /** A compiled redactor: serialises its input, censoring any configured paths. */
 export type RedactorFunction = (value: unknown) => string;
@@ -57,6 +57,9 @@ export class RedactionUtils {
      * - `["set-cookie"]` → bracket notation, **required** for names containing
      *   characters that are not valid identifiers (e.g. a hyphen)
      *
+     * For an array at the root the selectors apply to the array and to each object
+     * in it, so `authorization` also matches in `[{ "authorization": … }]`.
+     *
      * Values are always redacted on a JSON copy, never on the input itself:
      * `fast-redact` censors by assigning in place, which frozen objects,
      * non-writable and getter-only properties silently ignore, and a `toJSON()`
@@ -79,16 +82,16 @@ export class RedactionUtils {
      *   Nested and wildcard selectors stay exact.
      */
     public static compileRedactor(redactPaths: string[], options: { caseInsensitiveRoot?: boolean } = {}): RedactorFunction {
+        if (redactPaths.length === 0) {
+            return (value: unknown): string => RedactionUtils.stringifyForLog(RedactionUtils.decodeBinary(value));
+        }
+
         const redactor = fastRedact({
             paths: redactPaths,
             censor: RedactionUtils.REDACTED_VALUE,
-            serialize: RedactionUtils.stringifyForLog,
+            serialize: false,
             strict: false
-        }) as RedactorFunction;
-
-        if (redactPaths.length === 0) {
-            return (value: unknown): string => redactor(RedactionUtils.decodeBinary(value));
-        }
+        });
 
         const rootNames = options.caseInsensitiveRoot === true ? RedactionUtils.rootNames(redactPaths) : new Set<string>();
 
@@ -100,12 +103,23 @@ export class RedactionUtils {
             const decoded = RedactionUtils.decodeBinary(value);
             const copy = RedactionUtils.toWritableCopy(decoded, nonce, numbers);
 
-            // No copy means the value has no JSON form; censoring would write into the caller's object.
-            if (copy !== decoded) {
-                RedactionUtils.censorRootNames(copy, rootNames);
+            // No copy means the value has no JSON form: censoring writes into the caller's object, and only the last run can be restored.
+            const isCopy = copy !== decoded;
+
+            for (const root of isCopy ? RedactionUtils.roots(copy) : [copy]) {
+                if (isCopy) {
+                    RedactionUtils.censorRootNames(root, rootNames);
+                }
+
+                redactor(root);
             }
 
-            const serialized = redactor(copy);
+            const serialized = RedactionUtils.stringifyForLog(copy);
+
+            // After a copy as well: a value left in `redactor` would be written into the next object it restores.
+            if (ObjectUtils.isObject(copy) && !CommonUtils.isFunction(copy)) {
+                redactor.restore(copy);
+            }
 
             return numbers.length === 0 ? serialized : serialized.replace(placeholder, (_match, index: string) => numbers[Number(index)]);
         };
@@ -132,9 +146,16 @@ export class RedactionUtils {
         return names;
     }
 
+    /** What the selectors start from: the value itself and, when it is an array, each object in it. */
+    private static roots(copy: unknown): unknown[] {
+        return ArrayUtils.isArray(copy)
+            ? [copy, ...copy.filter((item) => ObjectUtils.isObject(item) && !ArrayUtils.isArray(item))]
+            : [copy];
+    }
+
     /** Censors, in place, root properties of a writable copy whose lowercased name is in `names`. */
     private static censorRootNames(copy: unknown, names: Set<string>): void {
-        if (names.size === 0 || !ObjectUtils.isObject(copy) || Array.isArray(copy)) {
+        if (names.size === 0 || !ObjectUtils.isObject(copy) || ArrayUtils.isArray(copy)) {
             return;
         }
 

@@ -9,7 +9,7 @@ import { SwaggerUIOptions } from '@tsed/swagger';
  * configuration options are supported.
  * 
  * Common options include:
- * - `validatorUrl`: URL to validate Swagger spec (set to `null` to disable)
+ * - `validatorUrl`: URL of an online validator for the documents (none unless set)
  * - `urls`: Array of API definition URLs (auto-configured if `serverUrl` is provided in {@link SwaggerConfig})
  * - `deepLinking`: Enable deep linking for tags and operations
  * - `displayOperationId`: Display operationId in operations list
@@ -28,7 +28,6 @@ import { SwaggerUIOptions } from '@tsed/swagger';
  *     description: 'API description',
  *     documents: [...],
  *     swaggerUIOptions: {
- *         validatorUrl: null,
  *         deepLinking: true,
  *         displayOperationId: true,
  *         filter: true,

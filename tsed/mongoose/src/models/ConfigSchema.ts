@@ -13,7 +13,7 @@ const MongoEnabledSchema = z.object({
 });
 
 const MongoDisabledSchema = z.object({
-    enabled: z.literal(false).optional(),
+    enabled: z.literal(false),
     url: z.string().optional(),
     connectionOptions: ConnectionOptionsSchema.optional()
 });

@@ -5,6 +5,7 @@ import { injector } from '@tsed/di';
 import { CommonUtils } from '@radoslavirha/utils';
 import { APIInformation } from './models/APIInformation.js';
 import { BaseConfig } from './models/BaseConfig.js';
+import { ServerConfig } from './models/ServerConfig.js';
 
 // Must match the config file in config/test.json
 const ConfigModel = BaseConfig.extend({
@@ -51,11 +52,13 @@ describe('ConfigProvider', () => {
                 server: {
                     httpPort: 4000
                 },
+                errorDetails: false,
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });
             expect(loader.server).toStrictEqual({
                 httpPort: 4000,
+                errorDetails: false,
                 acceptMimes: ['application/json'],
                 httpsPort: false,
                 exclude: ['**/*.spec.ts'],
@@ -64,13 +67,14 @@ describe('ConfigProvider', () => {
                     additionalProperties: false
                 },
                 ajv: {
-                    returnsCoercedValues: true
+                    returnsCoercedValues: true,
+                    errorFormatter: expect.any(Function)
                 },
                 logger: {
                     ignoreUrlPatterns: ['^/health(/|$)', '^/healthz$']
-                },
-                envs: expect.any(Object)
+                }
             });
+            expect(loader.envs).toStrictEqual({ ...process.env });
         });
 
         it('Should pass with debug enabled', async () => {
@@ -84,13 +88,6 @@ describe('ConfigProvider', () => {
             expect(loader.config).toBeDefined();
         });
     
-        it('Should pass - isTest', async () => {
-            const loader = injector().get(ConfigProvider, { useOpts: options });
-            loader._envs.NODE_ENV = 'test';
-    
-            expect(loader.isTest).toStrictEqual(true);
-        });
-        
         it('Should load package.json', async () => {
             const loader = injector().get(ConfigProvider, { useOpts: options });
 
@@ -117,6 +114,20 @@ describe('ConfigProvider', () => {
         });
     });
 
+    describe('errorDetails', () => {
+        it('Should reach the server configuration', () => {
+            const schema = ConfigModel.extend({ errorDetails: z.boolean().default(true) });
+
+            expect(new ConfigProvider({ schema }).server).toHaveProperty('errorDetails', true);
+        });
+
+        it('Should not be taken from the server block', () => {
+            const schema = ConfigModel.extend({ server: ServerConfig.extend({ errorDetails: z.boolean().default(true) }) });
+
+            expect(new ConfigProvider({ schema }).server).toHaveProperty('errorDetails', false);
+        });
+    });
+
     describe('Should work without DI', () => {
 
         it('Should pass', async () => {
@@ -133,11 +144,13 @@ describe('ConfigProvider', () => {
                 server: {
                     httpPort: 4000
                 },
+                errorDetails: false,
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });
             expect(loader.server).toStrictEqual({
                 httpPort: 4000,
+                errorDetails: false,
                 acceptMimes: ['application/json'],
                 httpsPort: false,
                 exclude: ['**/*.spec.ts'],
@@ -146,20 +159,14 @@ describe('ConfigProvider', () => {
                     additionalProperties: false
                 },
                 ajv: {
-                    returnsCoercedValues: true
+                    returnsCoercedValues: true,
+                    errorFormatter: expect.any(Function)
                 },
                 logger: {
                     ignoreUrlPatterns: ['^/health(/|$)', '^/healthz$']
-                },
-                envs: expect.any(Object)
+                }
             });
-        });
-    
-        it('Should pass - isTest', async () => {
-            const loader = new ConfigProvider<ConfigModel>(options);
-            loader._envs.NODE_ENV = 'test';
-    
-            expect(loader.isTest).toStrictEqual(true);
+            expect(loader.envs).toStrictEqual({ ...process.env });
         });
 
         it('Should pass with debug enabled', async () => {

@@ -161,6 +161,9 @@ export class ItemService {
 
 - **Spread `mongoToModelBase` into `buildModelStrict`.** It returns only the three base fields, so the compiler
   still reports each field of the model that you forgot.
+- **Build payloads with `buildMongoPayload` and `buildMongoUpdatePayload`.** Data without a type may carry more than
+  the types allow. Both drop `id`, `_id`, `createdAt`, `updatedAt` and every top-level key that starts with `$`, so
+  an operator such as `$unset` belongs in the repository.
 - **Guard every query by id with `isValidId`.** For an id like `not-an-id` Mongoose throws a `CastError`, and the
   caller gets an error instead of "not found".
 - **Read with `.lean()` and pass the result through `deserialize`.** `create` has no `.lean()`, so it needs
@@ -224,7 +227,7 @@ import { MongoConfigSchema } from '@radoslavirha/tsed-mongoose';
 export const AppConfigSchema = BaseConfig.extend({ mongodb: MongoConfigSchema });
 ```
 
-`url` is required only when `enabled` is `true`. The schema does not connect: pass the values to the `mongoose`
+`enabled` is required, and `url` too when it is `true`. The schema does not connect: pass the values to the `mongoose`
 setting of Ts.ED.
 
 ## Transactions

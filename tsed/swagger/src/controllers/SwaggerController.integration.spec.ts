@@ -69,6 +69,7 @@ describe('SwaggerController', () => {
         expect(minified).toContain(`<h1>My API 1.0.0</h1>`);
         expect(minified).toContain(`<li><a href="http://api.example.com/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
         expect(minified).toContain(`<li><a href="http://api.example.com/v2/docs/"><span>API v2</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(new Set(response.text.match(/\/\/[\w.-]+/g))).toStrictEqual(new Set(['//api.example.com']));
         expect(response.status).toStrictEqual(200);
     });
 

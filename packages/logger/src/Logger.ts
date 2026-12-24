@@ -150,7 +150,7 @@ export class Logger<T extends object = object> {
         }
 
         const baseMeta = this.metaProvider?.();
-        const metadata = { ...Logger.serializeNestedErrors(baseMeta), ...Logger.serializeMeta(meta) };
+        const metadata = { ...Logger.serializeMeta(baseMeta), ...Logger.serializeMeta(meta) };
 
         // Single-object form: the (level, msg, meta) form appends `meta.message` to the body.
         // `scope` is added here, not through Winston's child(): its write copies the record with
@@ -174,31 +174,24 @@ export class Logger<T extends object = object> {
     }
 
     /**
-     * Makes `Error` instances survive the object spread and JSON serialisation.
-     * A top-level `Error` becomes `error_name` / `error_message` / `error_stack` fields;
-     * an `Error` value one level down becomes `{ name, message, stack }`.
+     * An `Error` passed as metadata becomes `error_name` / `error_message` / `error_stack` fields. Its
+     * own properties are left out: HTTP clients and drivers keep requests and connection data there.
      */
-    private static serializeMeta(meta?: object | null): object | undefined {
-        if (Error.isError(meta)) {
-            return { ...Logger.serializeNestedErrors(meta), ...LogErrorUtils.toFields(meta) };
-        }
-        return Logger.serializeNestedErrors(meta);
+    private static serializeMeta(meta?: object | null): object | null | undefined {
+        return Error.isError(meta) ? LogErrorUtils.toFields(meta) : meta;
     }
 
-    /** Replaces each `Error` among the own enumerable values of `meta` with `{ name, message, stack }`. */
-    private static serializeNestedErrors(meta?: object | null): object | undefined {
-        if (CommonUtils.isNil(meta)) {
-            return undefined;
+    /**
+     * JSON replacer: an `Error` at any depth becomes `{ name, message, stack }`, a bigint its digits (as
+     * Winston does without a replacer). The value is read from its holder, because an error with a
+     * `toJSON` of its own arrives here already converted.
+     */
+    private static serializeValue(this: unknown, key: string, value: unknown): unknown {
+        const original = (this as Record<string, unknown>)[key];
+        if (Error.isError(original)) {
+            return { name: original.name, message: original.message, stack: original.stack };
         }
-        if (!Object.values(meta).some((value) => Error.isError(value))) {
-            return meta;
-        }
-        return Object.fromEntries(
-            Object.entries(meta).map(([key, value]) => [
-                key,
-                Error.isError(value) ? { ...value, name: value.name, message: value.message, stack: value.stack } : value
-            ])
-        );
+        return typeof value === 'bigint' ? value.toString() : value;
     }
 
     private static buildLogger(options: LoggerOptions): winston.Logger {
@@ -221,7 +214,7 @@ export class Logger<T extends object = object> {
                             timestamp, level, message, ...rest
                         };
                     })(),
-                    winston.format.json({ deterministic: false })
+                    winston.format.json({ deterministic: false, replacer: Logger.serializeValue })
                 ),
                 stderrLevels: [LogLevel.ERROR, LogLevel.FATAL]
             })

@@ -252,11 +252,27 @@ describe('Logger', () => {
             expect(line['error_stack']).toBe(error.stack);
         });
 
-        it('keeps own enumerable properties of an Error passed as meta', () => {
-            const logger = new Logger();
-            logger.error('Read failed', Object.assign(new Error('missing'), { code: 'ENOENT' }));
+        it('leaves out the other properties of an Error passed as meta', () => {
+            const logger = new Logger().child('HTTP');
+            const error = Object.assign(new Error('missing'), { code: 'ENOENT', config: { headers: {} }, scope: 'x' });
+            logger.error('Read failed', error);
 
-            expect(getLine()).toMatchObject({ error_message: 'missing', code: 'ENOENT' });
+            expect(getLine()).toStrictEqual({
+                timestamp: expect.any(String),
+                level: 'error',
+                message: 'Read failed',
+                scope: 'HTTP',
+                error_name: 'Error',
+                error_message: 'missing',
+                error_stack: error.stack
+            });
+        });
+
+        it('uses the code as error_name when an Error passed as meta has no name', () => {
+            const logger = new Logger();
+            logger.error('Read failed', Object.assign(new Error('missing'), { name: undefined, code: 'ENOENT' }));
+
+            expect(getLine()['error_name']).toBe('ENOENT');
         });
 
         it('keeps the error name, message and stack when an Error is nested in meta', () => {
@@ -269,14 +285,30 @@ describe('Logger', () => {
             expect(line['error']).toEqual({ name: 'TypeError', message: 'card declined', stack: error.stack });
         });
 
-        it('keeps the error name, message and stack of an Error held in an own property of an Error passed as meta', () => {
+        it('leaves out the other properties of a nested Error, at any depth', () => {
             const logger = new Logger();
-            const inner = new Error('connection refused');
-            logger.error('Payment failed', Object.assign(new Error('Query failed'), { originalError: inner }));
+            const error = Object.assign(new Error('refused'), { code: 'ECONNREFUSED', config: { headers: {} } });
+            logger.error('Sync failed', { error, job: { id: 'j-1', attempts: [error] } });
 
-            const line = getLine();
-            expect(line['error_message']).toBe('Query failed');
-            expect(line['originalError']).toEqual({ name: 'Error', message: 'connection refused', stack: inner.stack });
+            const written = { name: 'Error', message: 'refused', stack: error.stack };
+            expect(getLine()).toMatchObject({ error: written, job: { id: 'j-1', attempts: [written] } });
+            expect(capturedLines[0]).not.toContain('config');
+            expect(capturedLines[0]).not.toContain('ECONNREFUSED');
+        });
+
+        it('leaves out the other properties of a nested Error that has a toJSON', () => {
+            const logger = new Logger();
+            const error = Object.assign(new Error('refused'), { toJSON: () => ({ message: 'refused', config: {} }) });
+            logger.error('Sync failed', { error });
+
+            expect(getLine()['error']).toStrictEqual({ name: 'Error', message: 'refused', stack: error.stack });
+        });
+
+        it('writes a bigint as text', () => {
+            const logger = new Logger();
+            logger.info('Counted', { total: 10n });
+
+            expect(getLine()['total']).toBe('10');
         });
 
         it('keeps the error name, message and stack of an Error created in another realm', () => {
@@ -377,18 +409,6 @@ describe('Logger', () => {
             logger.info('Webhook received', JSON.parse('{"__proto__":{"role":"admin"},"event":"push"}') as object);
 
             expect(getLine()).toMatchObject({ event: 'push', meta___proto__: { role: 'admin' } });
-        });
-
-        it('renames reserved keys carried by an Error passed as meta', () => {
-            const logger = new Logger().child('PAYMENT');
-            logger.error('Payment failed', Object.assign(new Error('card declined'), { scope: 'checkout' }));
-
-            expect(getLine()).toMatchObject({
-                message: 'Payment failed',
-                scope: 'PAYMENT',
-                meta_scope: 'checkout',
-                error_message: 'card declined'
-            });
         });
 
         it('keeps a stack key in meta as a plain field', () => {

@@ -41,9 +41,10 @@ variable parts in the metadata, not interpolated into the message, or the lines 
 groupable.
 
 Pass a caught `Error` straight in as the metadata — `log.error('Payment failed', error)` emits
-`error_name`, `error_message` and `error_stack` fields. An `Error` nested one level down
-(`{ orderId, error }`, or a wrapper error's `originalError` property) is emitted as
-`{ name, message, stack }`. To combine an error with other
+`error_name`, `error_message` and `error_stack` fields. An `Error` nested at any depth
+(`{ orderId, error }`) is emitted as `{ name, message, stack }`. Its other properties (`code`,
+`config`, a wrapped `originalError`) are never emitted: when a line needs one, put that one value
+into the metadata yourself, `{ error, code: error.code }`. To combine an error with other
 flat fields, spread `LogErrorUtils.toFields(error)` into the metadata. Don't copy
 `error.message` into the metadata by hand.
 

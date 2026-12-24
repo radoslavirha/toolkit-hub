@@ -22,4 +22,16 @@ describe('BaseConfig', () => {
         expect(result).not.toHaveProperty('version');
         expect(result).not.toHaveProperty('description');
     });
+
+    it('switches errorDetails off when it is not set', () => {
+        expect(BaseConfig.parse({ server: { httpPort: 4000 } }).errorDetails).toBe(false);
+    });
+
+    it('accepts errorDetails', () => {
+        expect(BaseConfig.parse({ server: { httpPort: 4000 }, errorDetails: true }).errorDetails).toBe(true);
+    });
+
+    it.each(['true', 'false', 1, null])('rejects errorDetails %j', (errorDetails) => {
+        expect(BaseConfig.safeParse({ server: { httpPort: 4000 }, errorDetails }).success).toBe(false);
+    });
 });

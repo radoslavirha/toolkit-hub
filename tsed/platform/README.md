@@ -14,7 +14,8 @@ and structured logs, and a base class for handlers.
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-platform @radoslavirha/tsed-logger @tsed/ajv @tsed/core @tsed/di \
-    @tsed/platform-express @tsed/platform-http @tsed/platform-log-request @tsed/platform-params @tsed/schema ajv
+    @tsed/exceptions @tsed/platform-exceptions @tsed/platform-express @tsed/platform-http \
+    @tsed/platform-log-request @tsed/platform-params @tsed/schema ajv
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
@@ -140,6 +141,32 @@ throws it again, under the class name as scope. For an operation without input u
 
 They arrive with the scope `TSED`. Their `debug` and `trace` lines are dropped whatever level you set, because
 modules of Ts.ED log secrets there: `@tsed/mongoose` logs the connection options with the password.
+
+## Error answers
+
+`BaseServer` replaces the error filters of Ts.ED. What an answer says depends on one setting, `errorDetails`, and is the
+same wherever the service runs:
+
+| What the handler throws | `errorDetails: false`, the default | `errorDetails: true` |
+|---|---|---|
+| an HTTP exception of `@tsed/exceptions`, such as `NotFound` | name, message, status and validation errors | the same and the stack |
+| any other error | its status, else 500, and only the text `InternalServerError` | name, message, status and stack |
+
+Set it in the configuration of the service. `config.server` of
+[@radoslavirha/tsed-configuration](../configuration/README.md) hands it to the server:
+
+```json
+{ "server": { "httpPort": 4000 }, "errorDetails": true }
+```
+
+- **The message of an HTTP exception always reaches the client.** Put nothing in it that the client may not read.
+  An error passed as second argument, as in `new BadGateway('Upstream failed', error)`, counts: Ts.ED appends its message.
+  Log that error instead.
+- **The log has name, message and stack either way.**
+- **A validation error never repeats the rejected value,** see
+  [Server defaults](../configuration/README.md#server-defaults).
+- **A filter of your own** for `Error`, `Exception`, `MongooseError` or `MongoError` has to be imported after this
+  package: Ts.ED keeps the one registered last. A filter for a class of your own works in any order.
 
 ## Strict request validation
 

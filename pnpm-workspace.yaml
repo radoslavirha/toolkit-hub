@@ -47,11 +47,13 @@ catalogs:
     '@tsed/ajv': 8.53.2
     '@tsed/core': 8.53.2
     '@tsed/di': 8.53.2
+    '@tsed/exceptions': 8.53.2
     '@tsed/json-mapper': 8.53.2
     '@tsed/logger': 8.0.7
     '@tsed/logger-connect': 8.0.7
     '@tsed/mongoose': 8.53.2
     '@tsed/openspec': 8.53.2
+    '@tsed/platform-exceptions': 8.53.2
     '@tsed/platform-express': 8.53.2
     '@tsed/platform-http': 8.53.2
     '@tsed/platform-log-request': 8.53.2

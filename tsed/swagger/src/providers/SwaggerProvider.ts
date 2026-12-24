@@ -44,7 +44,7 @@ import { SwaggerUIConfig } from '../models/SwaggerUIConfig.js';
  *         })
  *     ],
  *     swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, {
- *         validatorUrl: null
+ *         displayOperationId: true
  *     }),
  *     serverUrl: config.api.publicURL
  * });
@@ -108,7 +108,7 @@ export class SwaggerProvider extends BaseConfigProvider<SwaggerSettings[]> {
      * - API metadata (title, version, description)
      * - `servers: [{ url: serverUrl }]` when `serverUrl` is set, so "Try it out" keeps proxy path prefixes
      * - Security schemes mapped from {@link SWAGGER_SECURITY_SCHEMES}
-     * - Swagger UI options with optional auto-generated URLs
+     * - Swagger UI options with optional auto-generated URLs, and no online validator unless `validatorUrl` is set
      * 
      * @param config - Global Swagger configuration
      * @param settings - Document-specific configuration
@@ -118,6 +118,9 @@ export class SwaggerProvider extends BaseConfigProvider<SwaggerSettings[]> {
      */
     private static generateSettings(config: SwaggerConfig, settings: SwaggerDocumentConfig): SwaggerSettings {
         const swaggerUIOptions = serialize(config.swaggerUIOptions ?? {}, { type: SwaggerUIConfig });
+
+        // Swagger UI sends the address of the document to an online validator unless this is null.
+        swaggerUIOptions.validatorUrl ??= null;
 
         if (config.serverUrl && !swaggerUIOptions.urls) {
             const serverUrl = config.serverUrl.replace(/\/+$/, '');

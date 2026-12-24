@@ -1,3 +1,5 @@
+import { formatValidationError } from './ValidationErrorFormatter.js';
+
 /**
  * Returns default server configuration.
  */
@@ -11,7 +13,8 @@ export const getServerDefaultConfig = (): Partial<TsED.Configuration> => ({
         additionalProperties: false
     },
     ajv: {
-        returnsCoercedValues: true
+        returnsCoercedValues: true,
+        errorFormatter: formatValidationError
     },
     // Kubernetes probe endpoints. Suppresses `@tsed/platform-log-request`'s
     // `request.end` line; the @radoslavirha/tsed-logger equivalent is suppressed

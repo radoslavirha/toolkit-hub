@@ -98,6 +98,9 @@ catalogs:
     '@tsed/di':
       specifier: 8.53.2
       version: 8.53.2
+    '@tsed/exceptions':
+      specifier: 8.53.2
+      version: 8.53.2
     '@tsed/json-mapper':
       specifier: 8.53.2
       version: 8.53.2
@@ -111,6 +114,9 @@ catalogs:
       specifier: 8.53.2
       version: 8.53.2
     '@tsed/openspec':
+      specifier: 8.53.2
+      version: 8.53.2
+    '@tsed/platform-exceptions':
       specifier: 8.53.2
       version: 8.53.2
     '@tsed/platform-express':
@@ -540,6 +546,9 @@ importers:
       '@radoslavirha/config-vitest':
         specifier: workspace:*
         version: link:../../config/config-vitest
+      '@tsed/ajv':
+        specifier: catalog:tsed
+        version: 8.53.2(@tsed/core@8.53.2)(@tsed/di@8.53.2(@tsed/core@8.53.2)(@tsed/hooks@8.53.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.2(@tsed/core@8.53.2))(@tsed/schema@8.53.2(@tsed/core@8.53.2)(@tsed/hooks@8.53.2)(@tsed/openspec@8.53.2))(ajv-errors@3.0.0(ajv@8.20.0))(ajv@8.20.0)
       '@tsed/core':
         specifier: catalog:tsed
         version: 8.53.2
@@ -786,6 +795,12 @@ importers:
       '@tsed/di':
         specifier: catalog:tsed
         version: 8.53.2(@tsed/core@8.53.2)(@tsed/hooks@8.53.2)(@tsed/logger@8.0.7)
+      '@tsed/exceptions':
+        specifier: catalog:tsed
+        version: 8.53.2(@tsed/core@8.53.2)
+      '@tsed/platform-exceptions':
+        specifier: catalog:tsed
+        version: 8.53.2(@tsed/core@8.53.2)(@tsed/di@8.53.2(@tsed/core@8.53.2)(@tsed/hooks@8.53.2)(@tsed/logger@8.0.7))(@tsed/exceptions@8.53.2(@tsed/core@8.53.2))(@tsed/schema@8.53.2(@tsed/core@8.53.2)(@tsed/hooks@8.53.2)(@tsed/openspec@8.53.2))
       '@tsed/platform-express':
         specifier: catalog:tsed
         version: 8.53.2(843bb9d53d125b6264cee02900e11bd1)

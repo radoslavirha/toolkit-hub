@@ -118,19 +118,11 @@ export class ConfigProvider<T extends BaseConfig> {
     }
     
     /**
-     * Gets immutable server configuration.
+     * Gets immutable server configuration, with `errorDetails` for the error filter of `@radoslavirha/tsed-platform`.
      * @returns Deep clone of the Ts.ED server configuration
      */
     public get server() {
         return ObjectUtils.cloneDeep(this._server); 
-    }
-    
-    /**
-     * Checks if the current environment is test.
-     * @returns true if NODE_ENV is 'test'
-     */
-    public get isTest() {
-        return this.envs.NODE_ENV === 'test'; 
     }
 
     /**
@@ -161,7 +153,7 @@ export class ConfigProvider<T extends BaseConfig> {
         this._server = <Partial<TsED.Configuration>>{
             ...getServerDefaultConfig(),
             ...this._config.server,
-            envs: this.envs
+            errorDetails: this._config.errorDetails
         };
     }
 }

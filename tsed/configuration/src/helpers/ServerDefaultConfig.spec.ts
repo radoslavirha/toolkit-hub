@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { getServerDefaultConfig } from './ServerDefaultConfig.js';
+import { formatValidationError } from './ValidationErrorFormatter.js';
 
 describe('getServerDefaultConfig', () => {
     describe('Default configuration values', () => {
@@ -16,7 +17,8 @@ describe('getServerDefaultConfig', () => {
                     additionalProperties: false
                 },
                 ajv: {
-                    returnsCoercedValues: true
+                    returnsCoercedValues: true,
+                    errorFormatter: formatValidationError
                 },
                 logger: {
                     ignoreUrlPatterns: ['^/health(/|$)', '^/healthz$']
@@ -57,10 +59,11 @@ describe('getServerDefaultConfig', () => {
             });
         });
 
-        it('Should configure ajv with returnsCoercedValues true', () => {
+        it('Should configure ajv with returnsCoercedValues true and errors without the rejected value', () => {
             const config = getServerDefaultConfig();
             expect(config.ajv).toStrictEqual({
-                returnsCoercedValues: true
+                returnsCoercedValues: true,
+                errorFormatter: formatValidationError
             });
         });
 
