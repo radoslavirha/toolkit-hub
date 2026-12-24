@@ -1,5 +1,18 @@
 # @radoslavirha/tsed-mongoose
 
+## 6.0.0
+
+### Major Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0) Thanks [@radoslavirha](https://github.com/radoslavirha)! - - `buildMongoPayload` and `buildMongoUpdatePayload` drop `id`, `_id`, `createdAt`, `updatedAt` and every top-level key that starts with `$`. The types forbade the four fields already.
+  - `MongoConfigSchema` requires `enabled`. A configuration without it counted as switched off; write `"enabled": false`. A `CONFIGURATION.md` rendered from the schema changes, so write it anew with `vitest -u`.
+
+### Patch Changes
+
+- Updated dependencies [[`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/utils@0.11.1
+  - @radoslavirha/tsed-common@0.7.7
+
 ## 5.1.9
 
 ### Patch Changes

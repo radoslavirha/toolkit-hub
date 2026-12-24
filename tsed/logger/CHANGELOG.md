@@ -1,5 +1,15 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.5
+
+### Patch Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The README says when a validation error in the `response` field holds the rejected value, and no longer advises to redact `errors.*.data`. No runtime change in this package; the `error` lines follow `@radoslavirha/logger`.
+- Updated dependencies [[`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0), [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/logger@0.5.0
+  - @radoslavirha/utils@0.11.1
+  - @radoslavirha/redaction@0.4.0
+
 ## 0.8.4
 
 ### Patch Changes

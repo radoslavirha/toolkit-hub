@@ -1,5 +1,25 @@
 # @radoslavirha/tsed-configuration
 
+## 0.12.0
+
+### Minor Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8) Thanks [@radoslavirha](https://github.com/radoslavirha)! - **Breaking:**
+  
+  - `errorDetails` is a new boolean at the top level of the configuration, `false` by default. `@radoslavirha/tsed-platform` reads it. A `CONFIGURATION.md` rendered from the schema gets a new row, so write it anew with `vitest -u`.
+  - A validation error names the path and the rule, and no longer the rejected value. This comes with the `ajv` key of `getServerDefaultConfig()`; a service that sets `ajv` itself replaces it.
+  - `ConfigProvider.isTest` is removed. Add a key to your schema for behaviour that differs.
+  - `ConfigProvider.server` no longer contains `envs`. Use `ConfigProvider.envs`.
+  - `@tsed/ajv` is a new peer dependency.
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`33d2039`](https://github.com/radoslavirha/toolkit-hub/commit/33d203986d7b93292f5dd756f1e3b23e9d186288) Thanks [@radoslavirha](https://github.com/radoslavirha)! - **Breaking:** `getHelmetDefaultDirectives` allows scripts from the own origin and inline scripts, no longer from every `https:` address, and images no longer from `validator.swagger.io`. Add the hosts your pages load from.
+
+### Patch Changes
+
+- Updated dependencies [[`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/utils@0.11.1
+  - @radoslavirha/tsed-common@0.7.7
+
 ## 0.11.8
 
 ### Patch Changes

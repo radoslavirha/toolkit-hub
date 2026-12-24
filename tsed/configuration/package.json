@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/tsed-configuration",
-    "version": "0.11.8",
+    "version": "0.12.0",
     "description": "Ts.ED server configuration",
     "keywords": [
         "tsed"

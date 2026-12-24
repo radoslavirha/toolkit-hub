@@ -1,5 +1,24 @@
 # @radoslavirha/tsed-platform
 
+## 7.0.0
+
+### Major Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The error answers of a service depend on the setting `errorDetails` and are the same wherever it runs.
+  
+  - Off, the default: an unexpected error answers only `InternalServerError`, and an HTTP exception answers with name, message and status.
+  - On: both answer with name, message, status and stack.
+  - Errors named `MongooseError` and `MongoError` answer 500 instead of 400.
+  - `@tsed/exceptions` and `@tsed/platform-exceptions` are new peer dependencies.
+  - A filter of your own for `Error` or `Exception` has to be imported after this package.
+
+### Patch Changes
+
+- Updated dependencies [[`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`33d2039`](https://github.com/radoslavirha/toolkit-hub/commit/33d203986d7b93292f5dd756f1e3b23e9d186288), [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/tsed-configuration@0.12.0
+  - @radoslavirha/tsed-logger@0.8.5
+  - @radoslavirha/utils@0.11.1
+
 ## 6.0.14
 
 ### Patch Changes

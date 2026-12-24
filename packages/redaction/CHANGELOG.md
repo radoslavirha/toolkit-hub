@@ -1,5 +1,16 @@
 # @radoslavirha/redaction
 
+## 0.4.0
+
+### Minor Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Selectors also apply to each object of an array at the root: `token` now matches in `[{ "token": "a" }]`. What a selector matched before, it still matches.
+
+### Patch Changes
+
+- Updated dependencies [[`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/utils@0.11.1
+
 ## 0.3.10
 
 ### Patch Changes

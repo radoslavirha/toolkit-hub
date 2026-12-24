@@ -1,5 +1,12 @@
 # @radoslavirha/tsed-common
 
+## 0.7.7
+
+### Patch Changes
+
+- Updated dependencies [[`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/utils@0.11.1
+
 ## 0.7.6
 
 ### Patch Changes
