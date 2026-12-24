@@ -71,8 +71,9 @@ Put a value in `default.json` when it is a sensible baseline, in an environment 
 genuinely differs per environment, and in an environment variable when it is a secret or
 provided by the deployment.
 
-`server` holds the settings of Ts.ED plus `errorDetails`, off by default: it puts the message and the
-stack of an error into the answer. Set it in the JSON file of the place that should show them.
+`server` holds the settings of Ts.ED. A setting of the service itself is a key next to it. `BaseConfig`
+brings one, `errorDetails`, off by default: it puts the message and the stack of an error into the
+answer. Set it in the JSON file of the place that should show them.
 
 A key of `server` replaces the default of `getServerDefaultConfig()` whole. Setting `ajv` therefore
 brings the rejected value back into validation errors; spread `getServerDefaultConfig().ajv` into yours.

@@ -132,7 +132,8 @@ constructor(private config: ConfigService) {}
 ## Error answers
 
 `BaseServer` replaces Ts.ED's error filters. One setting decides, never the environment:
-`server.errorDetails` in the JSON configuration, `false` by default.
+`errorDetails` at the top level of the JSON configuration, `false` by default. It reaches the server
+through `...config.server`.
 
 - **Off:** an error that is not an HTTP exception answers only `InternalServerError`. An HTTP
   exception (`NotFound`, `BadRequest`, …) answers with name, message and status.

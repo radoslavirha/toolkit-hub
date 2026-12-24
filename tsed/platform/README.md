@@ -152,10 +152,11 @@ same wherever the service runs:
 | an HTTP exception of `@tsed/exceptions`, such as `NotFound` | name, message, status and validation errors | the same and the stack |
 | any other error | its status, else 500, and only the text `InternalServerError` | name, message, status and stack |
 
-Set it in the configuration of the service:
+Set it in the configuration of the service. `config.server` of
+[@radoslavirha/tsed-configuration](../configuration/README.md) hands it to the server:
 
 ```json
-{ "server": { "httpPort": 4000, "errorDetails": true } }
+{ "server": { "httpPort": 4000 }, "errorDetails": true }
 ```
 
 - **The message of an HTTP exception always reaches the client.** Put nothing in it that the client may not read.

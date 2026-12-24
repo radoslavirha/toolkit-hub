@@ -70,9 +70,9 @@ to the highest priority:
 
 - `NODE_ENV` only picks the file. Do not make behaviour depend on it: add a key for that.
 - `.env` files are not loaded. Set the variables where the process is started.
-- `server` needs `httpPort`, also as a numeric string. `errorDetails` puts the message and the stack of an error into
-  the answer and is off by default, see [Error answers](../platform/README.md#error-answers). Its other keys go to
-  Ts.ED unchanged.
+- `server` needs `httpPort`, also as a numeric string. Its other keys go to Ts.ED unchanged.
+- `errorDetails`, next to `server`, puts the message and the stack of an error into the answer. It is off by default,
+  see [Error answers](../platform/README.md#error-answers).
 - The version and description of the service always come from `package.json`, and so does its name unless
   `serviceName` is set.
 
@@ -104,9 +104,9 @@ changes nothing, and in a hot path it is worth reading a value once.
 
 ## Server defaults
 
-`config.server` is `getServerDefaultConfig()` with your `server` block on top. The merge is shallow: a key you set
-replaces the default whole. This matters for `logger`, whose default keeps the `/health` and `/healthz` probes out
-of the `request.end` line of Ts.ED. The request log of
+`config.server` is `getServerDefaultConfig()` with your `server` block and `errorDetails` on top. The merge is shallow:
+a key you set replaces the default whole. This matters for `logger`, whose default keeps the `/health` and `/healthz`
+probes out of the `request.end` line of Ts.ED. The request log of
 [@radoslavirha/tsed-logger](../logger/README.md) is separate and has its own `ignorePaths`.
 
 It matters for `ajv` too. Its default names the path and the rule in a validation error and leaves the rejected value

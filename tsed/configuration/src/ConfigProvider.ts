@@ -118,7 +118,7 @@ export class ConfigProvider<T extends BaseConfig> {
     }
     
     /**
-     * Gets immutable server configuration.
+     * Gets immutable server configuration, with `errorDetails` for the error filter of `@radoslavirha/tsed-platform`.
      * @returns Deep clone of the Ts.ED server configuration
      */
     public get server() {
@@ -152,7 +152,8 @@ export class ConfigProvider<T extends BaseConfig> {
 
         this._server = <Partial<TsED.Configuration>>{
             ...getServerDefaultConfig(),
-            ...this._config.server
+            ...this._config.server,
+            errorDetails: this._config.errorDetails
         };
     }
 }

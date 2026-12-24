@@ -5,6 +5,7 @@ import { injector } from '@tsed/di';
 import { CommonUtils } from '@radoslavirha/utils';
 import { APIInformation } from './models/APIInformation.js';
 import { BaseConfig } from './models/BaseConfig.js';
+import { ServerConfig } from './models/ServerConfig.js';
 
 // Must match the config file in config/test.json
 const ConfigModel = BaseConfig.extend({
@@ -49,9 +50,9 @@ describe('ConfigProvider', () => {
             expect(loader.config).toStrictEqual({
                 test: 'value',
                 server: {
-                    httpPort: 4000,
-                    errorDetails: false
+                    httpPort: 4000
                 },
+                errorDetails: false,
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });
@@ -113,6 +114,20 @@ describe('ConfigProvider', () => {
         });
     });
 
+    describe('errorDetails', () => {
+        it('Should reach the server configuration', () => {
+            const schema = ConfigModel.extend({ errorDetails: z.boolean().default(true) });
+
+            expect(new ConfigProvider({ schema }).server).toHaveProperty('errorDetails', true);
+        });
+
+        it('Should not be taken from the server block', () => {
+            const schema = ConfigModel.extend({ server: ServerConfig.extend({ errorDetails: z.boolean().default(true) }) });
+
+            expect(new ConfigProvider({ schema }).server).toHaveProperty('errorDetails', false);
+        });
+    });
+
     describe('Should work without DI', () => {
 
         it('Should pass', async () => {
@@ -127,9 +142,9 @@ describe('ConfigProvider', () => {
             expect(loader.config).toStrictEqual({
                 test: 'value',
                 server: {
-                    httpPort: 4000,
-                    errorDetails: false
+                    httpPort: 4000
                 },
+                errorDetails: false,
                 serviceName: 'test-service',
                 publicURL: 'http://localhost:4000/api'
             });

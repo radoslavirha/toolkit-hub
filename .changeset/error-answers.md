@@ -2,7 +2,7 @@
 "@radoslavirha/tsed-platform": major
 ---
 
-The error answers of a service depend on the setting `server.errorDetails` and are the same wherever it runs.
+The error answers of a service depend on the setting `errorDetails` and are the same wherever it runs.
 
 - Off, the default: an unexpected error answers only `InternalServerError`, and an HTTP exception answers with name, message and status.
 - On: both answer with name, message, status and stack.
