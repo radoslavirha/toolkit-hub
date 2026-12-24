@@ -121,6 +121,10 @@ compiler rejects an attempt to write a field the database owns. `MongoFilter<T>`
 for queries. Use them as the return types of your mapper's build methods — that is what keeps
 the repository free of casts.
 
+Types do not hold for data that comes from outside. `buildMongoPayload` and
+`buildMongoUpdatePayload` therefore drop the four fields at runtime too, and every top-level key
+that starts with `$`. Write an operator such as `$unset` in the repository, never in a payload.
+
 ## Null and missing values
 
 A stored field is a value, `null`, or missing (legacy documents; `lean()` applies no

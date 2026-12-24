@@ -474,6 +474,22 @@ describe('MongoMapper', () => {
         expect(response).toStrictEqual([{ city: 'Prague' }]);
     });
 
+    describe.each(['buildMongoPayload', 'buildMongoUpdatePayload'] as const)('%s', (build) => {
+        it('drops base fields and operators that data without a type carries', () => {
+            const data = JSON.parse(`{
+                "id": "1", "_id": "2", "createdAt": "2023-12-09T21:08:36.576Z", "updatedAt": "2023-12-09T21:08:36.576Z",
+                "$unset": { "label": 1 }, "label": "kept $value"
+            }`);
+
+            expect.assertions(2);
+
+            const payload = mapper[build](data);
+
+            expect(payload).toBeInstanceOf(TestModelMongo);
+            expect(Object.entries(payload).filter(([, value]) => value !== undefined)).toStrictEqual([['label', 'kept $value']]);
+        });
+    });
+
     describe('mongoToModel', () => {
         it('maps all fields from a mongo document', async () => {
             const childId = '654bcd82bba81536a4ed4df3';

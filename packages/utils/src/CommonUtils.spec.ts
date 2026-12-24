@@ -404,6 +404,31 @@ describe('CommonUtils', () => {
         });
     });
 
+    describe('data with an own key __proto__', () => {
+        class TestModel {
+            public name!: string;
+
+            public greet(): string {
+                return `Hello ${this.name}`;
+            }
+        }
+
+        const parse = (): TestModel => JSON.parse('{"name":"Alice","__proto__":{"isAdmin":true}}') as TestModel;
+
+        it.each([
+            ['buildModel', () => CommonUtils.buildModel(TestModel, parse())],
+            ['buildModelStrict', () => CommonUtils.buildModelStrict(TestModel, parse())],
+            ['buildModelPartial', () => CommonUtils.buildModelPartial(TestModel, parse())],
+            ['buildModelCore', () => CommonUtils.buildModelCore(TestModel, parse())]
+        ])('%s keeps the class and inherits nothing from the data', (_, build) => {
+            const model = build() as TestModel;
+
+            expect(Object.getPrototypeOf(model)).toBe(TestModel.prototype);
+            expect(model.greet()).toBe('Hello Alice');
+            expect(model).not.toHaveProperty('isAdmin');
+        });
+    });
+
     describe('isFunction', () => {
         it('returns true for an arrow function', () => {
             expect(CommonUtils.isFunction(() => 1)).toBe(true);

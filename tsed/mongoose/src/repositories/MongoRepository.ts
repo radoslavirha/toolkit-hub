@@ -184,7 +184,6 @@ export abstract class MongoRepository<MONGO extends BaseMongo> {
         return Serializer.deserialize<MONGO>(data, this.mongo, {
             useAlias: false,
             additionalProperties: true,
-            disabledUnsecureConstructor: false,
             groups: false
         });
     }

@@ -201,6 +201,62 @@ describe('RedactionUtils', () => {
             expect(redactor('[{"token":"a"},{"id":1}]')).toBe('[{"token":"***"},{"id":1}]');
         });
 
+        it.each([
+            ['token', '[{"token":"***","id":1},{"id":2}]', [{ token: 'a', id: 1 }, { id: 2 }]],
+            ['user.password', '[{"user":{"name":"ada","password":"***"}}]', [{ user: { name: 'ada', password: 'hunter2' } }]],
+            ['["set-cookie"]', '[{"set-cookie":"***"}]', [{ 'set-cookie': 'sid=1' }]],
+            ['items.*.token', '[{"items":[{"token":"***"},{"token":"***"}]}]', [{ items: [{ token: 'a' }, { token: 'b' }] }]],
+            ['*.*.token', '[{"a":{"b":{"token":"***"}}}]', [{ a: { b: { token: 'a' } } }]]
+        ])('redacts %s in each object of a root array', (path, expected, value) => {
+            const redactor = RedactionUtils.compileRedactor([path]);
+
+            expect(redactor(value)).toBe(expected);
+            expect(redactor(JSON.stringify(value))).toBe(expected);
+        });
+
+        it('keeps null, plain values and nested arrays of a root array', () => {
+            const redactor = RedactionUtils.compileRedactor(['token']);
+
+            expect(redactor([null, 1, 'token', { token: 'a' }, [{ token: 'b' }]])).toBe('[null,1,"token",{"token":"***"},[{"token":"b"}]]');
+        });
+
+        it('still applies selectors that name the elements of a root array', () => {
+            const value = [{ token: 'a' }, { token: 'b' }];
+
+            expect(RedactionUtils.compileRedactor(['*.token'])(value)).toBe('[{"token":"***"},{"token":"***"}]');
+            expect(RedactionUtils.compileRedactor(['[0].token'])(value)).toBe('[{"token":"***"},{"token":"b"}]');
+        });
+
+        it('ignores the case of root names in each object of a root array', () => {
+            const redactor = RedactionUtils.compileRedactor(['authorization'], { caseInsensitiveRoot: true });
+
+            expect(redactor([{ Authorization: 'Bearer live-token' }])).toBe('[{"Authorization":"***"}]');
+        });
+
+        it('does not modify a root array', () => {
+            const value = [{ token: 'a' }];
+            RedactionUtils.compileRedactor(['token'])(value);
+
+            expect(value).toStrictEqual([{ token: 'a' }]);
+        });
+
+        it('restores a value that JSON cannot represent, whatever was redacted before it', () => {
+            const redactor = RedactionUtils.compileRedactor(['token', 'self', 'items.*.token']);
+            const cyclic: Record<string, unknown> = { id: 1, items: [{ token: 'b' }] };
+            cyclic.self = cyclic;
+
+            redactor([{ token: 'a', items: [{ token: 'a' }] }, { id: 2 }]);
+
+            expect(redactor(cyclic)).toBe('{"id":1,"items":[{"token":"***"}],"self":"***"}');
+            expect(cyclic).toStrictEqual({ id: 1, items: [{ token: 'b' }], self: cyclic });
+        });
+
+        it('serialises a function like any value without a JSON form', () => {
+            const value = (): number => 1;
+
+            expect(RedactionUtils.compileRedactor(['token'])(value)).toBe(String(value));
+        });
+
         it('returns non-JSON and JSON primitive strings unchanged', () => {
             const redactor = RedactionUtils.compileRedactor(['token']);
 

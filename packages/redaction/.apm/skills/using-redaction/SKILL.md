@@ -64,6 +64,9 @@ when the first secret leaks.
 | `items.*.token` | wildcard paths |
 | `["set-cookie"]` | the **required** bracket form for names that are not valid identifiers — bare `set-cookie` throws |
 
+For a payload that is an array, they apply to the array and to each object in it, so one list covers
+an endpoint that answers with one item or with many.
+
 Selectors are case-sensitive, except root-level selectors in the field named `headers`, which
 ignore case (`authorization` also redacts `Authorization`).
 

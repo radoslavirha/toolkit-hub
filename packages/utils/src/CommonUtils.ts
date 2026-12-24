@@ -105,8 +105,7 @@ export class CommonUtils {
      * or {@link buildModelPartial} when providing only a subset of properties.
      */
     public static buildModel<T extends object>(type: { new (): T }, data: Partial<T>): T {
-        const instance = new type();
-        return Object.assign(instance, data) as T;
+        return CommonUtils.assignOwn(new type(), data);
     }
 
     /**
@@ -118,8 +117,7 @@ export class CommonUtils {
      * @returns A new instance of the model with the data assigned.
      */
     public static buildModelStrict<T extends object>(type: { new (): T }, data: T): T {
-        const instance = new type();
-        return Object.assign(instance, data);
+        return CommonUtils.assignOwn(new type(), data);
     }
 
     /**
@@ -143,8 +141,7 @@ export class CommonUtils {
         type: { new (): T },
         data: D
     ): Pick<T, Extract<keyof D, keyof T>> & Partial<Omit<T, keyof D>> {
-        const instance = new type();
-        return Object.assign(instance, data) as Pick<T, Extract<keyof D, keyof T>> & Partial<Omit<T, keyof D>>;
+        return CommonUtils.assignOwn(new type(), data) as Pick<T, Extract<keyof D, keyof T>> & Partial<Omit<T, keyof D>>;
     }
 
     /**
@@ -192,5 +189,15 @@ export class CommonUtils {
         // eslint-disable-next-line @typescript-eslint/no-unused-vars
         const { id, _id, createdAt, updatedAt, ...domain } = data as Record<string, unknown>;
         return CommonUtils.buildModelPartial(type, domain as unknown as Partial<T>);
+    }
+
+    /**
+     * `Object.assign` without an own key `__proto__`, which `JSON.parse` creates like any other key.
+     * Assigning it would replace the prototype of the instance.
+     */
+    private static assignOwn<T extends object>(instance: T, data: object): T {
+        const own = { ...data };
+        Reflect.deleteProperty(own, '__proto__');
+        return Object.assign(instance, own);
     }
 }

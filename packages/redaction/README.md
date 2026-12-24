@@ -71,6 +71,9 @@ reuse it for the lifetime of the process.
 | `items.*.token` | wildcard paths |
 | `["set-cookie"]` | **required** bracket form for names that are not valid identifiers (e.g. containing a hyphen) |
 
+When the payload is an array, the selectors apply to the array and to each object in it: `token` matches in
+`[{ "token": "a" }]`, and so does `*.token`.
+
 `fast-redact` throws on `set-cookie` written bare — use the bracket form.
 
 **Case:** selectors are exact, with one exception. In a `RedactionProfile`, the field named

@@ -195,8 +195,10 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
     }
 
     /**
-     * Builds a typed Mongoose create payload using `buildModelPartial`, with TypeScript
+     * Builds a typed Mongoose create payload using `buildModelCore`, with TypeScript
      * enforcing that `data` cannot include base fields (`id`, `_id`, `createdAt`, `updatedAt`).
+     * Data without a type may carry them all the same, so they are dropped at runtime too, and so
+     * is every top-level key that starts with `$`.
      *
      * The `as` cast is encapsulated here once so concrete mapper implementations
      * remain cast-free. Call sites are protected at compile time by
@@ -215,12 +217,14 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
      * ```
      */
     protected buildMongoPayload<D extends MongoCreate<MONGO>>(data: D): MongoCreate<MONGO> {
-        return CommonUtils.buildModelPartial(this.mongo, data as unknown as Partial<MONGO>) as MongoCreate<MONGO>;
+        return this.buildPayload(data) as MongoCreate<MONGO>;
     }
 
     /**
-     * Builds a typed Mongoose update payload using `buildModelPartial`, with TypeScript
+     * Builds a typed Mongoose update payload using `buildModelCore`, with TypeScript
      * enforcing that `data` cannot include base fields (`id`, `_id`, `createdAt`, `updatedAt`).
+     * Data without a type may carry them all the same, so they are dropped at runtime too, and so
+     * is every top-level key that starts with `$`.
      *
      * The `as` cast is encapsulated here once so concrete mapper implementations
      * remain cast-free. Call sites are protected at compile time by
@@ -239,7 +243,14 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
      * ```
      */
     protected buildMongoUpdatePayload<D extends MongoUpdate<MONGO>>(data: D): MongoUpdate<MONGO> {
-        return CommonUtils.buildModelPartial(this.mongo, data as unknown as Partial<MONGO>) as MongoUpdate<MONGO>;
+        return this.buildPayload(data) as MongoUpdate<MONGO>;
+    }
+
+    /** Keys starting with `$` are operators of MongoDB, not fields. `buildModelCore` drops the base fields. */
+    private buildPayload(data: object): object {
+        const fields = Object.fromEntries(Object.entries(data).filter(([key]) => !key.startsWith('$')));
+
+        return CommonUtils.buildModelCore(this.mongo, fields as unknown as MONGO);
     }
 
     /**
