@@ -1,5 +1,16 @@
 # @radoslavirha/logger
 
+## 0.5.0
+
+### Minor Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8) Thanks [@radoslavirha](https://github.com/radoslavirha)! - **Breaking:** an `Error` in a log line gives name, message and stack only, at the top (`error_name`, `error_message`, `error_stack`) and nested at any depth. Its other properties, such as `code`, are left out. To log one, put it into the metadata yourself: `log.error('Read failed', { error, code: error.code })`.
+
+### Patch Changes
+
+- Updated dependencies [[`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/utils@0.11.1
+
 ## 0.4.12
 
 ### Patch Changes

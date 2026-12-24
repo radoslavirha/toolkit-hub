@@ -1,5 +1,20 @@
 # @radoslavirha/tsed-swagger
 
+## 9.2.0
+
+### Minor Changes
+
+- [#505](https://github.com/radoslavirha/toolkit-hub/pull/505) [`33d2039`](https://github.com/radoslavirha/toolkit-hub/commit/33d203986d7b93292f5dd756f1e3b23e9d186288) Thanks [@radoslavirha](https://github.com/radoslavirha)! - - `validatorUrl` of Swagger UI is `null` unless `swaggerUIOptions` sets it, so no online validator is called.
+  - The landing page loads nothing from other hosts: it uses the font of the system and has no logo.
+
+### Patch Changes
+
+- Updated dependencies [[`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`33d2039`](https://github.com/radoslavirha/toolkit-hub/commit/33d203986d7b93292f5dd756f1e3b23e9d186288), [`29cd1fc`](https://github.com/radoslavirha/toolkit-hub/commit/29cd1fcd14c07f597c7637ce7018d1316955e1f8), [`4f978f9`](https://github.com/radoslavirha/toolkit-hub/commit/4f978f91f507fe7607174b60078354a9240d31a0)]:
+  - @radoslavirha/tsed-platform@7.0.0
+  - @radoslavirha/tsed-configuration@0.12.0
+  - @radoslavirha/tsed-logger@0.8.5
+  - @radoslavirha/utils@0.11.1
+
 ## 9.1.29
 
 ### Patch Changes
