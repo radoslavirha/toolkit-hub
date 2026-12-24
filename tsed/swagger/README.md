@@ -56,7 +56,7 @@ const swaggerConfig = CommonUtils.buildModelStrict(SwaggerConfig, {
             outFile: './openapi-v2.json' // optional: also writes the document to a file
         })
     ],
-    swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, { validatorUrl: null })
+    swaggerUIOptions: CommonUtils.buildModelStrict(SwaggerUIConfig, { displayOperationId: true })
 });
 
 export const swagger = new SwaggerProvider(swaggerConfig).config;
@@ -64,6 +64,8 @@ export const swagger = new SwaggerProvider(swaggerConfig).config;
 
 Build the models with `CommonUtils.buildModelStrict`, not as object literals: it applies their defaults, and
 the compiler reports a missing property.
+
+`swaggerUIOptions` goes to Swagger UI as it is. Without a `validatorUrl` in it, no online validator is called.
 
 ### 2. Pass the settings to the server
 

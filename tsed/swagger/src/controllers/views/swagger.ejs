@@ -6,10 +6,9 @@
     <meta name="viewport" content="width=device-width,initial-scale=1.0">
     <link rel="icon" href="<%= BASE_URL %>/favicon.ico">
     <title><%= SERVICE %> <%= VERSION %></title>
-    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,600,700" rel="stylesheet" />
     <style>
       body, h1 {
-        font-family: Source Sans Pro,sans-serif;
+        font-family: system-ui,sans-serif;
       }
       body:after {
         content: "";
@@ -31,16 +30,6 @@
         display: flex;
         align-items: center;
         justify-content: center;
-      }
-      .container-logo {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        margin-bottom: 60px;
-      }
-      .container-logo img {
-        max-width: 150px;
-        border-radius: 50%;
       }
 
       ul {
@@ -82,10 +71,6 @@
 <body>
 <div class="container">
     <div>
-        <div class="container-logo">
-            <img src="https://tsed.io/tsed-og.png" alt="Ts.ED">
-        </div>
-
         <h1><%= SERVICE %> <%= VERSION %></h1>
 
         <ul>

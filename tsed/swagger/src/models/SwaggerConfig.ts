@@ -36,7 +36,6 @@ import { SwaggerSecurityScheme } from '../enums/SwaggerSecurityScheme.enum.js';
  *         })
  *     ],
  *     swaggerUIOptions: {
- *         validatorUrl: null,
  *         deepLinking: true
  *     },
  *     serverUrl: 'https://api.example.com'
@@ -169,7 +168,6 @@ export class SwaggerConfig {
      * @example
      * ```typescript
      * swaggerUIOptions: {
-     *     validatorUrl: null, // Disable spec validation
      *     deepLinking: true, // Enable deep linking
      *     displayOperationId: true, // Show operation IDs
      *     filter: true // Enable operation filtering
