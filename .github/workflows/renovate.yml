@@ -25,7 +25,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       # RENOVATE_TOKEN has to be a PAT, never GITHUB_TOKEN: pull requests opened
-      # with GITHUB_TOKEN do not trigger workflow runs, so Test and Lint & Build
+      # with GITHUB_TOKEN do not trigger workflow runs, so Test and its checks
       # would never run on a Renovate branch — and a lock file refresh here can
       # carry framework majors, so it must be verified before anyone merges it.
       - name: Require a Renovate PAT
