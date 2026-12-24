@@ -7,8 +7,29 @@ on:
       - main
 
 jobs:
+  # A merged pull request ran all of this on the same files. A direct push did not.
+  already-tested:
+    name: Check whether a pull request already tested this
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: read
+      pull-requests: read
+    outputs:
+      tested: ${{ steps.check.outputs.tested }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Check
+        id: check
+        uses: ./.github/actions/already-tested
+
   test:
     name: Test
+    # Also runs when the check above failed or was skipped: a skipped required check counts as passed.
+    needs: already-tested
+    if: ${{ !cancelled() && needs.already-tested.outputs.tested != 'true' }}
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -29,12 +50,19 @@ jobs:
         run: pnpm install --frozen-lockfile
       # Temporary, need some workspace manager
       - name: Build workspaces
+        id: build
         run: pnpm build
+      - name: Lint workspaces
+        run: pnpm lint
+      # Also after a lint error, so that one run shows both.
       - name: Test workspaces
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: pnpm test
 
   docs:
     name: Docs & APM metadata
+    needs: already-tested
+    if: ${{ !cancelled() && needs.already-tested.outputs.tested != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
