@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-23T18:26:34.956806+00:00'
+generated_at: '2026-12-25T00:22:12.801636+00:00'
 apm_version: 0.28.0
 dependencies: []
 deployments:
@@ -128,7 +128,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:fa0d56e50a8a227486019790c91313d5e20abb333afe919f58d2e95dffb9bdff
+  content_hash: sha256:7baccb32567f8408fa35057789efc15083d9bcd4382b958fed61885cace681eb
 - kind: project-relative
   target: claude
   value: .claude/skills/releasing-packages
@@ -146,7 +146,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:ef415f13a9797096559e2b1515e8a89f24d069e4373844a2c9068265028f8cc6
+  content_hash: sha256:08c615e2cbb0cc093c9cf210913776cc0e4eba05054ac9d56c3eb8c76ca1614f
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-tests
@@ -192,6 +192,6 @@ local_deployed_file_hashes:
   .agents/skills/tests/SKILL.md: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
   .claude/rules/package-source.md: sha256:1b6ee3e88bca43aa2c09594a24f6894afb0b5f3ffa8075e25bab0e7d86130e20
   .claude/rules/readmes.md: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
-  .claude/skills/authoring-skills/SKILL.md: sha256:fa0d56e50a8a227486019790c91313d5e20abb333afe919f58d2e95dffb9bdff
-  .claude/skills/releasing-packages/SKILL.md: sha256:ef415f13a9797096559e2b1515e8a89f24d069e4373844a2c9068265028f8cc6
+  .claude/skills/authoring-skills/SKILL.md: sha256:7baccb32567f8408fa35057789efc15083d9bcd4382b958fed61885cace681eb
+  .claude/skills/releasing-packages/SKILL.md: sha256:08c615e2cbb0cc093c9cf210913776cc0e4eba05054ac9d56c3eb8c76ca1614f
   .claude/skills/writing-tests/SKILL.md: sha256:23decd8f5ea4ecb13edaf3b0645c6ad8324c07d2897870048067ef8b027b62f2
