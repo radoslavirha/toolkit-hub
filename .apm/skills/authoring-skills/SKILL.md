@@ -43,8 +43,9 @@ A new package plugin needs an `apm.yml` beside its `package.json`, and an entry 
 its own instructions. Keep that property:
 
 - A prompt that needs another one reads it with `git show origin/main:.github/claude/<file>`.
-- Rules for every agent go into `.github/actions/agent-setup/shared-rules.md`. One of them: threads are read with
-  `agent-thread`, never with `gh issue view`, `gh pr view` or `gh api`, so that text by strangers does not reach an agent.
+- Rules for every agent go into `.github/actions/agent-setup/shared-rules.md`. One of them: issues and pull
+  requests are found with `agent-search` and read with `agent-thread`, never with `gh` itself, so that text
+  by strangers does not reach an agent.
 - For a convention, name the skill or rule and its path under `.apm/`, because `apm install` is allowed to fail in CI.
 
 ## Evals
