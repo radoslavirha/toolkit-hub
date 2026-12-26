@@ -220,6 +220,12 @@ export class Logger extends BaseLogger<LoggerMetadata> {
         return { error_message: RedactionUtils.stringifyForLog(error) };
     }
 
+    private $onRequest($ctx: PlatformContext): void {
+        // `$ctx.dateStart` belongs to the context logger, which Ts.ED creates on first access. Read it here,
+        // or `$onResponse` may be that first access and `duration` would start at the end of the request.
+        void $ctx.dateStart;
+    }
+
     private $onResponse($ctx: PlatformContext): void {
         if (!ObjectUtils.isEnabled(this.options.requests)) {
             return;
