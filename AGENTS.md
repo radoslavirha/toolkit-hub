@@ -19,7 +19,7 @@ pnpm monorepo of published npm packages: `config/*` (shared tool configuration),
 | All tests | `pnpm test` (`tsed-mongoose` needs Docker) |
 | One test file | `pnpm --filter @radoslavirha/utils exec vitest run src/GeoUtils.spec.ts --coverage.enabled=false` |
 | Docs and skills | `pnpm check:doc-snippets` (after a build), `pnpm check:doc-links`, `pnpm check:agent-docs` |
-| Before a pull request | `pnpm verify` |
+| Before a pull request | `pnpm verify`: lint, build, the APM version check, the docs checks and all tests |
 
 Without `--coverage.enabled=false` a run of one test file fails on the coverage threshold although the test passes.
 
