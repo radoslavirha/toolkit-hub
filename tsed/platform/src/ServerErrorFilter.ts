@@ -80,7 +80,10 @@ export class ServerErrorFilter extends ErrorFilter {
 
     private answerUnexpected(error: UnexpectedError): ErrorAnswer {
         const { name, message, status: own, errors } = this.mapError(error);
-        const status = Number(own) >= 400 && STATUS_CODES[own] ? Number(own) : 500;
+        // An HTTP client keeps the status of the upstream's answer on its error, so only the errors of Express count: those of
+        // `http-errors`, and the one of its router about a path that it cannot decode.
+        const forClient = isHttpError(error) || error instanceof URIError;
+        const status = forClient && Number(own) >= 400 && STATUS_CODES[own] ? Number(own) : 500;
         const answer: ErrorAnswer = { name: new Exception(status).name, message: STATUS_CODES[status]!, status, errors: [] };
 
         if (this.details) {

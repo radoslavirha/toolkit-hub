@@ -137,8 +137,8 @@ constructor(private config: ConfigService) {}
 through `...config.server`.
 
 - **Off:** an HTTP exception (`NotFound`, `BadRequest`, …) answers with its own name, message and
-  status. Anything else thrown answers only with name and message of its HTTP status, usually
-  `INTERNAL_SERVER_ERROR`.
+  status. Anything else thrown is a 500 `INTERNAL_SERVER_ERROR`, also when it has a `status`: only
+  errors of Express (`http-errors`) keep theirs.
 - **On:** both answer with name, message, status and stack.
 
 So throw an exception of `@tsed/exceptions` for everything the client should understand, with a

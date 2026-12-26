@@ -87,11 +87,15 @@ describe('ServerErrorFilter', () => {
 
     describe('for an unexpected error', () => {
         const CONFLICT = { name: 'CONFLICT', message: 'Conflict', status: 409, errors: [] };
+        const BAD_REQUEST = { name: 'BAD_REQUEST', message: 'Bad Request', status: 400, errors: [] };
 
         it.each([
-            ['with a status of its own', '/errors/with-status/409', CONFLICT],
-            ['with a status that is no error', '/errors/with-status/200', INTERNAL_SERVER_ERROR],
-            ['with a status that HTTP does not know', '/errors/with-status/499', INTERNAL_SERVER_ERROR],
+            ['of http-errors', '/errors/http-errors/409', CONFLICT],
+            ['of http-errors with a status that is no error', '/errors/http-errors/200', INTERNAL_SERVER_ERROR],
+            ['of http-errors with a status that HTTP does not know', '/errors/http-errors/499', INTERNAL_SERVER_ERROR],
+            ['of anything else with a status', '/errors/with-status/409', INTERNAL_SERVER_ERROR],
+            ['of an HTTP client with the status of an upstream', '/errors/upstream', INTERNAL_SERVER_ERROR],
+            ['about a path that cannot be decoded', '/errors/with-status/%E0%A4%A', BAD_REQUEST],
             ['with data', '/errors/with-data', INTERNAL_SERVER_ERROR],
             ['that is a string', '/errors/text', INTERNAL_SERVER_ERROR],
             ['that is an object', '/errors/object', INTERNAL_SERVER_ERROR]
@@ -112,8 +116,11 @@ describe('ServerErrorFilter', () => {
             expect(response.body).toStrictEqual({ ...answer, status: 500, errors: [] });
         });
 
-        it('never answers with a status that is no error', async () => {
-            const response = await (await request(true)).get('/errors/with-status/200');
+        it.each([
+            ['a status that is no error', '/errors/http-errors/200'],
+            ['a status that is not meant for the client', '/errors/with-status/409']
+        ])('never answers with %s when errorDetails is true', async (_, path) => {
+            const response = await (await request(true)).get(path);
 
             expect(response.status).toBe(500);
             expect(response.body).toMatchObject({ message: 'broken inside', status: 500 });
@@ -259,7 +266,7 @@ describe('ServerErrorFilter', () => {
     it.each([false, true])('sends no header of any other unexpected error when errorDetails is %s', async (errorDetails) => {
         const response = await (await request(errorDetails)).get('/errors/upstream');
 
-        expect(response.status).toBe(401);
+        expect(response.status).toBe(500);
         expect(response.headers).not.toHaveProperty('set-cookie');
         expect(response.headers).not.toHaveProperty('x-upstream');
     });

@@ -155,7 +155,7 @@ What it says depends on one setting, `errorDetails`, and is the same wherever th
 | What the handler throws | `errorDetails: false`, the default | `errorDetails: true` |
 |---|---|---|
 | an HTTP exception of `@tsed/exceptions`, such as `NotFound` | name, message, status, validation errors, and [`data`](#an-error-with-data) if it has any | the same and the stack |
-| anything else, also a string | its own status if that is an error status, else 500, and only name and message of that status, such as `INTERNAL_SERVER_ERROR` | name, message, status and stack of the error |
+| anything else, also a string | a 500 with name and message of that status: `INTERNAL_SERVER_ERROR` | a 500 with name, message and stack of the error |
 
 Set it in the configuration of the service. `config.server` of
 [@radoslavirha/tsed-configuration](../configuration/README.md) hands it to the server:
@@ -167,8 +167,10 @@ Set it in the configuration of the service. `config.server` of
 - **The message of an HTTP exception always reaches the client.** Put nothing in it that the client may not read.
   An error passed as second argument, as in `new BadGateway('Upstream failed', error)`, counts: Ts.ED appends its message.
   Log that error instead. The answer has name, `errors` and headers of the exception, not those of that error.
-- **Headers** set on an HTTP exception with `setHeader` are sent, and so are those of an error of `http-errors`, which
-  Express uses. Those of any other error are not: an HTTP client can keep the headers of the upstream's answer there.
+- **Headers** set on an HTTP exception with `setHeader` are sent.
+- **`status` and `headers` of any other error** do not count, because an HTTP client keeps those of the upstream's answer
+  there. Only the errors of Express keep theirs: those of `http-errors`, such as a 413 for a body that is too large, and
+  the 400 for a path that cannot be decoded.
 - **The log has name, message and stack either way.**
 - **A validation error never repeats the rejected value,** see
   [Server defaults](../configuration/README.md#server-defaults).
