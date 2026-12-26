@@ -360,6 +360,16 @@ describe('Logger (integration)', () => {
             expect(entries[0]).not.toHaveProperty('status');
             expect(entries[0]).not.toHaveProperty('response');
         });
+
+        it('logs the time the request took as duration', async () => {
+            await request.get('/test/slow');
+
+            const logs = parseLogs(stdoutSpy);
+            const entry = logs.find((l: unknown) => (l as Record<string, unknown>)?.['scope'] === 'HTTP_REQUEST') as Record<string, unknown>;
+
+            expect(entry['url']).toBe('/test/slow');
+            expect(Number(entry['duration'])).toBeGreaterThanOrEqual(250);
+        });
     });
 
     describe('with per-source redaction selectors', () => {
