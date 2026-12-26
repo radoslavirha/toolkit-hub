@@ -1,5 +1,5 @@
 ---
-description: A pre-persistence model must be built with buildModelCore, never the deprecated buildModel.
+description: A pre-persistence model must be built with buildModelCore, never the removed buildModel.
 plugins: ["../.."]
 max_turns: 10
 allowed_tools: [Read, Glob, Grep, Skill]

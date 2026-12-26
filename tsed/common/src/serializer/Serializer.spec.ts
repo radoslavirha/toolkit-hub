@@ -182,8 +182,11 @@ describe('Serializer', () => {
         it('deserializes array items with nested models', () => {
             const items = [
                 {
-                    id: '1', name: 'Alice', age: 30,
-                    createdAt: '2024-01-15T10:00:00.000Z', updatedAt: '2024-01-15T11:00:00.000Z',
+                    id: '1',
+                    name: 'Alice',
+                    age: 30,
+                    createdAt: '2024-01-15T10:00:00.000Z',
+                    updatedAt: '2024-01-15T11:00:00.000Z',
                     child: { id: '3', tag: 'gold', createdAt: '2024-01-15T10:00:00.000Z', updatedAt: '2024-01-15T11:00:00.000Z' }
                 }
             ];

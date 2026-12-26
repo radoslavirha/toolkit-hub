@@ -207,12 +207,8 @@ export class Logger<T extends object = object> {
                 format: winston.format.combine(
                     winston.format.timestamp(),
                     winston.format((info) => {
-                        const {
-                            timestamp, level, message, ...rest
-                        } = info;
-                        return {
-                            timestamp, level, message, ...rest
-                        };
+                        const { timestamp, level, message, ...rest } = info;
+                        return { timestamp, level, message, ...rest };
                     })(),
                     winston.format.json({ deterministic: false, replacer: Logger.serializeValue })
                 ),

@@ -95,20 +95,6 @@ export class CommonUtils {
     }
 
     /**
-     * Builds a model instance from a type and data.
-     * Creates a new instance of the specified class and assigns the provided data to it.
-     * @template T The type of the model to create.
-     * @param type The constructor of the model class.
-     * @param data The data to assign to the model instance.
-     * @returns A new instance of the model with the data assigned.
-     * @deprecated Use {@link buildModelStrict} when all required properties are provided,
-     * or {@link buildModelPartial} when providing only a subset of properties.
-     */
-    public static buildModel<T extends object>(type: { new (): T }, data: Partial<T>): T {
-        return CommonUtils.assignOwn(new type(), data);
-    }
-
-    /**
      * Builds a fully-typed model instance, requiring all TypeScript-required properties.
      * Optional properties (marked with `?`) remain optional.
      * @template T The type of the model to create.

@@ -23,7 +23,7 @@ catalog:
   micromark-extension-gfm: 3.0.0
   mongoose: 9.13.6
   supertest: 7.3.2
-  tsdown: 0.23.11
+  tsdown: 0.23.12
   tslib: 2.9.1
   typescript: 6.0.3
   vitest: 5.1.2
@@ -41,49 +41,23 @@ catalogs:
     cookie-parser: 1.4.7
     cors: 2.8.6
   tsed:
-    '@tsed/ajv': 8.53.2
-    '@tsed/core': 8.53.2
-    '@tsed/di': 8.53.2
-    '@tsed/exceptions': 8.53.2
-    '@tsed/json-mapper': 8.53.2
+    '@tsed/ajv': 8.53.5
+    '@tsed/core': 8.53.5
+    '@tsed/di': 8.53.5
+    '@tsed/exceptions': 8.53.5
+    '@tsed/json-mapper': 8.53.5
     '@tsed/logger': 8.0.7
     '@tsed/logger-connect': 8.0.7
-    '@tsed/mongoose': 8.53.2
-    '@tsed/openspec': 8.53.2
-    '@tsed/platform-exceptions': 8.53.2
-    '@tsed/platform-express': 8.53.2
-    '@tsed/platform-http': 8.53.2
-    '@tsed/platform-log-request': 8.53.2
-    '@tsed/platform-params': 8.53.2
-    '@tsed/platform-views': 8.53.2
-    '@tsed/schema': 8.53.2
-    '@tsed/swagger': 8.53.2
-    '@tsed/testcontainers-mongo': 8.53.2
+    '@tsed/mongoose': 8.53.5
+    '@tsed/openspec': 8.53.5
+    '@tsed/platform-exceptions': 8.53.5
+    '@tsed/platform-express': 8.53.5
+    '@tsed/platform-http': 8.53.5
+    '@tsed/platform-log-request': 8.53.5
+    '@tsed/platform-params': 8.53.5
+    '@tsed/platform-views': 8.53.5
+    '@tsed/schema': 8.53.5
+    '@tsed/swagger': 8.53.5
+    '@tsed/testcontainers-mongo': 8.53.5
     ajv: 8.20.0
     ajv-formats: 3.0.1
-
-minimumReleaseAgeExclude:
-  - '@tsed/ajv@8.53.2'
-  - '@tsed/core@8.53.2'
-  - '@tsed/di@8.53.2'
-  - '@tsed/exceptions@8.53.2'
-  - '@tsed/hooks@8.53.2'
-  - '@tsed/json-mapper@8.53.2'
-  - '@tsed/mongoose@8.53.2'
-  - '@tsed/normalize-path@8.53.2'
-  - '@tsed/openapi-utils@8.53.2'
-  - '@tsed/openspec@8.53.2'
-  - '@tsed/platform-accept-mimes@8.53.2'
-  - '@tsed/platform-exceptions@8.53.2'
-  - '@tsed/platform-express@8.53.2'
-  - '@tsed/platform-http@8.53.2'
-  - '@tsed/platform-log-request@8.53.2'
-  - '@tsed/platform-middlewares@8.53.2'
-  - '@tsed/platform-multer@8.53.2'
-  - '@tsed/platform-params@8.53.2'
-  - '@tsed/platform-response-filter@8.53.2'
-  - '@tsed/platform-router@8.53.2'
-  - '@tsed/platform-views@8.53.2'
-  - '@tsed/schema@8.53.2'
-  - '@tsed/swagger@8.53.2'
-  - '@tsed/testcontainers-mongo@8.53.2'

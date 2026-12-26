@@ -185,12 +185,12 @@ describe('SwaggerProvider', () => {
     it('Should build urls when serverUrl is set and swaggerUIOptions is undefined', () => {
         // e.g. `swaggerUIOptions: config.swagger?.ui` where the optional config block is absent
         const uiOptions: SwaggerUIConfig | undefined = undefined;
-        const configuration = CommonUtils.buildModel(SwaggerConfig, {
+        const configuration = CommonUtils.buildModelPartial(SwaggerConfig, {
             title: 'My API',
             version: '1.0.0',
             description: 'Description',
             serverUrl: 'https://api.example.com',
-            documents: [CommonUtils.buildModel(SwaggerDocumentConfig, { docs: 'v1' })],
+            documents: [CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v1', security: [] })],
             swaggerUIOptions: uiOptions
         });
 
@@ -205,11 +205,11 @@ describe('SwaggerProvider', () => {
         ['is null when the options do not name it', { deepLinking: true }, null],
         ['keeps a value that is set', { validatorUrl: 'https://validator.example.com' }, 'https://validator.example.com']
     ])('validatorUrl %s', (_, swaggerUIOptions, expected) => {
-        const provider = new SwaggerProvider(CommonUtils.buildModel(SwaggerConfig, {
+        const provider = new SwaggerProvider(CommonUtils.buildModelPartial(SwaggerConfig, {
             title: 'My API',
             version: '1.0.0',
             description: 'Description',
-            documents: [CommonUtils.buildModel(SwaggerDocumentConfig, { docs: 'v1' })],
+            documents: [CommonUtils.buildModelStrict(SwaggerDocumentConfig, { docs: 'v1', security: [] })],
             swaggerUIOptions
         }));
 

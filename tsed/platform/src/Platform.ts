@@ -67,7 +67,7 @@ export class Platform {
      */
     static bootstrap(settings: ServerConfiguration): ReturnType<typeof PlatformExpress.bootstrap> {
         const loggerBridge = injector().get<TsEDLoggerBridge>(TsEDLoggerBridge);
-        settings.logger = loggerBridge.getTsEDLoggerConfig({ ...settings.logger , logRequest: false });
+        settings.logger = loggerBridge.getTsEDLoggerConfig({ ...settings.logger, logRequest: false });
 
         // Not PlatformExpress.bootstrap(settings): since 8.38.2 both overloads route through
         // PlatformBuilder.options(), which tells a root module from a settings object with
