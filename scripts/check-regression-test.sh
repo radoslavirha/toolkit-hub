@@ -35,8 +35,14 @@ if [[ -z "${BASE:-}" ]]; then
     BASE=$(git merge-base "origin/$base_branch" HEAD)
 fi
 
-summary=${GITHUB_STEP_SUMMARY:-/dev/stdout}
-report() { printf '%s\n' "$@" >> "$summary"; }
+report() {
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+        printf '%s\n' "$@" >> "$GITHUB_STEP_SUMMARY"
+    else
+        # Not through /dev/stdout: Linux cannot open it when a caller such as Node made stdout a socket.
+        printf '%s\n' "$@"
+    fi
+}
 fail() { report "" "❌ $1"; exit 1; }
 
 tmp=$(mktemp -d)
@@ -153,10 +159,17 @@ restore() {
         fi
     done
 }
+# $1 says in the report which state of the sources is built.
 rebuild_members() {
     local member
     if (( ${#rebuild[@]} > 0 )); then
-        for member in "${rebuild[@]}"; do pnpm --filter "./$member" build >/dev/null; done
+        for member in "${rebuild[@]}"; do
+            # --if-present: a member such as a shared configuration has no build script.
+            if ! pnpm --filter "./$member" --if-present build >"$tmp/build.log" 2>&1; then
+                report "\`$member\` doesn't build $1:" '```' "$(tail -n 30 "$tmp/build.log")" '```'
+                fail "Couldn't run the specs."
+            fi
+        done
     fi
 }
 trap 'restore; if [[ -n "${DEBUG:-}" ]]; then echo "Reports kept in $tmp" >&2; else rm -rf "$tmp"; fi' EXIT
@@ -174,14 +187,14 @@ for entry in "${sources[@]}"; do
         git show "$BASE:$path" > "$path"
     fi
 done
-rebuild_members
+rebuild_members "without the change"
 
 run_specs without
 tests=$(failed_tests without)
 loads=$(failed_loads without)
 
 restore
-rebuild_members
+rebuild_members "with the change"
 
 # --- 4. Verdict ---------------------------------------------------------------
 if [[ -n "$tests" ]]; then

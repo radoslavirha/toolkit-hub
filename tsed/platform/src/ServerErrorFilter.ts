@@ -5,6 +5,7 @@ import { Exception } from '@tsed/exceptions';
 import { serialize } from '@tsed/json-mapper';
 import { Catch, ErrorFilter } from '@tsed/platform-exceptions';
 import type { PlatformContext } from '@tsed/platform-http';
+import { ParamValidationError } from '@tsed/platform-params';
 import { getPropertiesStores } from '@tsed/schema';
 import { CommonUtils, StringUtils } from '@radoslavirha/utils';
 
@@ -48,7 +49,9 @@ export class ServerErrorFilter extends ErrorFilter {
     }
 
     private answerException(error: Exception & { data?: unknown }, ctx: PlatformContext): ErrorAnswer {
-        const { name, message, status, errors } = this.mapError(error);
+        const { name: preferred, message, status, errors } = this.mapError(error);
+        // Ts.ED prefers the name of the inner error. That is right for a failed validation only, where it says which kind failed.
+        const name = error instanceof ParamValidationError ? preferred : error.name;
         const answer: ErrorAnswer = { name, message, status, errors };
 
         if (!CommonUtils.isUndefined(error.data)) {
