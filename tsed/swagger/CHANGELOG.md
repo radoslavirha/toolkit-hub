@@ -1,5 +1,12 @@
 # @radoslavirha/tsed-swagger
 
+## 9.2.2
+
+### Patch Changes
+
+- Updated dependencies [[`574bac5`](https://github.com/radoslavirha/toolkit-hub/commit/574bac52ec2f3c7117cca5bfb0773fae548c38ee), [`8aeff28`](https://github.com/radoslavirha/toolkit-hub/commit/8aeff2859f302ad7e7704b8041fd3e230e44b3b1), [`b41a917`](https://github.com/radoslavirha/toolkit-hub/commit/b41a91794ff590d44957ae3ddffa5b89d8f5d693)]:
+  - @radoslavirha/tsed-platform@8.0.1
+
 ## 9.2.1
 
 ### Patch Changes

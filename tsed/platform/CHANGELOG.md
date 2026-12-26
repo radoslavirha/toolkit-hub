@@ -1,5 +1,18 @@
 # @radoslavirha/tsed-platform
 
+## 8.0.1
+
+### Patch Changes
+
+- [#524](https://github.com/radoslavirha/toolkit-hub/pull/524) [`574bac5`](https://github.com/radoslavirha/toolkit-hub/commit/574bac52ec2f3c7117cca5bfb0773fae548c38ee) Thanks [@radoslavirha](https://github.com/radoslavirha)! - An HTTP exception is answered with its own `errors` only. The list of the error that caused it, kept as `origin`, was added to the answer, also with `errorDetails` off. For a refused connection it held address and port of the upstream. A failed validation still lists what failed.
+
+- [#525](https://github.com/radoslavirha/toolkit-hub/pull/525) [`8aeff28`](https://github.com/radoslavirha/toolkit-hub/commit/8aeff2859f302ad7e7704b8041fd3e230e44b3b1) Thanks [@radoslavirha](https://github.com/radoslavirha)! - An error answer no longer sends headers that were not meant for the client. An error of an HTTP client can hold the headers of the upstream's answer, such as its cookies.
+  
+  - An HTTP exception sends its own headers only. Those of the error that caused it, kept as `origin`, were sent too and replaced its own.
+  - Any other error sends none, except an error of `http-errors`, which Express uses.
+
+- [#522](https://github.com/radoslavirha/toolkit-hub/pull/522) [`b41a917`](https://github.com/radoslavirha/toolkit-hub/commit/b41a91794ff590d44957ae3ddffa5b89d8f5d693) Thanks [@radoslavirha](https://github.com/radoslavirha)! - An HTTP exception is answered with its own name, such as `BAD_GATEWAY`, also when it keeps the error that caused it as `origin`. The answer had the name of that error, such as `AggregateError`. A failed validation is answered with the same names as before, such as `AJV_VALIDATION_ERROR`.
+
 ## 8.0.0
 
 ### Major Changes
