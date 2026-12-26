@@ -1,5 +1,42 @@
 # @radoslavirha/tsed-platform
 
+## 8.0.0
+
+### Major Changes
+
+- [#516](https://github.com/radoslavirha/toolkit-hub/pull/516) [`dd6a8e2`](https://github.com/radoslavirha/toolkit-hub/commit/dd6a8e23e8dc7617716e4e577b82dc5e41567748) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Every error is answered with a JSON object holding `name`, `message`, `status` and `errors`. An error that is not an HTTP
+  exception used to answer with the text `InternalServerError`, sent as JSON without being valid JSON. With `errorDetails`
+  off it now answers with the name and the message of its HTTP status, for example `INTERNAL_SERVER_ERROR` and "Internal
+  Server Error". A client that compares the body with the old text has to change.
+  
+  - An own status of the error counts only if it is a known 4xx or 5xx, else the answer is a 500.
+  - A body that is broken JSON, or JSON that is no object or array, is a 400 that says so.
+  - A thrown string is a 500 like any other error. It was a 404 with the string as HTML.
+
+- [#516](https://github.com/radoslavirha/toolkit-hub/pull/516) [`dd6a8e2`](https://github.com/radoslavirha/toolkit-hub/commit/dd6a8e23e8dc7617716e4e577b82dc5e41567748) Thanks [@radoslavirha](https://github.com/radoslavirha)! - An HTTP exception with a `data` property answers with it. Declare the property in a subclass, name the class in
+  `@Returns`, and OpenAPI describes it too. The model of `data` is applied, so `@Ignore` and `@Name` hold.
+  
+  New peer dependency: `@tsed/json-mapper`. Check that no exception of yours has a `data` property that the client may not
+  read.
+
+- [#516](https://github.com/radoslavirha/toolkit-hub/pull/516) [`dd6a8e2`](https://github.com/radoslavirha/toolkit-hub/commit/dd6a8e23e8dc7617716e4e577b82dc5e41567748) Thanks [@radoslavirha](https://github.com/radoslavirha)! - A route that takes the whole body as a model answers 400 when the request has no body, and OpenAPI marks the body as
+  required. Ts.ED called the handler with `undefined`. Add `@Optional()` to the parameter where the body may be left out.
+  With `requestValidation.strict` set to `false` this does not apply.
+  
+  The message for a missing body now says what to send instead of `It should have required parameter 'undefined'`.
+
+### Patch Changes
+
+- [#520](https://github.com/radoslavirha/toolkit-hub/pull/520) [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Update Ts.ED to 8.53.5. Path parameters taken as a model (`@PathParams() params: Model`) are now validated: a value that
+  does not match the model answers 400 instead of 500.
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+- Updated dependencies [[`dd6a8e2`](https://github.com/radoslavirha/toolkit-hub/commit/dd6a8e23e8dc7617716e4e577b82dc5e41567748), [`b4f7fb5`](https://github.com/radoslavirha/toolkit-hub/commit/b4f7fb5b6f83267a445fb973a06cac429bc3cc5a), [`89293ab`](https://github.com/radoslavirha/toolkit-hub/commit/89293abedfa659970254dc80e8eae72595a4ca65), [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384)]:
+  - @radoslavirha/tsed-configuration@0.12.1
+  - @radoslavirha/tsed-logger@0.8.6
+  - @radoslavirha/utils@0.12.0
+
 ## 7.0.0
 
 ### Major Changes

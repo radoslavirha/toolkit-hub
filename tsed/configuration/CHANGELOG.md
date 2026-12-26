@@ -1,5 +1,21 @@
 # @radoslavirha/tsed-configuration
 
+## 0.12.1
+
+### Patch Changes
+
+- [#516](https://github.com/radoslavirha/toolkit-hub/pull/516) [`dd6a8e2`](https://github.com/radoslavirha/toolkit-hub/commit/dd6a8e23e8dc7617716e4e577b82dc5e41567748) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The description of `errorDetails` says what an unexpected error answers with when the setting is off: name and message of
+  its HTTP status. A generated document that repeats the description changes with it.
+
+- [#520](https://github.com/radoslavirha/toolkit-hub/pull/520) [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Update Ts.ED to 8.53.5. Path parameters taken as a model (`@PathParams() params: Model`) are now validated: a value that
+  does not match the model answers 400 instead of 500.
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+- Updated dependencies [[`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384)]:
+  - @radoslavirha/tsed-common@0.7.8
+  - @radoslavirha/utils@0.12.0
+
 ## 0.12.0
 
 ### Minor Changes

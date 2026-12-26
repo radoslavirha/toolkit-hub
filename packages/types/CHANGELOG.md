@@ -1,5 +1,12 @@
 # @radoslavirha/types
 
+## 0.4.11
+
+### Patch Changes
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+
 ## 0.4.10
 
 ### Patch Changes
