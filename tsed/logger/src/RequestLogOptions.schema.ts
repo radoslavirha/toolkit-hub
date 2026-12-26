@@ -59,7 +59,7 @@ const LoggerRequestOptionsSchema = z.object({
      * every few seconds for the life of the pod and carry no information.
      */
     ignorePaths: z.array(z.string()).default(['/health', '/healthz']).describe('Request paths that get no log entry. Each is a case-sensitive prefix matched on whole path segments against the path without its query string: `/health` matches `/health` and `/health/live`, not `/healthcheck`. A trailing slash is ignored, so `/` matches every path.')
-}).prefault({}).describe('HTTP request logging: one entry per handled request under scope `HTTP_REQUEST`, written when the response finishes, with `reqId`, `method`, `url`, `status` and `duration` (ms). Status below 400 logs `info` "Request completed"; 400 and above logs `error` "Request failed" with the error fields.');
+}).prefault({}).describe('HTTP request logging: one entry per handled request under scope `HTTP_REQUEST`, written when the response closes, with `reqId`, `method`, `url`, `status` and `duration` (ms). Status below 400 logs `info` "Request completed"; 400 and above logs `error` "Request failed" with the error fields. A client that disconnects before the response is finished gives `warn` "Request aborted", without `response`, and without `status` unless the headers were already sent.');
 
 /**
  * Zod schema for logger configuration.

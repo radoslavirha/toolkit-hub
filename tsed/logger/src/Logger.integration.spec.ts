@@ -347,6 +347,19 @@ describe('Logger (integration)', () => {
             expect(rejections).toEqual([]);
             expect(entry).toMatchObject({ message: 'Request failed', status: 500, url: '/test/circular' });
         });
+
+        it('logs a request the client aborted as aborted, without a status or a response', async () => {
+            await expect(request.get('/test/slow').timeout(100)).rejects.toThrow('Timeout');
+            await new Promise((resolve) => setTimeout(resolve, 400));
+
+            const logs = parseLogs(stdoutSpy).concat(parseLogs(stderrSpy));
+            const entries = logs.filter((l: unknown) => (l as Record<string, unknown>)?.['scope'] === 'HTTP_REQUEST') as Record<string, unknown>[];
+
+            expect(entries).toHaveLength(1);
+            expect(entries[0]).toMatchObject({ level: 'warn', message: 'Request aborted', url: '/test/slow' });
+            expect(entries[0]).not.toHaveProperty('status');
+            expect(entries[0]).not.toHaveProperty('response');
+        });
     });
 
     describe('with per-source redaction selectors', () => {

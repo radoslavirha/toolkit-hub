@@ -95,6 +95,10 @@ Ts.ED calls the `$onResponse` hook of the logger by itself, so `Server` needs no
 the scope `HTTP_REQUEST`: `info` with "Request completed" below status 400, `error` with "Request failed"
 from 400 on.
 
+A client that disconnects before the response is finished gives `warn` with "Request aborted" instead. The line
+has no `response`, and no `status` unless the headers were already sent. It is written at the moment of the
+disconnect, so what the handler does afterwards, a failure included, is not in it.
+
 ```json
 {
     "timestamp": "2026-03-20T10:00:00.000Z",
