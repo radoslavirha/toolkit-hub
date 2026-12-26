@@ -142,6 +142,13 @@ describe('ServerErrorFilter', () => {
             expect(response.status).toBe(answer.status);
             expect(response.body).toStrictEqual(answer);
         });
+
+        it('answers with the message of the parser when errorDetails is true', async () => {
+            const response = await (await request(true)).post('/errors/body').type('application/json').send('{"color": rejected}');
+
+            expect(response.status).toBe(400);
+            expect(response.body).toMatchObject({ name: 'SyntaxError', message: expect.stringContaining('JSON'), stack: expect.any(String) });
+        });
     });
 
     describe('for an HTTP exception with data', () => {
@@ -152,6 +159,7 @@ describe('ServerErrorFilter', () => {
             ['a plain object', '/data/literal', DOCUMENT],
             ['a property of the parent class', '/data/inherited', DOCUMENT],
             ['a collection', '/data/list', [DOCUMENT]],
+            ['a model with groups that the route does not return', '/data/groups', { content: 'text' }],
             ['a property without a decorator', '/data/undeclared', { count: 0 }]
         ])('answers with the data of %s', async (_, path, data) => {
             const response = await (await request()).get(path);

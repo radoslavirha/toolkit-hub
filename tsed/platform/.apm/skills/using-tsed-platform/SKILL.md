@@ -170,8 +170,8 @@ export class ItemConflict extends Conflict {
 }
 ```
 
-`@Ignore` and `@Name` of the model apply. `data` always reaches the client, so put nothing in it
-that the client may not read.
+`@Ignore` and `@Name` of the model apply, and so do the groups of `@Returns`. `data` always reaches
+the client, so put nothing in it that the client may not read.
 
 Import a filter of your own for `Error`, `Exception` or `String` **after** `@radoslavirha/tsed-platform`:
 Ts.ED keeps the one registered last, and in the other order yours never runs.
@@ -187,9 +187,9 @@ keeps coercion for query/path with `null` honoured only for nullable params and 
 limited to `true|false|1|0`.
 
 Strict mode also makes the body required on every route that takes it as a model: without one the
-answer is a 400, and OpenAPI says so. Add `@Optional()` where the body may be left out. A parameter
-without a model class (`unknown`, `object`, a union with `@OneOf`) or for one field
-(`@BodyParams('name')`) stays optional until you add `@Required()`.
+answer is a 400, and OpenAPI says so. An empty body sent as JSON counts as `{}`. Add `@Optional()`
+where the body may be left out. A parameter without a model class (`unknown`, `object`, a union with
+`@OneOf`) or for one field (`@BodyParams('name')`) stays optional until you add `@Required()`.
 
 Header params are **not** validated: `@HeaderParams` defaults to `useValidation = false`, so
 `x-dry-run: false` reaches the handler as the truthy string `"false"`. Opt in per parameter, and

@@ -59,6 +59,14 @@ describe('RequiredBodyDefault', () => {
             expect(isRequiredInOpenApi(path)).toBe(false);
         });
 
+        it('takes an empty body that is sent as JSON for an empty object', async () => {
+            const agent = await bootstrap();
+            const send = (path: string): SuperTest.Test => agent.post(path).type('application/json').set('content-length', '0');
+
+            expect((await send('/body/loose-model')).status).toBe(200);
+            expect((await send('/body/strict-model')).status).toBe(400);
+        });
+
         it('passes a body on to the handler', async () => {
             const response = await (await bootstrap()).post('/body/strict-model').send({ name: 'x' });
 

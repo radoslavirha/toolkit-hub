@@ -1,6 +1,6 @@
 import { Controller } from '@tsed/di';
 import { Conflict } from '@tsed/exceptions';
-import { CollectionOf, Get, Ignore, Name, Property, Required, Returns } from '@tsed/schema';
+import { CollectionOf, Get, Groups, Ignore, Name, Property, Required, Returns } from '@tsed/schema';
 
 export class TestDocument {
     @Required()
@@ -32,6 +32,19 @@ class TestListConflict extends Conflict {
     public data = [DOCUMENT];
 }
 
+class TestGroupsDocument {
+    @Required()
+    public content!: string;
+
+    @Groups('internal')
+    public note?: string;
+}
+
+export class TestGroupsConflict extends Conflict {
+    @Required()
+    public data: TestGroupsDocument = { content: 'text', note: 'hidden' };
+}
+
 class TestEmptyConflict extends Conflict {
     @Property(TestDocument)
     public data?: TestDocument;
@@ -58,6 +71,12 @@ export class TestDataController {
     @Get('/list')
     public list(): void {
         throw new TestListConflict('changed');
+    }
+
+    @Get('/groups')
+    @(Returns(TestGroupsConflict.STATUS, TestGroupsConflict).Groups('public'))
+    public groups(): void {
+        throw new TestGroupsConflict('changed');
     }
 
     @Get('/undeclared')

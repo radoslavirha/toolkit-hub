@@ -170,7 +170,8 @@ Set it in the configuration of the service. `config.server` of
 - **The log has name, message and stack either way.**
 - **A validation error never repeats the rejected value,** see
   [Server defaults](../configuration/README.md#server-defaults).
-- **A body that cannot be parsed** is a 400 that says so, without quoting the body.
+- **A body that cannot be parsed** is a 400 that says so. With `errorDetails` on it has the message of the parser, which
+  quotes a part of the body.
 - **A filter of your own** for `Error`, `Exception`, `String`, `MongooseError` or `MongoError` has to be imported after
   this package: Ts.ED keeps the one registered last. A filter for a class of your own works in any order.
 
@@ -210,7 +211,7 @@ export class ItemController {
 }
 ```
 
-- The model of `data` decides what is sent, as in any response: `@Ignore` and `@Name` apply.
+- The model of `data` decides what is sent, as in any response: `@Ignore`, `@Name` and the groups of `@Returns` apply.
 - `data` always reaches the client, like the message. On an error that is not an HTTP exception it is never sent.
 - `errors` is for a list of related errors, such as those of a validation.
 
@@ -233,8 +234,9 @@ With strict validation on (the default):
 
 - **A missing body** is a 400 on every route that takes the whole body as a model, and OpenAPI marks the body as
   required. Ts.ED would call the handler with `undefined`. A body with another content type than the parsers know counts
-  as missing. Add `@Optional()` to the parameter where the body may be left out. A parameter without a model class
-  (`unknown`, `object`, a union with `@OneOf`) or for one field of the body needs its own `@Required()`.
+  as missing, and an empty body sent as JSON counts as `{}`. Add `@Optional()` to the parameter where the body may be
+  left out. A parameter without a model class (`unknown`, `object`, a union with `@OneOf`) or for one field of the body
+  needs its own `@Required()`.
 - **Body** is validated by a non-coercing Ajv built from the same Ajv (same options, `ajv-errors`,
   formats and `@Formats`). `null` passes only where the model is nullable; any wrong JSON type is a 400.
 - **Query / path** keep coercion (values are strings), except that the text `null` becomes

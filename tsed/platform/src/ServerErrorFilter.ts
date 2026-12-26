@@ -1,9 +1,10 @@
 import { STATUS_CODES } from 'node:http';
 import { classOf } from '@tsed/core';
-import { type BaseContext, constant } from '@tsed/di';
+import { constant } from '@tsed/di';
 import { Exception } from '@tsed/exceptions';
 import { serialize } from '@tsed/json-mapper';
 import { Catch, ErrorFilter } from '@tsed/platform-exceptions';
+import type { PlatformContext } from '@tsed/platform-http';
 import { getPropertiesStores } from '@tsed/schema';
 import { CommonUtils, StringUtils } from '@radoslavirha/utils';
 
@@ -32,8 +33,8 @@ const PARSE_FAILED = 'entity.parse.failed';
 export class ServerErrorFilter extends ErrorFilter {
     private readonly details = constant<boolean>('errorDetails', false);
 
-    public override catch(error: Exception | UnexpectedError, ctx: BaseContext): void {
-        const answer = error instanceof Exception ? this.answerException(error) : this.answerUnexpected(error);
+    public override catch(error: Exception | UnexpectedError, ctx: PlatformContext): void {
+        const answer = error instanceof Exception ? this.answerException(error, ctx) : this.answerUnexpected(error);
 
         if (this.details && !StringUtils.isString(error)) {
             answer.stack = error.stack;
@@ -46,14 +47,16 @@ export class ServerErrorFilter extends ErrorFilter {
             .body(answer);
     }
 
-    private answerException(error: Exception & { data?: unknown }): ErrorAnswer {
+    private answerException(error: Exception & { data?: unknown }, ctx: PlatformContext): ErrorAnswer {
         const { name, message, status, errors } = this.mapError(error);
         const answer: ErrorAnswer = { name, message, status, errors };
 
         if (!CommonUtils.isUndefined(error.data)) {
             // The declared type, so that the decorators of the model also hold for a plain object
             const type = getPropertiesStores(classOf(error)).get('data')?.getBestType();
-            answer.data = serialize(error.data, { type });
+            // An error of a middleware or an unknown route has no endpoint
+            const groups = (ctx.endpoint as PlatformContext['endpoint'] | undefined)?.getResponseOptions(status).groups;
+            answer.data = serialize(error.data, { type, groups });
         }
 
         return answer;
