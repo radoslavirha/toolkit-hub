@@ -164,7 +164,7 @@ describe('RedactionProfile', () => {
         it('compiles each redactor once, not per call', () => {
             const profile = new RedactionProfile<Field>(CONFIG);
 
-            // A compiled fast-redact function is stable across calls; capturing
+            // A compiled redactor is stable across calls; capturing
             // it once and comparing proves no recompilation happens per call.
             const first = profile.redact('headers', { authorization: 'a' });
             const second = profile.redact('headers', { authorization: 'b' });

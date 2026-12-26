@@ -6,12 +6,12 @@ settings:
 
 catalogs:
   default:
+    '@pinojs/redact':
+      specifier: 0.4.0
+      version: 0.4.0
     '@testcontainers/mongodb':
       specifier: 12.2.3
       version: 12.2.3
-    '@types/fast-redact':
-      specifier: 3.0.4
-      version: 3.0.4
     '@types/mdast':
       specifier: 4.0.4
       version: 4.0.4
@@ -27,9 +27,6 @@ catalogs:
     eslint:
       specifier: 10.17.0
       version: 10.17.0
-    fast-redact:
-      specifier: 3.5.0
-      version: 3.5.0
     mdast-util-from-markdown:
       specifier: 2.1.0
       version: 2.1.0
@@ -347,12 +344,12 @@ importers:
 
   packages/redaction:
     dependencies:
+      '@pinojs/redact':
+        specifier: 'catalog:'
+        version: 0.4.0
       '@radoslavirha/utils':
         specifier: workspace:*
         version: link:../utils
-      fast-redact:
-        specifier: 'catalog:'
-        version: 3.5.0
     devDependencies:
       '@radoslavirha/config-eslint':
         specifier: workspace:*
@@ -366,9 +363,6 @@ importers:
       '@radoslavirha/config-vitest':
         specifier: workspace:*
         version: link:../../config/config-vitest
-      '@types/fast-redact':
-        specifier: 'catalog:'
-        version: 3.0.4
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
@@ -1188,6 +1182,9 @@ packages:
   '@paralleldrive/cuid2@2.3.1':
     resolution: {integrity: sha512-XO7cAxhnTZl0Yggq6jOgjiOHhbgcO4NqFqwSmQpjK3b6TEE6Uj/jfSk6wzYyemh3+I0sHirKSetjQwn5cZktFw==}
 
+  '@pinojs/redact@0.4.0':
+    resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
+
   '@pnpm/deps.graph-sequencer@1100.0.1':
     resolution: {integrity: sha512-pOr5+q1fLYKwFN3LAJuGZEnfXDcQ73zqgDHMtGy+K+uIoUqyY+6MeDCWFwfu+4EFuq76I5EPFofoNAI+Bmmq4A==}
     engines: {node: '>=22.13'}
@@ -1627,9 +1624,6 @@ packages:
 
   '@types/express@5.0.6':
     resolution: {integrity: sha512-sKYVuV7Sv9fbPIt/442koC7+IIwK5olP1KWeD88e/idgoJqDm3JV/YUiPwkoKK92ylff2MGxSz1CSjsXelx0YA==}
-
-  '@types/fast-redact@3.0.4':
-    resolution: {integrity: sha512-tgGJaXucrCH4Yx2l/AI6e/JQksZhKGIQsVwBMTh+nxUhQDv5tXScTs5DHTw+qSKDXnHL2dTAh1e2rd5pcFQyNQ==}
 
   '@types/html-minifier-terser@7.0.2':
     resolution: {integrity: sha512-mm2HqV22l8lFQh4r2oSsOEVea+m0qqxEmwpc9kC1p/XzmjLWrReR9D/GRs8Pex2NX/imyEH9c5IU/7tMBQCHOA==}
@@ -2348,10 +2342,6 @@ packages:
 
   fast-levenshtein@2.0.6:
     resolution: {integrity: sha512-DCXu6Ifhqcks7TZKY3Hxp3y6qphY5SJZmrWMDrKcERSOXWQdMhU9Ig/PYrzyw/ul9jOIyh0N4M0tbC5hodg8dw==}
-
-  fast-redact@3.5.0:
-    resolution: {integrity: sha512-dwsoQlS7h9hMeYUq1W++23NDcBLV4KqONnITDV9DjfS3q1SgDGVrBdvvTLUotWtPSD7asWDV9/CmsZPy8Hf70A==}
-    engines: {node: '>=6'}
 
   fast-safe-stringify@2.1.1:
     resolution: {integrity: sha512-W+KJc2dmILlPplD/H4K9l9LcAHAfPtP6BY84uVLXQ6Evcz9Lcg33Y2z1IVblT6xdY54PXYVHEv+0Wpq8Io6zkA==}
@@ -4010,6 +4000,8 @@ snapshots:
     dependencies:
       '@noble/hashes': 1.8.2
 
+  '@pinojs/redact@0.4.0': {}
+
   '@pnpm/deps.graph-sequencer@1100.0.1': {}
 
   '@protobufjs/aspromise@1.1.2': {}
@@ -4444,8 +4436,6 @@ snapshots:
       '@types/body-parser': 2.2.0
       '@types/express-serve-static-core': 5.1.5
       '@types/serve-static': 2.2.0
-
-  '@types/fast-redact@3.0.4': {}
 
   '@types/html-minifier-terser@7.0.2': {}
 
@@ -5194,8 +5184,6 @@ snapshots:
   fast-json-stable-stringify@2.1.0: {}
 
   fast-levenshtein@2.0.6: {}
-
-  fast-redact@3.5.0: {}
 
   fast-safe-stringify@2.1.1: {}
 

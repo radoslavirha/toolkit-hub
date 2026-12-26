@@ -11,7 +11,7 @@ Configuration-driven redaction of sensitive fields, **compiled once** and reused
 and logger-free — it sanitises values *before* they reach a logger, so the logger stays a pure
 transport.
 
-Backed by [`fast-redact`](https://github.com/davidmarkclements/fast-redact).
+Backed by [`@pinojs/redact`](https://github.com/pinojs/redact).
 
 ## Installation
 
@@ -55,9 +55,9 @@ unredacted.
 
 ## Why a profile
 
-`fast-redact` builds its redactor with `new Function`. That is expensive and **must not happen
-per call**. `RedactionProfile` compiles every enabled field once at construction; `collect()`
-and `redact()` only invoke the already-compiled functions.
+Building a redactor checks and prepares its selectors, which **must not happen per call**.
+`RedactionProfile` compiles every enabled field once at construction, so a wrong selector stops the
+service at start; `collect()` and `redact()` only invoke the already-compiled functions.
 
 Build one profile per long-lived thing — a logger, an HTTP provider entry, a repository — and
 reuse it for the lifetime of the process.
@@ -68,13 +68,14 @@ reuse it for the lifetime of the process.
 |---|---|
 | `authorization` | a root-level property |
 | `user.password` | an exact nested path |
-| `items.*.token` | wildcard paths |
+| `items.*.token` | wildcard paths; each `*` stands for exactly one level |
 | `["set-cookie"]` | **required** bracket form for names that are not valid identifiers (e.g. containing a hyphen) |
 
 When the payload is an array, the selectors apply to the array and to each object in it: `token` matches in
 `[{ "token": "a" }]`, and so does `*.token`.
 
-`fast-redact` throws on `set-cookie` written bare — use the bracket form.
+An index or a wildcard can also stand in brackets: `items[0].token`, `items[*].token`. Anything else throws when the
+redactor is built: `set-cookie` written bare, `a[]`, or a quoted name with a bracket, comma, backslash or its own quote in it.
 
 **Case:** selectors are exact, with one exception. In a `RedactionProfile`, the field named
 `headers` matches **root-level** selectors case-insensitively (HTTP header names are), so

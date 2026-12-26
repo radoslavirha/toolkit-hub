@@ -266,6 +266,37 @@ describe('RedactionUtils', () => {
             expect(value).toStrictEqual({ items: { token: { token: 1 } }, self: value });
         });
 
+        it.each([
+            ['*.*.a.a', { x: { y: { a: { a: 's', b: 1 } } } }, '{"x":{"y":{"a":{"a":"***","b":1}}}}'],
+            ['*.*.*.a.a', { x: { y: { z: { a: { a: 's', b: 1 } } } } }, '{"x":{"y":{"z":{"a":{"a":"***","b":1}}}}}'],
+            ['*.a.*.a.a', { x: { a: { y: { a: { a: 's', b: 1 } } } } }, '{"x":{"a":{"y":{"a":{"a":"***","b":1}}}}}'],
+            ['a.*.*.a.a', { a: { x: { y: { a: { a: 's', b: 1 } } } } }, '{"a":{"x":{"y":{"a":{"a":"***","b":1}}}}}'],
+            ['*.a.*.*', { a: 1, x: { a: [['s'], [2]], b: 1 } }, '{"a":1,"x":{"a":[["***"],["***"]],"b":1}}'],
+            ['*[*].a.*.b', { x: [{ a: [{ b: 's' }], b: 1 }] }, '{"x":[{"a":[{"b":"***"}],"b":1}]}']
+        ])('redacts what %s names', (selector, value, expected) => {
+            expect(RedactionUtils.compileRedactor([selector])(value)).toBe(expected);
+        });
+
+        it('keeps what lies above the level that several wildcards name', () => {
+            const redactor = RedactionUtils.compileRedactor(['*.*.*']);
+
+            expect(redactor({ a: 1, b: [2], c: { d: { e: 's' } } })).toBe('{"a":1,"b":[2],"c":{"d":{"e":"***"}}}');
+        });
+
+        it.each(['$id', 'größe', 'a[0].b', 'a[*].b', '*["x-y"].b', "['x.y']", '[0][1]'])('accepts the selector %s', (selector) => {
+            expect(RedactionUtils.compileRedactor([selector])({ id: 1 })).toBe('{"id":1}');
+        });
+
+        it.each(['', ' a', 'x-y', 'a*', '**.a', 'a.', 'a..b', 'a[]', 'a[b]', 'a.["b"]', '["a]b"]', '["a\\"b"]'])('refuses the selector "%s" instead of matching nothing', (selector) => {
+            expect(() => RedactionUtils.compileRedactor(['id', selector])).toThrow();
+        });
+
+        it('keeps a property named restore', () => {
+            const redactor = RedactionUtils.compileRedactor(['token']);
+
+            expect(redactor({ token: 'x', restore: 'y' })).toBe('{"token":"***","restore":"y"}');
+        });
+
         it('serialises a BigInt or a cycle only when it is censored', () => {
             const redactor = RedactionUtils.compileRedactor(['token', 'node.parent']);
             const node: Record<string, unknown> = { id: 1 };

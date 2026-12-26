@@ -43,8 +43,8 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/utils": "workspace:*",
-        "fast-redact": "catalog:"
+        "@pinojs/redact": "catalog:",
+        "@radoslavirha/utils": "workspace:*"
     },
     "peerDependencies": {
         "zod": "catalog:"
@@ -54,7 +54,6 @@
         "@radoslavirha/config-tsdown": "workspace:*",
         "@radoslavirha/config-typescript": "workspace:*",
         "@radoslavirha/config-vitest": "workspace:*",
-        "@types/fast-redact": "catalog:",
         "@types/node": "catalog:",
         "@vitest/coverage-v8": "catalog:",
         "eslint": "catalog:",
