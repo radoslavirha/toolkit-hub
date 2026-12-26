@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-platform
 
+## 8.0.2
+
+### Patch Changes
+
+- [#526](https://github.com/radoslavirha/toolkit-hub/pull/526) [`f769bc7`](https://github.com/radoslavirha/toolkit-hub/commit/f769bc70b62b7ae871e046801af483b222d6c802) Thanks [@radoslavirha](https://github.com/radoslavirha)! - An error that is not an HTTP exception is answered with a 500, also when it has a `status` or `statusCode`. An HTTP client keeps the status of the upstream's answer there, so a 401 of the upstream became a 401 of the service.
+  
+  - Throw an exception of `@tsed/exceptions` where a service relied on the `status` of an error of its own.
+  - Errors of Express keep their status: those of `http-errors`, such as a 413 for a body that is too large, and the 400 for a path that cannot be decoded.
+
 ## 8.0.1
 
 ### Patch Changes
