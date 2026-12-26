@@ -49,9 +49,13 @@ export class ServerErrorFilter extends ErrorFilter {
     }
 
     private answerException(error: Exception & { data?: unknown }, ctx: PlatformContext): ErrorAnswer {
-        const { name: preferred, message, status, errors } = this.mapError(error);
-        // Ts.ED prefers the name of the inner error. That is right for a failed validation only, where it says which kind failed.
-        const name = error instanceof ParamValidationError ? preferred : error.name;
+        // Ts.ED answers with the name of the inner error and adds its `errors`. Both are for the client in a failed validation only,
+        // where they say what failed. The list of any other error can hold internal details, such as the address of an upstream.
+        const { name, message, status, errors } = this.mapError(
+            error instanceof ParamValidationError
+                ? error
+                : { name: error.name, message: error.message, status: error.status, errors: error.errors }
+        );
         const answer: ErrorAnswer = { name, message, status, errors };
 
         if (!CommonUtils.isUndefined(error.data)) {

@@ -1,5 +1,5 @@
 import { Controller } from '@tsed/di';
-import { NotFound } from '@tsed/exceptions';
+import { BadGateway, NotFound } from '@tsed/exceptions';
 import { BodyParams, PathParams } from '@tsed/platform-params';
 import { CollectionOf, DiscriminatorKey, DiscriminatorValue, Enum, Get, OneOf, Post, Property } from '@tsed/schema';
 
@@ -72,6 +72,18 @@ export class TestErrorController {
     @Get('/http')
     public http(): void {
         throw new NotFound('x').setHeader('x-reason', 'missing');
+    }
+
+    @Get('/inner-list')
+    public innerList(): void {
+        throw new BadGateway('x', new AggregateError([{ code: 'ECONNREFUSED', address: 'hidden' }], 'y'));
+    }
+
+    @Get('/own-list')
+    public ownList(): void {
+        const error = new BadGateway('x', new AggregateError([{ address: 'hidden' }], 'y'));
+        error.errors = [{ message: 'first' }, { message: 'second' }];
+        throw error;
     }
 
     @Post('/body')

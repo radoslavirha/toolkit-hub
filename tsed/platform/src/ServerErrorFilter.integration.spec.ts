@@ -211,14 +211,28 @@ describe('ServerErrorFilter', () => {
         expect(response.body).toMatchObject({ name: 'CONFLICT', status: 409 });
     });
 
+    describe.each([false, true])('for an HTTP exception with an inner error that has a list of errors, with errorDetails %s', (errorDetails) => {
+        it.each([
+            ['no errors when the exception has none', '/errors/inner-list', []],
+            ['the errors of the exception only', '/errors/own-list', [{ message: 'first' }, { message: 'second' }]]
+        ])('answers with %s', async (_, path, errors) => {
+            const response = await (await request(errorDetails)).get(path);
+
+            expect(response.status).toBe(502);
+            expect(response.body).toMatchObject({ name: 'BAD_GATEWAY', status: 502 });
+            expect(response.body.errors).toStrictEqual(errors);
+            expect(response.text).not.toContain('hidden');
+        });
+    });
+
     it.each([
-        ['a value of the wrong type', { count: 'rejected' }, 'AJV_VALIDATION_ERROR'],
-        ['a missing body', undefined, 'REQUIRED_VALIDATION_ERROR']
-    ])('names the kind of validation that failed for %s', async (_, body, name) => {
+        ['a value of the wrong type', { count: 'rejected' }, 'AJV_VALIDATION_ERROR', { requestPath: 'body', dataPath: '.count', keyword: 'type' }],
+        ['a missing body', undefined, 'REQUIRED_VALIDATION_ERROR', { requestPath: 'body', keyword: 'required' }]
+    ])('names the kind of validation that failed and lists the failures for %s', async (_, body, name, failure) => {
         const response = await (await request()).post('/errors/body').send(body);
 
         expect(response.status).toBe(400);
-        expect(response.body).toMatchObject({ name, status: 400 });
+        expect(response.body).toMatchObject({ name, status: 400, errors: [failure] });
     });
 
     it('sends the headers of an HTTP exception', async () => {
