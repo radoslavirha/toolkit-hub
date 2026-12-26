@@ -16,6 +16,7 @@ import { EchoPayload, EchoResponse } from './models/index.js';
  * - GET /test/code-error     — throws an error whose name is undefined but code is set (e.g. Node.js ENOENT-style)
  * - GET /test/binary         — returns 200 with Content-Type: application/octet-stream (binary path)
  * - GET /test/circular       — returns a circular object Ts.ED cannot serialise (500)
+ * - GET /test/slow           — answers after 300 ms, so a client can abort first
  * - POST /test/echo          — returns 200 with echo body
  * - PATCH /test/echo         — returns 200 with echo body
  */
@@ -62,6 +63,13 @@ export class TestController {
         const node: Record<string, unknown> = { id: 1 };
         node['parent'] = { child: node };
         return node;
+    }
+
+    @Get('/slow')
+    @Returns(200)
+    public async getSlow(): Promise<{ ok: boolean }> {
+        await new Promise((resolve) => setTimeout(resolve, 300));
+        return { ok: true };
     }
 
     @Post('/echo')

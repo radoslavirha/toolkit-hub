@@ -34,6 +34,7 @@ type LoggerInternal = {
     $onResponse: ($ctx: PlatformContext) => void;
     httpLog: {
         info: (message: string, attributes: Record<string, unknown>) => void;
+        warn: (message: string, attributes: Record<string, unknown>) => void;
         error: (message: string, attributes: Record<string, unknown>) => void;
     };
     redaction: { collect: (sources: Record<string, unknown>) => Record<string, unknown> };
@@ -405,6 +406,21 @@ describe('Logger (tsed-logger)', () => {
             expect(meta['error_name']).toBe('TypeError');
             expect(meta['error_message']).toBe('boom');
             expect(meta['error_stack']).toContain('TypeError: boom');
+        });
+    });
+
+    describe('aborted request', () => {
+        it('keeps the status of a response whose headers were already sent', async () => {
+            const logger = buildLogger({ requests: { enabled: true } });
+            const warnSpy = vi.spyOn(logger.httpLog, 'warn');
+
+            vi.spyOn($ctx.response, 'getRes').mockReturnValue({ writableFinished: false, headersSent: true } as never);
+            $ctx.response.status(206);
+            await respond(logger, $ctx);
+
+            const meta = (warnSpy.mock.calls[0] as [string, Record<string, unknown>])[1];
+            expect(meta['status']).toBe(206);
+            expect(meta).not.toHaveProperty('response');
         });
     });
 

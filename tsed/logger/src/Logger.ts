@@ -230,12 +230,16 @@ export class Logger extends BaseLogger<LoggerMetadata> {
         }
 
         const status = $ctx.response.statusCode as number;
+        // Ts.ED calls this hook on `close`, which also fires when the client leaves before the response is finished.
+        // Until the headers are sent, `statusCode` is only Node's default and `$ctx.data` may not be set yet.
+        const res = $ctx.response.getRes();
+        const isAborted = res.writableFinished === false;
         const duration = Date.now() - $ctx.dateStart.getTime();
         const meta: Record<string, unknown> = {
             reqId: $ctx.id,
             method: $ctx.request.method,
             url: ($ctx.request.url).split('?')[0],
-            status,
+            ...(isAborted && !res.headersSent ? {} : { status }),
             duration
         };
 
@@ -246,18 +250,23 @@ export class Logger extends BaseLogger<LoggerMetadata> {
             headers: $ctx.request.headers,
             query: $ctx.request.query,
             ...(isRequestTextSafe ? { request: Logger.decodeBinary($ctx.request.body) } : {}),
-            ...(isTextSafe ? { response: Logger.decodeBinary(Logger.responseBody($ctx, status)) } : {})
+            ...(isTextSafe && !isAborted ? { response: Logger.decodeBinary(Logger.responseBody($ctx, status)) } : {})
         }));
 
         if (!isRequestTextSafe && this.redaction.isEnabled('request')) {
             meta.request = '[[ BINARY ]]';
         }
 
-        if (!isTextSafe && this.redaction.isEnabled('response')) {
+        if (!isTextSafe && !isAborted && this.redaction.isEnabled('response')) {
             meta.response = '[[ BINARY ]]';
         }
 
-        if (status >= 400) {
+        if (isAborted) {
+            this.httpLog.warn('Request aborted', {
+                ...meta,
+                ...this.errorFields($ctx.error)
+            });
+        } else if (status >= 400) {
             this.httpLog.error('Request failed', {
                 ...meta,
                 ...this.errorFields($ctx.error)
