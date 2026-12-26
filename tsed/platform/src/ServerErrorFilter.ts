@@ -1,4 +1,4 @@
-import { STATUS_CODES } from 'node:http';
+import { type OutgoingHttpHeaders, STATUS_CODES } from 'node:http';
 import { classOf } from '@tsed/core';
 import { constant } from '@tsed/di';
 import { Exception } from '@tsed/exceptions';
@@ -7,6 +7,7 @@ import { Catch, ErrorFilter } from '@tsed/platform-exceptions';
 import type { PlatformContext } from '@tsed/platform-http';
 import { ParamValidationError } from '@tsed/platform-params';
 import { getPropertiesStores } from '@tsed/schema';
+import { isHttpError } from 'http-errors';
 import { CommonUtils, StringUtils } from '@radoslavirha/utils';
 
 type ErrorAnswer = { name: string; message: string; status: number; errors: unknown[]; data?: unknown; stack?: string };
@@ -46,6 +47,14 @@ export class ServerErrorFilter extends ErrorFilter {
             .status(answer.status)
             .contentType('application/json')
             .body(answer);
+    }
+
+    /**
+     * Ts.ED sends the headers of any error, and those of the inner error over the exception's own. They can be the ones an
+     * upstream answered with. Only an HTTP exception and an error of `http-errors`, which Express uses, have them for the client.
+     */
+    protected override getHeaders(error: Exception | UnexpectedError): OutgoingHttpHeaders {
+        return error instanceof Exception || isHttpError(error) ? { ...error.headers } : {};
     }
 
     private answerException(error: Exception & { data?: unknown }, ctx: PlatformContext): ErrorAnswer {

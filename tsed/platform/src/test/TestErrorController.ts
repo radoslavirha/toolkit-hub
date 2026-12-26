@@ -2,6 +2,7 @@ import { Controller } from '@tsed/di';
 import { BadGateway, NotFound } from '@tsed/exceptions';
 import { BodyParams, PathParams } from '@tsed/platform-params';
 import { CollectionOf, DiscriminatorKey, DiscriminatorValue, Enum, Get, OneOf, Post, Property } from '@tsed/schema';
+import createHttpError from 'http-errors';
 
 /** Ts.ED finds the filter by the name of the class, so a stand-in for the driver's class is enough. */
 class MongooseError extends Error {}
@@ -84,6 +85,24 @@ export class TestErrorController {
         const error = new BadGateway('x', new AggregateError([{ address: 'hidden' }], 'y'));
         error.errors = [{ message: 'first' }, { message: 'second' }];
         throw error;
+    }
+
+    @Get('/inner-headers')
+    public innerHeaders(): void {
+        const inner = Object.assign(new Error('y'), { headers: { 'x-upstream': 'hidden', 'x-reason': 'hidden' } });
+        throw new BadGateway('x', inner).setHeader('x-reason', 'own');
+    }
+
+    /** As Express answers a range that a file does not have. */
+    @Get('/range')
+    public range(): void {
+        throw createHttpError(416, { headers: { 'Content-Range': 'bytes */10' } });
+    }
+
+    /** As an HTTP client reports the answer of an upstream. */
+    @Get('/upstream')
+    public upstream(): void {
+        throw Object.assign(new Error('x'), { statusCode: 401, headers: { 'set-cookie': 'hidden', 'x-upstream': 'hidden' } });
     }
 
     @Post('/body')

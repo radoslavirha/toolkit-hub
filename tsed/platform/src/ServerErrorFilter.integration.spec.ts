@@ -241,6 +241,29 @@ describe('ServerErrorFilter', () => {
         expect(response.headers['x-reason']).toBe('missing');
     });
 
+    it.each([false, true])('sends no header of an inner error when errorDetails is %s', async (errorDetails) => {
+        const response = await (await request(errorDetails)).get('/errors/inner-headers');
+
+        expect(response.status).toBe(502);
+        expect(response.headers['x-reason']).toBe('own');
+        expect(response.headers).not.toHaveProperty('x-upstream');
+    });
+
+    it.each([false, true])('sends the headers of an error of http-errors when errorDetails is %s', async (errorDetails) => {
+        const response = await (await request(errorDetails)).get('/errors/range');
+
+        expect(response.status).toBe(416);
+        expect(response.headers['content-range']).toBe('bytes */10');
+    });
+
+    it.each([false, true])('sends no header of any other unexpected error when errorDetails is %s', async (errorDetails) => {
+        const response = await (await request(errorDetails)).get('/errors/upstream');
+
+        expect(response.status).toBe(401);
+        expect(response.headers).not.toHaveProperty('set-cookie');
+        expect(response.headers).not.toHaveProperty('x-upstream');
+    });
+
     it.each([false, true])('logs name, message and stack of an unexpected error when errorDetails is %s', async (errorDetails) => {
         await (await request(errorDetails)).get('/errors/unexpected');
 
