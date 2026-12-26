@@ -1,7 +1,9 @@
+import { getSpec, SpecTypes } from '@tsed/schema';
 import SuperTest from 'supertest';
 import { afterEach, beforeEach, describe, expect, it, type MockInstance, vi } from 'vitest';
 import { BaseServer } from './BaseServer.js';
 import { Platform } from './Platform.js';
+import { TestDataController } from './test/TestDataController.js';
 import { TestErrorController } from './test/TestErrorController.js';
 import { silenceLogs } from './test/silenceLogs.js';
 
@@ -10,17 +12,11 @@ const start = (errorDetails?: boolean): ReturnType<typeof Platform.bootstrap> =>
     Platform.bootstrap({
         rootModule: BaseServer,
         api: { service: 'test', version: '0.0.1' },
-        mount: { '/': [TestErrorController] },
+        mount: { '/': [TestErrorController, TestDataController] },
         ...(errorDetails === undefined ? {} : { errorDetails })
     });
 
-// `InternalServerError` is sent as `application/json`, as Ts.ED does, and SuperTest cannot parse it.
-const getText = (agent: ReturnType<typeof SuperTest>, path: string): SuperTest.Test =>
-    agent.get(path).buffer(true).parse((response, done) => {
-        let text = '';
-        response.on('data', (chunk) => (text += String(chunk)));
-        response.on('end', () => done(null, text));
-    });
+const INTERNAL_SERVER_ERROR = { name: 'INTERNAL_SERVER_ERROR', message: 'Internal Server Error', status: 500, errors: [] };
 
 describe('ServerErrorFilter', () => {
     let platform: Awaited<ReturnType<typeof Platform.bootstrap>>;
@@ -53,13 +49,13 @@ describe('ServerErrorFilter', () => {
         it.each([undefined, false])('answers without details when errorDetails is %s', async (errorDetails) => {
             const agent = await request(errorDetails);
 
-            const unexpected = await getText(agent, '/errors/unexpected');
+            const unexpected = await agent.get('/errors/unexpected');
             expect(unexpected.status).toBe(500);
-            expect(unexpected.body).toBe('InternalServerError');
+            expect(unexpected.body).toStrictEqual(INTERNAL_SERVER_ERROR);
 
-            const database = await getText(agent, '/errors/database');
+            const database = await agent.get('/errors/database');
             expect(database.status).toBe(500);
-            expect(database.body).toBe('InternalServerError');
+            expect(database.body).toStrictEqual(INTERNAL_SERVER_ERROR);
 
             const http = await agent.get('/errors/http');
             expect(http.status).toBe(404);
@@ -89,11 +85,123 @@ describe('ServerErrorFilter', () => {
         });
     });
 
-    it('keeps the status an unexpected error carries', async () => {
-        const response = await getText(await request(), '/errors/with-status');
+    describe('for an unexpected error', () => {
+        const CONFLICT = { name: 'CONFLICT', message: 'Conflict', status: 409, errors: [] };
 
-        expect(response.status).toBe(409);
-        expect(response.body).toBe('InternalServerError');
+        it.each([
+            ['with a status of its own', '/errors/with-status/409', CONFLICT],
+            ['with a status that is no error', '/errors/with-status/200', INTERNAL_SERVER_ERROR],
+            ['with a status that HTTP does not know', '/errors/with-status/499', INTERNAL_SERVER_ERROR],
+            ['with data', '/errors/with-data', INTERNAL_SERVER_ERROR],
+            ['that is a string', '/errors/text', INTERNAL_SERVER_ERROR],
+            ['that is an object', '/errors/object', INTERNAL_SERVER_ERROR]
+        ])('answers name and message of the status for one %s', async (_, path, answer) => {
+            const response = await (await request()).get(path);
+
+            expect(response.status).toBe(answer.status);
+            expect(response.body).toStrictEqual(answer);
+        });
+
+        it.each([
+            ['a string', '/errors/text', { name: 'INTERNAL_SERVER_ERROR', message: 'broken inside' }],
+            ['an object', '/errors/object', { name: 'INTERNAL_SERVER_ERROR', message: 'Internal Server Error' }]
+        ])('answers what is known about %s when errorDetails is true', async (_, path, answer) => {
+            const response = await (await request(true)).get(path);
+
+            expect(response.status).toBe(500);
+            expect(response.body).toStrictEqual({ ...answer, status: 500, errors: [] });
+        });
+
+        it('never answers with a status that is no error', async () => {
+            const response = await (await request(true)).get('/errors/with-status/200');
+
+            expect(response.status).toBe(500);
+            expect(response.body).toMatchObject({ message: 'broken inside', status: 500 });
+        });
+    });
+
+    describe('for a body that cannot be read', () => {
+        const NOT_JSON = { name: 'BAD_REQUEST', message: 'The request body is not a valid JSON object or array.', status: 400, errors: [] };
+        const UNSUPPORTED = { name: 'UNSUPPORTED_MEDIA_TYPE', message: 'Unsupported Media Type', status: 415, errors: [] };
+
+        it.each([
+            ['broken JSON', '{"color": rejected}', {}, NOT_JSON],
+            ['JSON null', 'null', {}, NOT_JSON],
+            ['a JSON string', '"rejected"', {}, NOT_JSON],
+            [
+                'too much JSON',
+                JSON.stringify({ color: 'rejected'.repeat(20_000) }),
+                {},
+                { name: 'PAYLOAD_TOO_LARGE', message: 'Payload Too Large', status: 413, errors: [] }
+            ],
+            ['an unknown charset', '{}', { 'content-type': 'application/json; charset=rejected' }, UNSUPPORTED],
+            ['an unknown encoding', '{}', { 'content-encoding': 'rejected' }, UNSUPPORTED]
+        ])('answers without a part of it for %s', async (_, body, headers, answer) => {
+            const response = await (await request()).post('/errors/body').type('application/json').set(headers).send(body);
+
+            expect(response.status).toBe(answer.status);
+            expect(response.body).toStrictEqual(answer);
+        });
+
+        it('answers with the message of the parser when errorDetails is true', async () => {
+            const response = await (await request(true)).post('/errors/body').type('application/json').send('{"color": rejected}');
+
+            expect(response.status).toBe(400);
+            expect(response.body).toMatchObject({ name: 'SyntaxError', message: expect.stringContaining('JSON'), stack: expect.any(String) });
+        });
+    });
+
+    describe('for an HTTP exception with data', () => {
+        const DOCUMENT = { content: 'text', revision: 'v2' };
+
+        it.each([
+            ['an instance of the model', '/data/instance', DOCUMENT],
+            ['a plain object', '/data/literal', DOCUMENT],
+            ['a property of the parent class', '/data/inherited', DOCUMENT],
+            ['a collection', '/data/list', [DOCUMENT]],
+            ['a model with groups that the route does not return', '/data/groups', { content: 'text' }],
+            ['a property without a decorator', '/data/undeclared', { count: 0 }]
+        ])('answers with the data of %s', async (_, path, data) => {
+            const response = await (await request()).get(path);
+
+            expect(response.status).toBe(409);
+            expect(response.body).toStrictEqual({ name: 'CONFLICT', message: 'changed', status: 409, errors: [], data });
+        });
+
+        it.each([
+            ['the exception has none', '/data/empty', 'CONFLICT'],
+            ['only the inner error has some', '/data/origin', 'Error']
+        ])('answers without data when %s', async (_, path, name) => {
+            const response = await (await request()).get(path);
+
+            expect(response.body).toStrictEqual({ name, message: expect.stringContaining('changed'), status: 409, errors: [] });
+        });
+
+        it('answers with data and stack when errorDetails is true', async () => {
+            const response = await (await request(true)).get('/data/instance');
+
+            expect(response.body).toStrictEqual({
+                name: 'CONFLICT',
+                message: 'changed',
+                status: 409,
+                errors: [],
+                data: DOCUMENT,
+                stack: expect.stringContaining('TestDataController')
+            });
+        });
+
+        it('has the same fields in OpenAPI', () => {
+            const { components, paths } = getSpec(TestDataController, { specType: SpecTypes.OPENAPI }) as unknown as {
+                components: { schemas: Record<string, { properties: Record<string, object> }> };
+                paths: Record<string, { get: { responses: Record<string, { content: Record<string, object> }> } }>;
+            };
+
+            expect(paths['/data/instance'].get.responses['409'].content['application/json']).toStrictEqual({
+                schema: { $ref: '#/components/schemas/TestDocumentConflict' }
+            });
+            expect(components.schemas.TestDocumentConflict.properties.data).toStrictEqual({ $ref: '#/components/schemas/TestDocument' });
+            expect(Object.keys(components.schemas.TestDocument.properties)).toStrictEqual(Object.keys(DOCUMENT));
+        });
     });
 
     it('sends the headers of an HTTP exception', async () => {
@@ -103,13 +211,19 @@ describe('ServerErrorFilter', () => {
     });
 
     it.each([false, true])('logs name, message and stack of an unexpected error when errorDetails is %s', async (errorDetails) => {
-        await getText(await request(errorDetails), '/errors/unexpected');
+        await (await request(errorDetails)).get('/errors/unexpected');
 
         expect(requestLog()).toMatchObject({
             error_name: 'Error',
             error_message: 'broken inside',
             error_stack: expect.stringContaining('TestErrorController')
         });
+    });
+
+    it('logs a thrown string', async () => {
+        await (await request()).get('/errors/text');
+
+        expect(requestLog()).toMatchObject({ error_message: 'broken inside' });
     });
 
     describe.each([false, true])('for a body that fails validation, with errorDetails %s', (errorDetails) => {

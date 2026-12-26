@@ -7,6 +7,7 @@ import { APIInformation, getServerDefaultConfig } from '@radoslavirha/tsed-confi
 import { Logger } from '@radoslavirha/tsed-logger';
 import { TsEDLoggerBridge } from './TsEDLoggerBridge.js';
 import './RequestValidationPipe.js';
+import './RequiredBodyDefault.js';
 import './ServerErrorFilter.js';
 import compress from 'compression';
 import cookieParser from 'cookie-parser';

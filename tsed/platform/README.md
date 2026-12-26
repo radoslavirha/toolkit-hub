@@ -14,8 +14,8 @@ and structured logs, and a base class for handlers.
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-platform @radoslavirha/tsed-logger @tsed/ajv @tsed/core @tsed/di \
-    @tsed/exceptions @tsed/platform-exceptions @tsed/platform-express @tsed/platform-http \
-    @tsed/platform-log-request @tsed/platform-params @tsed/schema ajv
+    @tsed/exceptions @tsed/json-mapper @tsed/platform-exceptions @tsed/platform-express \
+    @tsed/platform-http @tsed/platform-log-request @tsed/platform-params @tsed/schema ajv
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
@@ -144,13 +144,18 @@ modules of Ts.ED log secrets there: `@tsed/mongoose` logs the connection options
 
 ## Error answers
 
-`BaseServer` replaces the error filters of Ts.ED. What an answer says depends on one setting, `errorDetails`, and is the
-same wherever the service runs:
+`BaseServer` replaces the error filters of Ts.ED. Every error is answered with a JSON object of the same shape:
+
+```json
+{ "name": "NOT_FOUND", "message": "Item 42 does not exist.", "status": 404, "errors": [] }
+```
+
+What it says depends on one setting, `errorDetails`, and is the same wherever the service runs:
 
 | What the handler throws | `errorDetails: false`, the default | `errorDetails: true` |
 |---|---|---|
-| an HTTP exception of `@tsed/exceptions`, such as `NotFound` | name, message, status and validation errors | the same and the stack |
-| any other error | its status, else 500, and only the text `InternalServerError` | name, message, status and stack |
+| an HTTP exception of `@tsed/exceptions`, such as `NotFound` | name, message, status, validation errors, and [`data`](#an-error-with-data) if it has any | the same and the stack |
+| anything else, also a string | its own status if that is an error status, else 500, and only name and message of that status, such as `INTERNAL_SERVER_ERROR` | name, message, status and stack of the error |
 
 Set it in the configuration of the service. `config.server` of
 [@radoslavirha/tsed-configuration](../configuration/README.md) hands it to the server:
@@ -165,15 +170,58 @@ Set it in the configuration of the service. `config.server` of
 - **The log has name, message and stack either way.**
 - **A validation error never repeats the rejected value,** see
   [Server defaults](../configuration/README.md#server-defaults).
-- **A filter of your own** for `Error`, `Exception`, `MongooseError` or `MongoError` has to be imported after this
-  package: Ts.ED keeps the one registered last. A filter for a class of your own works in any order.
+- **A body that cannot be parsed** is a 400 that says so. With `errorDetails` on it has the message of the parser, which
+  quotes a part of the body.
+- **A filter of your own** for `Error`, `Exception`, `String`, `MongooseError` or `MongoError` has to be imported after
+  this package: Ts.ED keeps the one registered last. A filter for a class of your own works in any order.
+
+### An error with data
+
+To give the client more than a message, declare `data` in a subclass of the HTTP exception. `@Returns` with that class
+puts it into OpenAPI:
+
+```ts check
+import { Controller } from '@tsed/di';
+import { Conflict } from '@tsed/exceptions';
+import { Get, Property, Required, Returns } from '@tsed/schema';
+
+class ItemModel {
+    @Property()
+    name!: string;
+}
+
+export class ItemConflict extends Conflict {
+    @Required()
+    data: ItemModel;
+
+    constructor(message: string, current: ItemModel) {
+        super(message);
+        this.data = current;
+    }
+}
+
+@Controller('/items')
+export class ItemController {
+    @Get('/')
+    @Returns(200, ItemModel)
+    @Returns(ItemConflict.STATUS, ItemConflict)
+    get(): ItemModel {
+        throw new ItemConflict('The item changed.', { name: 'new name' });
+    }
+}
+```
+
+- The model of `data` decides what is sent, as in any response: `@Ignore`, `@Name` and the groups of `@Returns` apply.
+- `data` always reaches the client, like the message. On an error that is not an HTTP exception it is never sent.
+- `errors` is for a list of related errors, such as those of a validation.
 
 ## Strict request validation
 
 Ts.ED's Ajv coerces every parameter (`coerceTypes: true`, coerced values returned), so a JSON
 body `null` on a non-nullable `number` reaches the handler as `0`, `"42"` becomes `42`, and
 `?b=foo` becomes `true`. `BaseServer` registers a `ValidationPipe` override that turns this off. Strict validation is
-**on by default**; set `requestValidation.strict` to `false` to get plain Ts.ED behaviour back.
+**on by default**; set `requestValidation.strict` to `false` to get the validation of Ts.ED back. Only the message for a
+missing body stays different: that of Ts.ED names a parameter `undefined`.
 
 ```ts ignore
 @Configuration({
@@ -184,6 +232,11 @@ export class Server extends BaseServer {}
 
 With strict validation on (the default):
 
+- **A missing body** is a 400 on every route that takes the whole body as a model, and OpenAPI marks the body as
+  required. Ts.ED would call the handler with `undefined`. A body with another content type than the parsers know counts
+  as missing, and an empty body sent as JSON counts as `{}`. Add `@Optional()` to the parameter where the body may be
+  left out. A parameter without a model class (`unknown`, `object`, a union with `@OneOf`) or for one field of the body
+  needs its own `@Required()`.
 - **Body** is validated by a non-coercing Ajv built from the same Ajv (same options, `ajv-errors`,
   formats and `@Formats`). `null` passes only where the model is nullable; any wrong JSON type is a 400.
 - **Query / path** keep coercion (values are strings), except that the text `null` becomes

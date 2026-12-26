@@ -1,6 +1,6 @@
 import { AjvService } from '@tsed/ajv';
 import { constant, inject, OverrideProvider } from '@tsed/di';
-import { ParamTypes, ValidationPipe } from '@tsed/platform-params';
+import { ParamTypes, RequiredValidationError, ValidationPipe } from '@tsed/platform-params';
 import { compile, getJsonSchema, JsonParameterStore } from '@tsed/schema';
 import { Ajv } from 'ajv';
 import { ArrayUtils, CommonUtils, ObjectUtils, StringUtils } from '@radoslavirha/utils';
@@ -29,12 +29,17 @@ class StrictAjvService extends AjvService {
 
 type SchemaTypes = { type?: string | string[]; items?: { type?: string | string[] } };
 
+const BODY_REQUIRED = 'A request body is required: send JSON with the header Content-Type: application/json.';
+
 const BOOLEANS = new Map<string, boolean>([['true', true], ['false', false], ['1', true], ['0', false]]);
 
 /**
  * Replacement for Ts.ED's `ValidationPipe`, registered by {@link BaseServer}.
  *
- * With `requestValidation.strict` set to `false` it behaves exactly like Ts.ED. Strict is the default; with it on:
+ * A missing body is answered with a message that says what to send, because Ts.ED's names a parameter `undefined`.
+ *
+ * With `requestValidation.strict` set to `false` everything else behaves exactly like Ts.ED. Strict is the default; with
+ * it on:
  * - **body** is validated by a non-coercing Ajv, so `null` passes only where the model is nullable
  *   and any wrong JSON type is a 400;
  * - **query / path** keep coercion (values are strings) except that the text `null` becomes
@@ -97,6 +102,14 @@ export class RequestValidationPipe extends ValidationPipe {
             type: metadata.isClass ? metadata.type : undefined,
             collectionType: metadata.collectionType
         });
+    }
+
+    protected override checkIsRequired(value: unknown, metadata: JsonParameterStore): boolean {
+        if (metadata.paramType === ParamTypes.BODY && !metadata.expression && metadata.isRequired(value)) {
+            const [error] = RequiredValidationError.from(metadata).errors;
+            throw new RequiredValidationError(BODY_REQUIRED, [{ ...error, message: BODY_REQUIRED }]);
+        }
+        return super.checkIsRequired(value, metadata);
     }
 
     private coerceModelFields(value: Record<string, unknown>, metadata: JsonParameterStore): Record<string, unknown> {

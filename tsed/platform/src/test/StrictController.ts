@@ -33,6 +33,16 @@ export class StrictController {
         return { body };
     }
 
+    @Post('/required-body')
+    public requiredBody(@BodyParams() @Required() body: StrictQuery): { body: StrictQuery } {
+        return { body };
+    }
+
+    @Post('/required-field')
+    public requiredField(@BodyParams('name') @Required() name: string): { name: string } {
+        return { name };
+    }
+
     @Get('/number/r')
     public rNumber(@QueryParams('v') @Required() v: number): { v: unknown } {
         return { v };
