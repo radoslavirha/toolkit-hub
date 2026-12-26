@@ -93,9 +93,9 @@ a PUT/PATCH-like update behaves the same from request to response:
 
 Per layer, the detail lives in the package skills:
 
-- **Request.** Turn on strict validation with `requestValidation: { strict: true }` in the
-  server `@Configuration` — without it Ts.ED coerces body `null` to `0`/`false`/`""` and
-  `"42"` to `42` (`using-tsed-platform`).
+- **Request.** `BaseServer` validates strictly by default: a body `null` passes only where the
+  model is nullable. Leave it on — with `requestValidation: { strict: false }` Ts.ED coerces
+  body `null` to `0`/`false`/`""` and `"42"` to `42` (`using-tsed-platform`).
 - **Declarations.** Scalars, integers, dates, enums and nested models use `@Nullable`,
   `@NullableDateTime`, `@NullableEnum` and `@NullableOf`; collections use `@ArrayOf`, `@MapOf`
   and `@EnumMapOf`, never a bare `@CollectionOf` on a nullable type. `@EnumMapOf` is a plain

@@ -70,7 +70,8 @@
         "@tsed/core": "catalog:tsed",
         "@tsed/mongoose": "catalog:tsed",
         "@tsed/schema": "catalog:tsed",
-        "mongoose": "catalog:"
+        "mongoose": "catalog:",
+        "zod": "catalog:"
     },
     "engines": {
         "node": ">= 24",
