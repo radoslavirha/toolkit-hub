@@ -52,6 +52,13 @@ packages that know nothing about your service — resolves to this one instance.
 registers it; decorating twice registers two providers, and which one a given injection point
 receives becomes order-dependent.
 
+## Aborted requests
+
+A client that disconnects before the response is finished is logged as `warn` "Request aborted", not as
+"Request completed" or "Request failed", and has no `status` unless the headers were already sent. Include it
+in queries and alerts that count requests. The line is written at the disconnect, so a later failure of the
+handler is not in it: log it in the handler if it matters.
+
 ## What not to log
 
 The logger is a transport. It does not redact. Anything carrying payloads, headers or query
