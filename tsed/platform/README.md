@@ -166,7 +166,7 @@ Set it in the configuration of the service. `config.server` of
 
 - **The message of an HTTP exception always reaches the client.** Put nothing in it that the client may not read.
   An error passed as second argument, as in `new BadGateway('Upstream failed', error)`, counts: Ts.ED appends its message.
-  Log that error instead.
+  Log that error instead. The answer has the name of the exception, not of that error.
 - **The log has name, message and stack either way.**
 - **A validation error never repeats the rejected value,** see
   [Server defaults](../configuration/README.md#server-defaults).

@@ -169,12 +169,12 @@ describe('ServerErrorFilter', () => {
         });
 
         it.each([
-            ['the exception has none', '/data/empty', 'CONFLICT'],
-            ['only the inner error has some', '/data/origin', 'Error']
-        ])('answers without data when %s', async (_, path, name) => {
+            ['the exception has none', '/data/empty'],
+            ['only the inner error has some', '/data/origin']
+        ])('answers without data when %s', async (_, path) => {
             const response = await (await request()).get(path);
 
-            expect(response.body).toStrictEqual({ name, message: expect.stringContaining('changed'), status: 409, errors: [] });
+            expect(response.body).toStrictEqual({ name: 'CONFLICT', message: expect.stringContaining('changed'), status: 409, errors: [] });
         });
 
         it('answers with data and stack when errorDetails is true', async () => {
@@ -202,6 +202,23 @@ describe('ServerErrorFilter', () => {
             expect(components.schemas.TestDocumentConflict.properties.data).toStrictEqual({ $ref: '#/components/schemas/TestDocument' });
             expect(Object.keys(components.schemas.TestDocument.properties)).toStrictEqual(Object.keys(DOCUMENT));
         });
+    });
+
+    it.each([false, true])('answers with the name of the exception, not of its inner error, when errorDetails is %s', async (errorDetails) => {
+        const response = await (await request(errorDetails)).get('/data/origin');
+
+        expect(response.status).toBe(409);
+        expect(response.body).toMatchObject({ name: 'CONFLICT', status: 409 });
+    });
+
+    it.each([
+        ['a value of the wrong type', { count: 'rejected' }, 'AJV_VALIDATION_ERROR'],
+        ['a missing body', undefined, 'REQUIRED_VALIDATION_ERROR']
+    ])('names the kind of validation that failed for %s', async (_, body, name) => {
+        const response = await (await request()).post('/errors/body').send(body);
+
+        expect(response.status).toBe(400);
+        expect(response.body).toMatchObject({ name, status: 400 });
     });
 
     it('sends the headers of an HTTP exception', async () => {
