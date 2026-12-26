@@ -1,5 +1,26 @@
 # @radoslavirha/tsed-logger
 
+## 0.8.6
+
+### Patch Changes
+
+- [#512](https://github.com/radoslavirha/toolkit-hub/pull/512) [`b4f7fb5`](https://github.com/radoslavirha/toolkit-hub/commit/b4f7fb5b6f83267a445fb973a06cac429bc3cc5a) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - A request whose client disconnected before the response was finished is no longer logged as `info` "Request completed"
+  with status 200. It is logged as `warn` "Request aborted", without `response`, and without `status` unless the headers
+  were already sent.
+
+- [#513](https://github.com/radoslavirha/toolkit-hub/pull/513) [`89293ab`](https://github.com/radoslavirha/toolkit-hub/commit/89293abedfa659970254dc80e8eae72595a4ca65) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - The request log `duration` is now measured from the start of the request. Without Ts.ED `logger.ignoreUrlPatterns` it
+  was about 0, or covered only the time since the handler first used `$ctx.logger`.
+
+- [#520](https://github.com/radoslavirha/toolkit-hub/pull/520) [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3) Thanks [@radoslavirha](https://github.com/radoslavirha)! - Update Ts.ED to 8.53.5. Path parameters taken as a model (`@PathParams() params: Model`) are now validated: a value that
+  does not match the model answers 400 instead of 500.
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+- Updated dependencies [[`959f77f`](https://github.com/radoslavirha/toolkit-hub/commit/959f77f957a76af9a790cb98e6cd89af74dfe9ff), [`b122033`](https://github.com/radoslavirha/toolkit-hub/commit/b122033fff098d32ce197c86d745227edf257b37), [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384)]:
+  - @radoslavirha/redaction@0.5.0
+  - @radoslavirha/utils@0.12.0
+  - @radoslavirha/logger@0.5.1
+
 ## 0.8.5
 
 ### Patch Changes

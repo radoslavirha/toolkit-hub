@@ -1,5 +1,31 @@
 # @radoslavirha/redaction
 
+## 0.5.0
+
+### Minor Changes
+
+- [#518](https://github.com/radoslavirha/toolkit-hub/pull/518) [`959f77f`](https://github.com/radoslavirha/toolkit-hub/commit/959f77f957a76af9a790cb98e6cd89af74dfe9ff) Thanks [@radoslavirha](https://github.com/radoslavirha)! - A redactor now censors exactly what its selectors name. Some selectors with two or more wildcards, such as `*.*.a.a` or
+  `*.a.*.a.a`, left matching values in the log. Check these before you update:
+  
+  - `*.*.*` and other selectors with several wildcards no longer censor values above the level they name. If you relied on
+    that, name the level too, here with `*.*`.
+  - A selected `null` is censored like any other value.
+  - Selectors are checked more strictly: spaces around a selector, and quoted names with a bracket, comma, backslash or their
+    own quote in it, now throw when the redactor is built.
+  
+  `@pinojs/redact` replaces `fast-redact`.
+
+### Patch Changes
+
+- [#517](https://github.com/radoslavirha/toolkit-hub/pull/517) [`b122033`](https://github.com/radoslavirha/toolkit-hub/commit/b122033fff098d32ce197c86d745227edf257b37) Thanks [@radoslavirha](https://github.com/radoslavirha)! - A redactor no longer throws, for example `Cannot create property 'token' on string '***'`, when one selector censors an object
+  in which another selector censored something. It also never writes into the value it is given: a value with a circular
+  reference or a BigInt could keep `***` in place of its data.
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+- Updated dependencies [[`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3), [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384)]:
+  - @radoslavirha/utils@0.12.0
+
 ## 0.4.0
 
 ### Minor Changes

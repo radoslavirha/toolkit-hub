@@ -1,5 +1,21 @@
 # @radoslavirha/config-eslint
 
+## 0.6.0
+
+### Minor Changes
+
+- [#520](https://github.com/radoslavirha/toolkit-hub/pull/520) [`b1fa87b`](https://github.com/radoslavirha/toolkit-hub/commit/b1fa87bda27dde4cc82f2c48987f837dacd8c5e3) Thanks [@radoslavirha](https://github.com/radoslavirha)! - `@stylistic/list-style` replaces the rules `array-bracket-spacing` and `object-curly-spacing`, which ESLint Stylistic
+  deprecated. New with it: the items of an object or array stand either all on one line or each on its own line.
+  `comma-spacing` is on too. `eslint --fix` corrects both, so run it after the update. Calls, parameters and type parameters
+  are not checked.
+  
+  `@stylistic/eslint-plugin` is 6.1.1.
+
+### Patch Changes
+
+- [#515](https://github.com/radoslavirha/toolkit-hub/pull/515) [`9d234a9`](https://github.com/radoslavirha/toolkit-hub/commit/9d234a9475b15ba95b957dfc7ccfad3153419384) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package metadata names the licence (MIT), and its repository URL is a valid URL. The licence text ships with the
+  package.
+
 ## 0.5.4
 
 ### Patch Changes
