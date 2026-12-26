@@ -68,7 +68,7 @@
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.2.1",
+      "version": "9.2.2",
       "source": "./tsed/swagger"
     },
     {
@@ -92,7 +92,7 @@
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "8.0.0",
+      "version": "8.0.1",
       "source": "./tsed/platform"
     },
     {
