@@ -166,7 +166,9 @@ Set it in the configuration of the service. `config.server` of
 
 - **The message of an HTTP exception always reaches the client.** Put nothing in it that the client may not read.
   An error passed as second argument, as in `new BadGateway('Upstream failed', error)`, counts: Ts.ED appends its message.
-  Log that error instead. The answer has the name and the `errors` of the exception, not those of that error.
+  Log that error instead. The answer has name, `errors` and headers of the exception, not those of that error.
+- **Headers** set on an HTTP exception with `setHeader` are sent, and so are those of an error of `http-errors`, which
+  Express uses. Those of any other error are not: an HTTP client can keep the headers of the upstream's answer there.
 - **The log has name, message and stack either way.**
 - **A validation error never repeats the rejected value,** see
   [Server defaults](../configuration/README.md#server-defaults).

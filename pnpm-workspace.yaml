@@ -36,10 +36,12 @@ catalogs:
     '@types/compression': 1.8.1
     '@types/cookie-parser': 1.4.10
     '@types/cors': 2.8.19
+    '@types/http-errors': 2.0.5
     body-parser: 2.4.0
     compression: 1.8.2
     cookie-parser: 1.4.7
     cors: 2.8.6
+    http-errors: 2.0.1
   tsed:
     '@tsed/ajv': 8.53.5
     '@tsed/core': 8.53.5

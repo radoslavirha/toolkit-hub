@@ -45,7 +45,8 @@
         "@tsed/logger-connect": "catalog:tsed",
         "body-parser": "catalog:express",
         "compression": "catalog:express",
-        "cookie-parser": "catalog:express"
+        "cookie-parser": "catalog:express",
+        "http-errors": "catalog:express"
     },
     "devDependencies": {
         "@radoslavirha/config-eslint": "workspace:*",
@@ -68,6 +69,7 @@
         "@types/body-parser": "catalog:express",
         "@types/compression": "catalog:express",
         "@types/cookie-parser": "catalog:express",
+        "@types/http-errors": "catalog:express",
         "@types/supertest": "catalog:",
         "@vitest/coverage-v8": "catalog:",
         "ajv": "catalog:tsed",
