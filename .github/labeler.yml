@@ -2,81 +2,81 @@
 '@radoslavirha/config-eslint':
 - changed-files:
   - any-glob-to-any-file:
-    - 'config/config-eslint/*'
+    - 'config/config-eslint/**'
 
 '@radoslavirha/config-tsdown':
 - changed-files:
   - any-glob-to-any-file:
-    - 'config/config-tsdown/*'
+    - 'config/config-tsdown/**'
 
 '@radoslavirha/config-typescript':
 - changed-files:
   - any-glob-to-any-file:
-    - 'config/config-typescript/*'
+    - 'config/config-typescript/**'
 
 '@radoslavirha/config-vitest':
 - changed-files:
   - any-glob-to-any-file:
-    - 'config/config-vitest/*'
+    - 'config/config-vitest/**'
 
 '@radoslavirha/knowledge-base-links':
 - changed-files:
   - any-glob-to-any-file:
-    - 'packages/knowledge-base-links/*'
+    - 'packages/knowledge-base-links/**'
 
 '@radoslavirha/logger':
 - changed-files:
   - any-glob-to-any-file:
-    - 'packages/logger/*'
+    - 'packages/logger/**'
 
 '@radoslavirha/redaction':
 - changed-files:
   - any-glob-to-any-file:
-    - 'packages/redaction/*'
+    - 'packages/redaction/**'
 
 '@radoslavirha/types':
 - changed-files:
   - any-glob-to-any-file:
-    - 'packages/types/*'
+    - 'packages/types/**'
 
 '@radoslavirha/utils':
 - changed-files:
   - any-glob-to-any-file:
-    - 'packages/utils/*'
+    - 'packages/utils/**'
 
 '@radoslavirha/tsed-common':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/common/*'
+    - 'tsed/common/**'
 
 '@radoslavirha/tsed-configuration':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/configuration/*'
+    - 'tsed/configuration/**'
 
 '@radoslavirha/tsed-logger':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/logger/*'
+    - 'tsed/logger/**'
 
 '@radoslavirha/tsed-mongoose':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/mongoose/*'
+    - 'tsed/mongoose/**'
 
 '@radoslavirha/tsed-platform':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/platform/*'
+    - 'tsed/platform/**'
 
 '@radoslavirha/tsed-swagger':
 - changed-files:
   - any-glob-to-any-file:
-    - 'tsed/swagger/*'
+    - 'tsed/swagger/**'
 
 # Branches
 release:
-- base-branch: 'main'
+- head-branch: '^changeset-release/'
 
 feature:
 - head-branch: ['^feature', 'feature']
