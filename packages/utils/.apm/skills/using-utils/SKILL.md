@@ -58,14 +58,16 @@ answers "is there anything here", not "is this null".
 
 ## Building model instances
 
-Four variants. Picking the wrong one is the most common mistake, so match the situation:
+Picking the wrong variant is the most common mistake, so match the situation:
 
 | Situation | Use |
 |---|---|
 | Every TypeScript-required property is available | `CommonUtils.buildModelStrict(Type, data)` |
 | Only a subset is available, and omitted fields have class-body defaults | `CommonUtils.buildModelPartial(Type, data)` |
 | Building the pre-persistence payload (`id`/`_id`/`createdAt`/`updatedAt` not known yet) | `CommonUtils.buildModelCore(Type, data)` |
-| — | ~~`CommonUtils.buildModel`~~ is **deprecated**; it takes `Partial<T>` and returns `T`, so it lies about completeness |
+
+`CommonUtils.buildModel` no longer exists: it took partial data and returned the full type. Replace it with
+`buildModelStrict`, or with `buildModelPartial` where data is missing.
 
 ```ts
 import { CommonUtils } from '@radoslavirha/utils';

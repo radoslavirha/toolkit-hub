@@ -77,8 +77,7 @@ export const partial = CommonUtils.buildModelPartial(Model, { id: '1', name: 'a'
 export const core = CommonUtils.buildModelCore(Model, { name: 'a', size: 1 }); // the type leaves out id
 ```
 
-A property that is left out and has no default in the class is `undefined` at runtime. `buildModel` is
-deprecated: it takes partial data and returns the full type.
+A property that is left out and has no default in the class is `undefined` at runtime.
 
 ### What the types do not show
 

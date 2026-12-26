@@ -1,6 +1,6 @@
 import { BaseModel } from '@radoslavirha/tsed-common';
 import { Type } from '@tsed/core';
-import { CommonUtils, MappingUtils, ObjectUtils } from '@radoslavirha/utils';
+import { ArrayUtils, CommonUtils, MappingUtils, ObjectUtils } from '@radoslavirha/utils';
 import { MongooseDocumentMethods, Ref } from '@tsed/mongoose';
 import { Types } from 'mongoose';
 import { getPropertiesStores } from '@tsed/schema';
@@ -162,7 +162,7 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
     protected getPopulated<T>(value: Ref<T>): T {
         const document = value as Partial<MongooseDocumentMethods<T>>;
 
-        return typeof document.toClass === 'function'
+        return CommonUtils.isFunction(document.toClass)
             ? document.toClass()
             : value as T;
     }
@@ -322,6 +322,6 @@ export abstract class MongoMapper<MONGO extends BaseMongo, MODEL extends BaseMod
         const value = CommonUtils.isFunction(stored) ? stored() : stored;
 
         // the schema is cached by Ts.ED; hand out a copy so callers can't change the default for later calls
-        return ObjectUtils.isObject(value) || Array.isArray(value) ? ObjectUtils.cloneDeep(value) : value;
+        return ObjectUtils.isObject(value) || ArrayUtils.isArray(value) ? ObjectUtils.cloneDeep(value) : value;
     }
 }

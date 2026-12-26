@@ -256,19 +256,6 @@ describe('CommonUtils', () => {
         });
     });
 
-    describe('buildModel', () => {
-        class TestModel {
-            public property!: string;
-        }
-
-        it('should build model', async () => {
-            const model = CommonUtils.buildModel(TestModel, { property: 'value 1' });
-
-            expect(model).toBeInstanceOf(TestModel);
-            expect(model.property).toStrictEqual('value 1');
-        });
-    });
-
     describe('buildModelStrict', () => {
         class TestModel {
             public required!: string;
@@ -416,7 +403,6 @@ describe('CommonUtils', () => {
         const parse = (): TestModel => JSON.parse('{"name":"Alice","__proto__":{"isAdmin":true}}') as TestModel;
 
         it.each([
-            ['buildModel', () => CommonUtils.buildModel(TestModel, parse())],
             ['buildModelStrict', () => CommonUtils.buildModelStrict(TestModel, parse())],
             ['buildModelPartial', () => CommonUtils.buildModelPartial(TestModel, parse())],
             ['buildModelCore', () => CommonUtils.buildModelCore(TestModel, parse())]
