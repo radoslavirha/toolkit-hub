@@ -27,6 +27,32 @@ describe('RequestValidationPipe', () => {
         vi.restoreAllMocks();
     });
 
+    describe.each([true, false])('missing body, requestValidation.strict %s', (strict) => {
+        const MESSAGE = 'A request body is required: send JSON with the header Content-Type: application/json.';
+
+        it.each([
+            ['no body', (test: SuperTest.Test): SuperTest.Test => test],
+            ['a body that is not JSON', (test: SuperTest.Test): SuperTest.Test => test.type('text/plain').send('text')]
+        ])('should say what to send for %s', async (_, send) => {
+            const response = await send((await bootstrap(strict)).post('/strict/required-body'));
+
+            expect(response.status).toBe(400);
+            expect(response.body).toStrictEqual({
+                name: 'REQUIRED_VALIDATION_ERROR',
+                message: `Bad request on parameter "request.body".\n${MESSAGE}`,
+                status: 400,
+                errors: [expect.objectContaining({ keyword: 'required', message: MESSAGE })]
+            });
+        });
+
+        it('should keep the message of Ts.ED for one field of the body', async () => {
+            const response = await (await bootstrap(strict)).post('/strict/required-field').send({});
+
+            expect(response.status).toBe(400);
+            expect(response.body.message).toBe('Bad request on parameter "request.body.name".\nIt should have required parameter \'name\'');
+        });
+    });
+
     describe('requestValidation.strict unset', () => {
         it('should reject null in a required number body field (strict is the default)', async () => {
             await PlatformTest.bootstrap(BaseServer, {
