@@ -14,7 +14,7 @@ two, and a repository owns the queries. For another database use another package
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-mongoose @radoslavirha/tsed-common @radoslavirha/utils \
-    @tsed/core @tsed/mongoose @tsed/schema mongoose
+    @tsed/core @tsed/mongoose @tsed/schema mongoose zod
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
