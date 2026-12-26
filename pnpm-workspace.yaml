@@ -11,14 +11,13 @@ allowBuilds:
   ssh2: false
 
 catalog:
+  '@pinojs/redact': 0.4.0
   '@testcontainers/mongodb': 12.2.3
-  '@types/fast-redact': 3.0.4
   '@types/mdast': 4.0.4
   '@types/node': 26.6.12
   '@types/supertest': 7.2.1
   '@vitest/coverage-v8': 5.1.2
   eslint: 10.17.0
-  fast-redact: 3.5.0
   mdast-util-from-markdown: 2.1.0
   mdast-util-gfm: 3.1.0
   micromark-extension-gfm: 3.0.0

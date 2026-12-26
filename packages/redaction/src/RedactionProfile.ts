@@ -5,11 +5,10 @@ import { CommonUtils } from '@radoslavirha/utils';
 /**
  * A set of named, **pre-compiled** redactors built once from configuration.
  *
- * `fast-redact` compiles each redactor with `new Function`, so building one per
- * call would dominate the cost of logging. Construct a profile once — per
- * logger, per HTTP provider, per repository — and call {@link collect} or
- * {@link redact} on every request; those only invoke the already-compiled
- * functions.
+ * Building a redactor checks and prepares its selectors, and throws on a wrong
+ * one. Construct a profile once — per logger, per HTTP provider, per
+ * repository — and call {@link collect} or {@link redact} on every request;
+ * those only invoke the already-compiled functions.
  *
  * The profile deliberately returns data rather than logging it: the caller owns
  * the log structure, this only sanitises the values that go into it.

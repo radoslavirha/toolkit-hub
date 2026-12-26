@@ -61,7 +61,7 @@ when the first secret leaks.
 |---|---|
 | `authorization` | a root-level property |
 | `user.password` | an exact nested path |
-| `items.*.token` | wildcard paths |
+| `items.*.token` | wildcard paths; each `*` stands for exactly one level |
 | `["set-cookie"]` | the **required** bracket form for names that are not valid identifiers — bare `set-cookie` throws |
 
 For a payload that is an array, they apply to the array and to each object in it, so one list covers

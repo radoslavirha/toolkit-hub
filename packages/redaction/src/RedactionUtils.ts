@@ -1,4 +1,4 @@
-import fastRedact from 'fast-redact';
+import redactPathsOf from '@pinojs/redact';
 import { ArrayUtils, CommonUtils, NumberUtils, ObjectUtils, StringUtils } from '@radoslavirha/utils';
 
 /** A compiled redactor: serialises its input, censoring any configured paths. */
@@ -7,16 +7,22 @@ export type RedactorFunction = (value: unknown) => string;
 /**
  * Low-level redaction primitives.
  *
- * `fast-redact` builds its redactor with `new Function`, which is expensive.
- * {@link compileRedactor} must therefore be called **once per configuration**
- * (at construction time) and the returned function reused for every value —
- * never per log call. {@link RedactionProfile} does this for you.
+ * {@link compileRedactor} checks and prepares the selectors, so call it **once
+ * per configuration** (at construction time) and reuse the returned function for
+ * every value — never per log call. A wrong selector then stops the service at
+ * start. {@link RedactionProfile} does this for you.
  */
 export class RedactionUtils {
     /** Replacement written in place of a redacted value. */
     public static readonly REDACTED_VALUE = '***';
 
     private static readonly UNSERIALIZABLE = '[[ UNSERIALIZABLE ]]';
+
+    /**
+     * Names and `*` separated by dots, and `[0]`, `[*]`, `["any name"]`. `@pinojs/redact` accepts more, but
+     * reads some of it, such as `a[]` or a quoted `]`, as a selector that matches nothing.
+     */
+    private static readonly SELECTOR = /^(?:[\p{ID_Start}$_][\p{ID_Continue}$]*|\*|(?=\[))(?:\.(?:[\p{ID_Start}$_][\p{ID_Continue}$]*|\*)|\[(?:\d+|\*|"[^"\\[\],]+"|'[^'\\[\],]+')\])*$/u;
 
     /**
      * Serialises a value for logging.
@@ -49,13 +55,13 @@ export class RedactionUtils {
     }
 
     /**
-     * Compiles path selectors into a reusable redactor. **Expensive — call once
-     * and cache the result.**
+     * Compiles path selectors into a reusable redactor. **Call once and cache
+     * the result.**
      *
      * Selector semantics:
      * - `authorization` → a root-level property
      * - `user.password` → an exact nested path
-     * - `items.*.token` → wildcard paths
+     * - `items.*.token` → wildcard paths; each `*` stands for exactly one level
      * - `["set-cookie"]` → bracket notation, **required** for names containing
      *   characters that are not valid identifiers (e.g. a hyphen)
      *
@@ -63,11 +69,9 @@ export class RedactionUtils {
      * in it, so `authorization` also matches in `[{ "authorization": … }]`.
      *
      * Values are always redacted on a JSON copy, never on the input itself:
-     * `fast-redact` censors by assigning in place, which frozen objects,
-     * non-writable and getter-only properties silently ignore, and a `toJSON()`
-     * method would serialise a different object than the one censored. The
-     * copy has exactly the shape the serialiser emits, so every enabled field
-     * in it is redacted. The input is never modified.
+     * a `toJSON()` method would serialise a different object than the one
+     * censored. The copy has exactly the shape the serialiser emits, so every
+     * enabled field in it is redacted. The input is never modified.
      *
      * A string input that parses as a JSON object or array is redacted as that
      * value and re-serialised compactly. Any other string — plain text, a raw
@@ -82,17 +86,24 @@ export class RedactionUtils {
      *   property names regardless of case (HTTP header names are
      *   case-insensitive), keeping the original spelling in the output.
      *   Nested and wildcard selectors stay exact.
+     * @throws {Error} When a selector is not written in this syntax.
      */
     public static compileRedactor(redactPaths: string[], options: { caseInsensitiveRoot?: boolean } = {}): RedactorFunction {
         if (redactPaths.length === 0) {
             return (value: unknown): string => RedactionUtils.stringifyForLog(RedactionUtils.decodeBinary(value));
         }
 
-        const redactor = fastRedact({
+        const invalid = redactPaths.find((path) => !RedactionUtils.SELECTOR.test(path));
+
+        if (CommonUtils.notUndefined(invalid)) {
+            throw new Error(`Invalid redaction selector: "${invalid}"`);
+        }
+
+        const redactor = redactPathsOf({
             paths: redactPaths,
             censor: RedactionUtils.REDACTED_VALUE,
-            serialize: false,
-            strict: false
+            // Not `false`: that adds a function `restore` to the result, in place of a property with this name.
+            serialize: (redacted: unknown): unknown => redacted
         });
 
         const rootNames = options.caseInsensitiveRoot === true ? RedactionUtils.rootNames(redactPaths) : new Set<string>();
@@ -110,13 +121,12 @@ export class RedactionUtils {
                 return RedactionUtils.stringifyForLog(decoded);
             }
 
-            // The copy is dropped afterwards, so `redactor.restore` is not needed. It fails when one selector replaced what another one censored.
-            for (const root of RedactionUtils.roots(copy)) {
+            const redacted = RedactionUtils.redactRoots(copy, (root) => {
                 RedactionUtils.censorRootNames(root, rootNames);
-                redactor(root);
-            }
 
-            const serialized = RedactionUtils.stringifyForLog(copy);
+                return redactor(root);
+            });
+            const serialized = RedactionUtils.stringifyForLog(redacted);
 
             if (serialized.includes(`"${nonce}"`)) {
                 return RedactionUtils.UNSERIALIZABLE;
@@ -147,11 +157,13 @@ export class RedactionUtils {
         return names;
     }
 
-    /** What the selectors start from: the value itself and, when it is an array, each object in it. */
-    private static roots(copy: unknown): unknown[] {
-        return ArrayUtils.isArray(copy)
-            ? [copy, ...copy.filter((item) => ObjectUtils.isObject(item) && !ArrayUtils.isArray(item))]
-            : [copy];
+    /** Applies `redact` to what the selectors start from: the value itself and, when it is an array, each object in it. */
+    private static redactRoots(copy: unknown, redact: (root: unknown) => unknown): unknown {
+        const redacted = redact(copy);
+
+        return ArrayUtils.isArray(redacted)
+            ? redacted.map((item: unknown) => ObjectUtils.isObject(item) && !ArrayUtils.isArray(item) ? redact(item) : item)
+            : redacted;
     }
 
     /** Censors, in place, root properties of a writable copy whose lowercased name is in `names`. */
@@ -247,8 +259,8 @@ export class RedactionUtils {
      * (large integers, high-precision decimals, out-of-range values) as text, so
      * re-serialising writes the original text instead of a rounded value or `null`.
      * The literal is held outside the parsed tree behind a placeholder string:
-     * `fast-redact` traverses objects, so a `JSON.rawJSON` object there would be
-     * written into by a wildcard selector, and it is frozen.
+     * selectors match inside objects, so a wildcard would censor the inside of a
+     * `JSON.rawJSON` object there instead of the number.
      */
     private static keepNumberText(value: unknown, context: { source?: string } | undefined, nonce: string, numbers: string[]): unknown {
         const source = context?.source;

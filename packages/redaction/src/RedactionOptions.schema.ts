@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** A single `fast-redact` path selector. */
+/** A single path selector, checked when the redactor is compiled. */
 export const RedactionSelectorSchema = z.string().trim().min(1);
 
 /**
@@ -21,7 +21,7 @@ export const RedactionSelectorSchema = z.string().trim().min(1);
  * - `["x-api-key"]` — not standardised, but the de facto name for a raw API key.
  *
  * The bracket form is **required** for names that are not valid identifiers (anything
- * with a hyphen); `fast-redact` throws on `set-cookie` written bare.
+ * with a hyphen); `set-cookie` written bare throws when the redactor is compiled.
  *
  * Speculative vendor-specific headers are deliberately absent: a selector that never
  * matches buys nothing and makes the list read as more complete than it is. Challenge

@@ -83,7 +83,7 @@ describe('createRedactionSchema', () => {
 });
 
 describe('SENSITIVE_HEADER_SELECTORS', () => {
-    it('lists the credential-bearing headers in fast-redact selector syntax', () => {
+    it('lists the credential-bearing headers in selector syntax', () => {
         expect([...SENSITIVE_HEADER_SELECTORS]).toStrictEqual([
             'authorization',
             'cookie',
@@ -94,8 +94,8 @@ describe('SENSITIVE_HEADER_SELECTORS', () => {
     });
 
     it('compiles to a redactor that censors every listed header and nothing else', () => {
-        // Compiling is the real assertion for the bracket form: `fast-redact` throws on a
-        // hyphenated name written bare, and a mis-written selector otherwise fails silently.
+        // Compiling is the real assertion for the bracket form: a hyphenated name
+        // written bare throws.
         const redact = RedactionUtils.compileRedactor([...SENSITIVE_HEADER_SELECTORS]);
         const headers = JSON.parse(redact({
             'authorization': 'Bearer supersecrettokenvalue123',
