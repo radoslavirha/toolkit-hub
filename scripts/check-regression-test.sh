@@ -35,8 +35,14 @@ if [[ -z "${BASE:-}" ]]; then
     BASE=$(git merge-base "origin/$base_branch" HEAD)
 fi
 
-summary=${GITHUB_STEP_SUMMARY:-/dev/stdout}
-report() { printf '%s\n' "$@" >> "$summary"; }
+report() {
+    if [[ -n "${GITHUB_STEP_SUMMARY:-}" ]]; then
+        printf '%s\n' "$@" >> "$GITHUB_STEP_SUMMARY"
+    else
+        # Not through /dev/stdout: Linux cannot open it when a caller such as Node made stdout a socket.
+        printf '%s\n' "$@"
+    fi
+}
 fail() { report "" "❌ $1"; exit 1; }
 
 tmp=$(mktemp -d)
