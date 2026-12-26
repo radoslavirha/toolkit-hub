@@ -34,7 +34,7 @@
         "prepare": "husky",
         "sync:apm-versions": "bash scripts/sync-apm-versions.sh",
         "test": "node --test 'scripts/*.test.mjs' && pnpm --stream --recursive --sequential run test",
-        "verify": "pnpm run lint && pnpm run build && pnpm run test",
+        "verify": "pnpm run lint && pnpm run build && pnpm run check:apm-versions && pnpm run check:doc-links && pnpm run check:agent-docs && pnpm run check:doc-snippets && pnpm run test",
         "version": "changeset version && pnpm sync:apm-versions && pnpm build:marketplace"
     },
     "dependencies": {
