@@ -55,6 +55,12 @@ export class TestErrorController {
         throw Object.assign(new Error('broken inside'), { status });
     }
 
+    /** `http-errors` itself refuses some of the values, so they are set afterwards. */
+    @Get('/http-errors/:status')
+    public httpErrors(@PathParams('status') status: number): void {
+        throw Object.assign(createHttpError(500, 'broken inside'), { status, statusCode: status });
+    }
+
     @Get('/text')
     public text(): void {
         throw 'broken inside';
