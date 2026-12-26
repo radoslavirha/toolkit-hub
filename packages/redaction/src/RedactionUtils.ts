@@ -16,6 +16,8 @@ export class RedactionUtils {
     /** Replacement written in place of a redacted value. */
     public static readonly REDACTED_VALUE = '***';
 
+    private static readonly UNSERIALIZABLE = '[[ UNSERIALIZABLE ]]';
+
     /**
      * Serialises a value for logging.
      *
@@ -40,7 +42,7 @@ export class RedactionUtils {
                 return serialized;
             }
         } catch {
-            return '[[ UNSERIALIZABLE ]]';
+            return RedactionUtils.UNSERIALIZABLE;
         }
 
         return String(value);
@@ -103,22 +105,21 @@ export class RedactionUtils {
             const decoded = RedactionUtils.decodeBinary(value);
             const copy = RedactionUtils.toWritableCopy(decoded, nonce, numbers);
 
-            // No copy means the value has no JSON form: censoring writes into the caller's object, and only the last run can be restored.
-            const isCopy = copy !== decoded;
+            // No copy: a primitive, plain text or a value without a JSON form. A selector has nothing to match in it.
+            if (copy === decoded) {
+                return RedactionUtils.stringifyForLog(decoded);
+            }
 
-            for (const root of isCopy ? RedactionUtils.roots(copy) : [copy]) {
-                if (isCopy) {
-                    RedactionUtils.censorRootNames(root, rootNames);
-                }
-
+            // The copy is dropped afterwards, so `redactor.restore` is not needed. It fails when one selector replaced what another one censored.
+            for (const root of RedactionUtils.roots(copy)) {
+                RedactionUtils.censorRootNames(root, rootNames);
                 redactor(root);
             }
 
             const serialized = RedactionUtils.stringifyForLog(copy);
 
-            // After a copy as well: a value left in `redactor` would be written into the next object it restores.
-            if (ObjectUtils.isObject(copy) && !CommonUtils.isFunction(copy)) {
-                redactor.restore(copy);
+            if (serialized.includes(`"${nonce}"`)) {
+                return RedactionUtils.UNSERIALIZABLE;
             }
 
             return numbers.length === 0 ? serialized : serialized.replace(placeholder, (_match, index: string) => numbers[Number(index)]);
@@ -174,20 +175,54 @@ export class RedactionUtils {
      * string holding a JSON object or array is parsed, so its paths can be
      * redacted; any other string is returned as is. Number literals of parsed
      * text that a double cannot round-trip are pushed to `numbers` and replaced
-     * by a `nonce` placeholder string.
+     * by a `nonce` placeholder string. A BigInt or a reference back to an
+     * enclosing object becomes the `nonce` itself.
      */
     private static toWritableCopy(value: unknown, nonce: string, numbers: string[]): unknown {
         if (StringUtils.isString(value)) {
             return RedactionUtils.parseJsonContainer(value, nonce, numbers);
         }
 
-        try {
-            const serialized = JSON.stringify(value);
+        return RedactionUtils.copyAsJson(value) ?? RedactionUtils.copyAsJson(value, RedactionUtils.markUnserializable(nonce)) ?? value;
+    }
 
-            return StringUtils.isString(serialized) ? JSON.parse(serialized) as unknown : value;
+    /** `value` after a round trip through JSON, or `undefined` when JSON cannot represent it. */
+    private static copyAsJson(value: unknown, replacer?: (this: unknown, key: string, value: unknown) => unknown): unknown {
+        try {
+            const serialized = JSON.stringify(value, replacer);
+
+            return StringUtils.isString(serialized) ? JSON.parse(serialized) as unknown : undefined;
         } catch {
-            return value;
+            return undefined;
         }
+    }
+
+    /** `JSON.stringify` replacer that writes `marker` where `JSON.stringify` would throw: for a BigInt and for a reference to an enclosing object. */
+    private static markUnserializable(marker: string): (this: unknown, key: string, value: unknown) => unknown {
+        const ancestors: unknown[] = [];
+
+        return function (this: unknown, _key: string, value: unknown): unknown {
+            if (typeof value === 'bigint') {
+                return marker;
+            }
+
+            if (!ObjectUtils.isObject(value)) {
+                return value;
+            }
+
+            // `this` is the object that holds `value`; whatever comes after it is already written.
+            while (ancestors.length > 0 && ancestors.at(-1) !== this) {
+                ancestors.pop();
+            }
+
+            if (ancestors.includes(value)) {
+                return marker;
+            }
+
+            ancestors.push(value);
+
+            return value;
+        };
     }
 
     /**

@@ -240,7 +240,7 @@ describe('RedactionUtils', () => {
             expect(value).toStrictEqual([{ token: 'a' }]);
         });
 
-        it('restores a value that JSON cannot represent, whatever was redacted before it', () => {
+        it('does not modify a value that JSON cannot represent, whatever was redacted before it', () => {
             const redactor = RedactionUtils.compileRedactor(['token', 'self', 'items.*.token']);
             const cyclic: Record<string, unknown> = { id: 1, items: [{ token: 'b' }] };
             cyclic.self = cyclic;
@@ -249,6 +249,47 @@ describe('RedactionUtils', () => {
 
             expect(redactor(cyclic)).toBe('{"id":1,"items":[{"token":"***"}],"self":"***"}');
             expect(cyclic).toStrictEqual({ id: 1, items: [{ token: 'b' }], self: cyclic });
+        });
+
+        it('redacts when one wildcard selector covers what another one censors', () => {
+            const value = { a: [{ token: 'x' }], items: { token: { token: 1 } } };
+
+            expect(RedactionUtils.compileRedactor(['*.*.token', '*.token'])(value)).toBe('{"a":[{"token":"***"}],"items":{"token":"***"}}');
+        });
+
+        it('does not modify a value that JSON cannot represent when selectors overlap', () => {
+            const value: Record<string, unknown> = { items: { token: { token: 1 } } };
+            value.self = value;
+            const redactor = RedactionUtils.compileRedactor(['self', '*.*.token', '*.token']);
+
+            expect(redactor(value)).toBe('{"items":{"token":"***"},"self":"***"}');
+            expect(value).toStrictEqual({ items: { token: { token: 1 } }, self: value });
+        });
+
+        it('serialises a BigInt or a cycle only when it is censored', () => {
+            const redactor = RedactionUtils.compileRedactor(['token', 'node.parent']);
+            const node: Record<string, unknown> = { id: 1 };
+            node.parent = node;
+
+            expect(redactor({ id: 1, token: 1n, node })).toBe('{"id":1,"token":"***","node":{"id":1,"parent":"***"}}');
+            expect(redactor({ id: 1n, token: 1n })).toBe('[[ UNSERIALIZABLE ]]');
+            expect(redactor({ token: 1n, list: [node] })).toBe('[[ UNSERIALIZABLE ]]');
+        });
+
+        it('ignores the case of root names in a value that JSON cannot represent', () => {
+            const redactor = RedactionUtils.compileRedactor(['authorization'], { caseInsensitiveRoot: true });
+
+            expect(redactor({ Authorization: 1n, id: 1 })).toBe('{"Authorization":"***","id":1}');
+        });
+
+        it('returns [[ UNSERIALIZABLE ]] when a selected getter throws', () => {
+            const value = {
+                get token(): string {
+                    throw new Error('not available');
+                }
+            };
+
+            expect(RedactionUtils.compileRedactor(['token'])(value)).toBe('[[ UNSERIALIZABLE ]]');
         });
 
         it('serialises a function like any value without a JSON form', () => {
