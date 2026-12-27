@@ -230,8 +230,8 @@ const issue = (number, labels = ['agent-found'], comments = []) => ({ number, la
 const at = (minute) => `2026-01-01T00:0${minute}:00Z`;
 const said = (author, body, minute = 1) => ({ author, body, createdAt: at(minute), lastEditedAt: null });
 // Its review began half a minute before.
-const verdict = (kind, number, minute = 1, author = WORKFLOW) =>
-    said(author, `<!-- agent-review verdict=${kind} commit=abc patch=${patchOf(number)} began=2026-01-01T00:0${minute - 1}:30Z -->\nText`, minute);
+const verdict = (kind, number, minute = 1, author = WORKFLOW, sensitive = 'no') =>
+    said(author, `<!-- agent-review verdict=${kind} commit=abc patch=${patchOf(number)} began=2026-01-01T00:0${minute - 1}:30Z sensitive=${sensitive} -->\nText`, minute);
 const submitted = (state, { createdAt, ...rest }) => ({ ...rest, state, submittedAt: createdAt });
 const patchOf = (number) => {
     const diff = execFileSync('git', ['diff', git('merge-base', 'main', commits[number]), commits[number]], { cwd: join(dir, 'work') });
@@ -491,6 +491,7 @@ describe('merge-rules', () => {
         ['Dockerfile', 'an image'],
         ['ui/some-ui/deploy.json', 'an image'],
         ['ui/some-ui/nginx.conf.template', 'an image'],
+        ['ui/some-ui/docker-entrypoint.d/10-some.envsh', 'an image'],
         ['packages/ui-auth/src/a.ts', 'auth'],
         ['apis/some-api/src/OAuthGuard.ts', 'auth'],
         ['apis/some-api/src/services/SomeAccessService.ts', 'auth'],
@@ -505,6 +506,7 @@ describe('merge-rules', () => {
         ['packages/miot-device/src/a.ts', 'device code'],
         ['apis/some-api/src/migrations/001.ts', 'a migration'],
         ['apis/some-api/src/commands/MigrateCommand.ts', 'a migration'],
+        ['apis/some-api/src/storage/IndexReconciler.ts', 'a migration'],
         ['apis/some-api/src/ConfigModel.ts', 'configuration'],
         ['packages/some/src/logging.schema.ts', 'configuration'],
         ['apis/some-api/src/rules/KbYamlSchema.ts', 'configuration'],
@@ -531,7 +533,18 @@ describe('merge-rules', () => {
         const parent = commit({ 'src/Controller.ts': '@Authenticate()\nclass Controller {}' });
 
         assert.equal(rules({ 'src/Controller.ts': 'class Controller {}' }, [], parent), 'auth (`src/Controller.ts`)\n');
-        for (const line of ['headers.authorization = a;', 'const AUTH_HEADER = 1;', 'x.auth?.y;', 'isAuthorized(user);']) {
+        for (const line of [
+            'headers.authorization = a;',
+            'const AUTH_HEADER = 1;',
+            'x.auth?.y;',
+            'isAuthorized(user);',
+            'serving(kb, SomeRole.Editor);',
+            '@RequireRole(level)',
+            'roles.holds(caller, level);',
+            "throw new Forbidden('No');",
+            'const principal = 1;',
+            'await this.access.serving(kb);'
+        ]) {
             assert.equal(rules({ 'src/a.ts': line }), 'auth (`src/a.ts`)\n', line);
         }
     });
@@ -611,6 +624,12 @@ describe('review-act', () => {
     it('leaves what the rules hold back to the owner', () => {
         assert.deepEqual(act([reviewed(7)]), [labelled(7)]);
         assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'] })]), [labelled(6)]);
+    });
+
+    it('leaves what the reviewer calls sensitive to the owner, also when it is unsure', () => {
+        for (const sensitive of ['yes', 'unsure', 'not-asked']) {
+            assert.deepEqual(act([node(6, { comments: [verdict('merge', 6, 1, WORKFLOW, sensitive)] })]), [labelled(6)], sensitive);
+        }
     });
 
     it('merges nothing when the checks could not be read', () => {
@@ -696,7 +715,8 @@ describe('review-answer', () => {
         question: '',
         ...rest
     });
-    const MERGE = answer(Array(5).fill('yes'), { verdict: 'merge' });
+    const sensitive = (value) => ({ sensitive: { answer: value, evidence: 'Looked.' } });
+    const MERGE = answer(Array(5).fill('yes'), { verdict: 'merge', ...sensitive('no') });
     const FINDING = { location: 'src/a.ts:1', problem: 'Wrong.', change: 'Right.' };
 
     const search = (id, kb, works = true) => [
@@ -714,6 +734,8 @@ describe('review-answer', () => {
     it('prints an answer whose verdict follows from the questions, on one line', () => {
         for (const output of [
             MERGE,
+            { ...MERGE, ...sensitive('yes') },
+            { ...MERGE, ...sensitive('unsure') },
             answer(['no'], { verdict: 'not-worth-it' }),
             answer(['yes', 'yes', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
             answer(['yes', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
@@ -728,7 +750,9 @@ describe('review-answer', () => {
 
     it('gives no verdict when it contradicts the questions', () => {
         for (const output of [
-            answer(['yes', 'yes', 'unsure', 'yes', 'yes'], { verdict: 'merge' }),
+            answer(['yes', 'yes', 'unsure', 'yes', 'yes'], { verdict: 'merge', ...sensitive('no') }),
+            { ...MERGE, ...sensitive('not-asked') },
+            answer(Array(5).fill('yes'), { verdict: 'merge' }),
             answer(['yes'], { verdict: 'not-worth-it' }),
             answer(['yes', 'yes', 'yes', 'yes', 'no'], { verdict: 'fix' }),
             answer(['yes', 'no', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
@@ -774,7 +798,7 @@ describe('review-answer', () => {
             run('review-comment.sh', ['abc', 'def', '2026-01-01T00:00:00Z', 'https://example.com/run', mode, reasons], {}, { input: output && JSON.stringify(output) });
 
         it('starts with the line agent-pulls looks for', () => {
-            assert.match(comment(MERGE).stdout, /^<!-- agent-review verdict=merge commit=abc patch=def began=2026-01-01T00:00:00Z -->\n\*\*Agent review: `merge`\.\*\* Summary\.\n/);
+            assert.match(comment(MERGE).stdout, /^<!-- agent-review verdict=merge commit=abc patch=def began=2026-01-01T00:00:00Z sensitive=no -->\n\*\*Agent review: `merge`\.\*\* Summary\.\n/);
         });
 
         it('shows the findings of a fix and the question for the owner, each only there', () => {
@@ -790,6 +814,8 @@ describe('review-answer', () => {
 
             assert.match(comment(MERGE).stdout, /\nNext: it is merged once .* Commit abc, \[run\]\(https:\/\/example\.com\/run\)\.\n$/);
             assert.match(comment(MERGE, 'on', reasons).stdout, /\nNext: it waits for the owner because of auth \(`src\/a\.ts`\), an image \(`Dockerfile`\)\./);
+            assert.match(comment({ ...MERGE, ...sensitive('unsure') }).stdout, /sensitive=unsure -->[^]*\nNext: it waits for the owner because of the answer to the last question above\./);
+            assert.match(comment({ ...MERGE, ...sensitive('yes') }, 'on', reasons).stdout, /`Dockerfile`\), the answer to the last question above\./);
             assert.match(comment(MERGE, 'trial').stdout, /\nA trial, nothing follows by itself\. Otherwise: it is merged once /);
             assert.match(comment({ ...MERGE, verdict: 'not-worth-it' }, 'on', reasons).stdout, /\nNext: it is closed, and its issue/);
         });
