@@ -381,6 +381,7 @@ describe('review-answer', () => {
             answer(['yes', 'yes', 'yes', 'yes', 'no'], { verdict: 'fix' }),
             answer(['yes', 'no', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
             answer(['yes', 'yes', 'unsure', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
+            answer(['yes', 'yes', 'yes', 'unsure', 'no'], { verdict: 'fix', findings: [FINDING] }),
             answer(Array(5).fill('yes'), { verdict: 'fix', findings: [FINDING] }),
             answer(['yes', 'no'], { verdict: 'owner' })
         ]) {
