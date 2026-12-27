@@ -108,6 +108,7 @@ export class SwaggerProvider extends BaseConfigProvider<SwaggerSettings[]> {
      * - API metadata (title, version, description)
      * - `servers: [{ url: serverUrl }]` when `serverUrl` is set, so "Try it out" keeps proxy path prefixes
      * - Security schemes mapped from {@link SWAGGER_SECURITY_SCHEMES}
+     * - The Swagger UI document selector, shown when there is more than one document
      * - Swagger UI options with optional auto-generated URLs, and no online validator unless `validatorUrl` is set
      * 
      * @param config - Global Swagger configuration
@@ -137,6 +138,8 @@ export class SwaggerProvider extends BaseConfigProvider<SwaggerSettings[]> {
             doc: settings.docs,
             specVersion: '3.0.3',
             outFile: settings.outFile,
+            // Without it Ts.ED hides the element that holds the document selector of Swagger UI.
+            showExplorer: config.documents.length > 1,
             spec: <Partial<OpenSpec3>>{
                 info: <OpenSpecInfo>{
                     title: `${ config.title } - ${ settings.docs }`,
