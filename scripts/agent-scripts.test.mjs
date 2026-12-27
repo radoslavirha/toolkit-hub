@@ -227,9 +227,12 @@ const commit = (files, parent = start) => {
 
 const names = (list) => ({ nodes: list.map((name) => ({ name })) });
 const issue = (number, labels = ['agent-found'], comments = []) => ({ number, labels: names(labels), comments: { nodes: comments } });
-const said = (author, body, minute = 1) => ({ author, body, createdAt: `2026-01-01T00:0${minute}:00Z` });
+const at = (minute) => `2026-01-01T00:0${minute}:00Z`;
+const said = (author, body, minute = 1) => ({ author, body, createdAt: at(minute), lastEditedAt: null });
+// Its review began half a minute before.
 const verdict = (kind, number, minute = 1, author = WORKFLOW) =>
-    said(author, `<!-- agent-review verdict=${kind} commit=abc patch=${patchOf(number)} -->\nText`, minute);
+    said(author, `<!-- agent-review verdict=${kind} commit=abc patch=${patchOf(number)} began=2026-01-01T00:0${minute - 1}:30Z -->\nText`, minute);
+const submitted = (state, { createdAt, ...rest }) => ({ ...rest, state, submittedAt: createdAt });
 const patchOf = (number) => {
     const diff = execFileSync('git', ['diff', git('merge-base', 'main', commits[number]), commits[number]], { cwd: join(dir, 'work') });
     return execFileSync('git', ['patch-id', '--verbatim'], { cwd: join(dir, 'work'), input: diff, encoding: 'utf8' }).split(' ')[0];
@@ -310,7 +313,11 @@ describe('review-pick', () => {
     };
 
     it('hands over a pull request of the agents whose checks are finished', () => {
-        assert.deepEqual(pick([node(1)]), { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), red: '' });
+        const { began, ...rest } = pick([node(1)]);
+
+        assert.deepEqual(rest, { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), red: '' });
+        assert.match(began, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
+        assert.ok(Math.abs(Date.now() - Date.parse(began)) < 60_000);
     });
 
     it('finds the issue of a pull request into the test branch in its text, where GitHub links none', () => {
@@ -318,6 +325,18 @@ describe('review-pick', () => {
         const checks = { 'graphql issue 101': { data: { repository: { issue: issue(101) } } } };
 
         assert.partialDeepStrictEqual(pick([test], { checks }), { pr: '1', issue: '#101', into: 'agent-test' });
+    });
+
+    it('goes on when a number in such a text is no issue', () => {
+        const test = node(1, {
+            baseRefName: 'agent-test',
+            body: 'After the fix #99.\nFixes #101',
+            closingIssuesReferences: { nodes: [] }
+        });
+        const checks = { 'graphql issue 101': { data: { repository: { issue: issue(101) } } } };
+
+        assert.equal(pick([test, node(2)], { checks }).issue, '#101');
+        assert.equal(pick([test, node(2)], { attempt: 1 }).pr, '2');
     });
 
     for (const [name, rest] of [
@@ -386,21 +405,34 @@ describe('review-pick', () => {
         assert.equal(pick([node(1, { comments: [verdict('merge', 1, 1, AGENT)] })]).pr, '1');
     });
 
+    it('does not believe a verdict that somebody edited', () => {
+        assert.equal(pick([node(1, { comments: [{ ...verdict('merge', 1), lastEditedAt: at(2) }] })]).pr, '1');
+    });
+
     it('reviews again after a word of the owner, once the feedback agent has worked it in', () => {
         const comments = [verdict('owner', 1)];
         const answer = said(PERSON, 'Do it', 2);
 
         assert.equal(pick([node(1, { comments: [...comments, answer] })]).pr, '1');
-        assert.equal(pick([node(1, { comments, reviews: { nodes: [{ ...answer, state: 'COMMENTED' }] } })]).pr, '1');
+        assert.equal(pick([node(1, { comments, reviews: { nodes: [submitted('COMMENTED', answer)] } })]).pr, '1');
         assert.equal(pick([node(1, { comments, closingIssuesReferences: { nodes: [issue(101, ['agent-found'], [answer])] } })]).pr, '1');
         assert.deepEqual(pick([node(1, { comments: [...comments, answer], labels: ['agent-needs-human'] })]), {});
         assert.deepEqual(pick([node(1, { comments: [answer, verdict('owner', 1, 3)] })]), {});
     });
 
+    it('reviews again when the owner wrote or edited something while the review ran', () => {
+        const comments = [verdict('merge', 1, 3)];
+        const during = { ...said(PERSON, 'Is this safe?'), createdAt: '2026-01-01T00:02:45Z' };
+
+        assert.equal(pick([node(1, { comments: [during, ...comments] })]).pr, '1');
+        assert.equal(pick([node(1, { comments: [{ ...said(PERSON, 'Wait'), lastEditedAt: at(4) }, ...comments] })]).pr, '1');
+        assert.deepEqual(pick([node(1, { comments: [said(PERSON, 'Before it'), ...comments] })]), {});
+    });
+
     it('keeps the verdict after an approval without text, an E2E result, or a word of anyone else', () => {
         const comments = [verdict('merge', 1)];
 
-        assert.deepEqual(pick([node(1, { comments, reviews: { nodes: [{ ...said(PERSON, '', 2), state: 'APPROVED' }] } })]), {});
+        assert.deepEqual(pick([node(1, { comments, reviews: { nodes: [submitted('APPROVED', said(PERSON, '', 2))] } })]), {});
         assert.deepEqual(pick([node(1, { comments: [...comments, said(PERSON, '<!-- e2e-check commit=abc -->', 2)] })]), {});
         assert.deepEqual(pick([node(1, { comments: [...comments, said({ __typename: 'User', login: 'stranger' }, 'No', 2)] })]), {});
     });
@@ -458,12 +490,24 @@ describe('merge-rules', () => {
         ['some-tool.json', 'how changes are checked'],
         ['Dockerfile', 'an image'],
         ['ui/some-ui/deploy.json', 'an image'],
+        ['ui/some-ui/nginx.conf.template', 'an image'],
         ['packages/ui-auth/src/a.ts', 'auth'],
         ['apis/some-api/src/OAuthGuard.ts', 'auth'],
+        ['apis/some-api/src/services/SomeAccessService.ts', 'auth'],
+        ['apis/some-api/src/services/OnBehalfOfService.ts', 'auth'],
+        ['apis/some-api/src/SecretScanService.ts', 'auth'],
+        ['apis/some-api/src/GitHubCredentials.ts', 'auth'],
+        ['mcp/some-mcp/src/RoleFilteredModule.ts', 'auth'],
+        ['packages/some/src/strategies/ApiKeyStrategy.ts', 'auth'],
+        ['packages/some/src/TokenExchange.ts', 'auth'],
+        ['packages/some/src/JwtSelfSigned.ts', 'auth'],
+        ['packages/some/src/SwaggerSecuritySchemes.ts', 'auth'],
         ['packages/miot-device/src/a.ts', 'device code'],
         ['apis/some-api/src/migrations/001.ts', 'a migration'],
+        ['apis/some-api/src/commands/MigrateCommand.ts', 'a migration'],
         ['apis/some-api/src/ConfigModel.ts', 'configuration'],
         ['packages/some/src/logging.schema.ts', 'configuration'],
+        ['apis/some-api/src/rules/KbYamlSchema.ts', 'configuration'],
         ['src/with space/config "a".ts', 'configuration']
     ]) {
         it(`leaves ${path} to the owner`, () => {
@@ -495,6 +539,12 @@ describe('merge-rules', () => {
     it('allows only patch releases', () => {
         for (const release of ['"@owner/a": minor', '"@owner/a": major', '"@owner/a": patch\n"@owner/b": minor', '"@owner/a": "minor"', '{"@owner/a": minor}']) {
             assert.match(rules(changeset(`---\n${release}\n---\n\nText\n`)), /^more than a patch release/, release);
+        }
+    });
+
+    it('allows no changeset whose front matter it does not find', () => {
+        for (const text of [' ---\n"@owner/a": minor\n ---\nText', ' ---\n"@owner/a": minor\n---\n---\n', '\n---\n"@owner/a": minor\n---\n', '---\n"@owner/a": patch\n', 'Text']) {
+            assert.match(rules(changeset(text)), /^more than a patch release/, text);
         }
     });
 
@@ -715,10 +765,10 @@ describe('review-answer', () => {
 
     describe('review-comment', () => {
         const comment = (output, mode = 'on', reasons = '') =>
-            run('review-comment.sh', ['abc', 'def', 'https://example.com/run', mode, reasons], {}, { input: output && JSON.stringify(output) });
+            run('review-comment.sh', ['abc', 'def', '2026-01-01T00:00:00Z', 'https://example.com/run', mode, reasons], {}, { input: output && JSON.stringify(output) });
 
         it('starts with the line agent-pulls looks for', () => {
-            assert.match(comment(MERGE).stdout, /^<!-- agent-review verdict=merge commit=abc patch=def -->\n\*\*Agent review: `merge`\.\*\* Summary\.\n/);
+            assert.match(comment(MERGE).stdout, /^<!-- agent-review verdict=merge commit=abc patch=def began=2026-01-01T00:00:00Z -->\n\*\*Agent review: `merge`\.\*\* Summary\.\n/);
         });
 
         it('shows the findings of a fix and the question for the owner, each only there', () => {
