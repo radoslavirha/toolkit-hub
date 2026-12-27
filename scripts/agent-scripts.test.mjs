@@ -289,6 +289,10 @@ describe('review-pick', () => {
         assert.deepEqual(pick([node(1)], { checks: { 'checks 1 required': [] } }), {});
     });
 
+    it('waits when the list of checks could not be read', () => {
+        assert.deepEqual(pick([node(1)], { checks: { 'checks 1': [] } }), {});
+    });
+
     it('names the red checks that are not required', () => {
         const checks = { 'checks 1': [...FINISHED, { name: 'Regression test', bucket: 'fail' }, { name: 'Other', bucket: 'skipping' }] };
 
@@ -360,6 +364,7 @@ describe('review-answer', () => {
             MERGE,
             answer(['no'], { verdict: 'not-worth-it' }),
             answer(['yes', 'yes', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
+            answer(['yes', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
             answer(['yes', 'no'], { verdict: 'owner', question: 'Simplify it?' })
         ]) {
             const { status, stdout, stderr } = read(output);
@@ -374,6 +379,9 @@ describe('review-answer', () => {
             answer(['yes', 'yes', 'unsure', 'yes', 'yes'], { verdict: 'merge' }),
             answer(['yes'], { verdict: 'not-worth-it' }),
             answer(['yes', 'yes', 'yes', 'yes', 'no'], { verdict: 'fix' }),
+            answer(['yes', 'no', 'yes', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
+            answer(['yes', 'yes', 'unsure', 'yes', 'no'], { verdict: 'fix', findings: [FINDING] }),
+            answer(Array(5).fill('yes'), { verdict: 'fix', findings: [FINDING] }),
             answer(['yes', 'no'], { verdict: 'owner' })
         ]) {
             const { status, stdout, stderr } = read(output);
