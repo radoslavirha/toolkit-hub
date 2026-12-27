@@ -635,6 +635,12 @@ describe('review-act', () => {
         assert.deepEqual(rest, [sent(5)]);
     });
 
+    it('counts a repair round also when somebody edited its comment', () => {
+        const comments = [{ ...REPAIR, lastEditedAt: at(3) }, verdict('fix', 6, 4)];
+
+        assert.match(act([node(6, { comments })])[0], /<!-- agent-review question -->/);
+    });
+
     it('gives one repair round, then asks the owner, whose answer allows another', () => {
         assert.deepEqual(act([reviewed(6, {}, 'fix')]).slice(1), [sent(6)]);
 
