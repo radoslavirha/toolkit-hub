@@ -1,9 +1,9 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { delimiter, join } from 'node:path';
-import { after, before, describe, it } from 'node:test';
+import { delimiter, dirname, join } from 'node:path';
+import { after, before, beforeEach, describe, it } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // The scripts of the CI agents, run against a fake `gh`. Needs bash, jq and git.
@@ -14,10 +14,18 @@ const BOT = { login: 'agent[bot]' };
 const STRANGER = { login: 'stranger' };
 const ACTIONS = { login: 'github-actions[bot]' };
 
-// Answers `gh api <path>` and `gh pr checks <number>` from GH_RESPONSES, and prints the search query to stderr.
+// Answers `gh api <path>`, `gh pr checks <number>` and `gh run list` from GH_RESPONSES, and prints the search query to
+// stderr. What would change something on GitHub goes to GH_WRITES, with the token it was called with.
 const FAKE_GH = `#!${process.execPath}
 const args = process.argv.slice(2);
+if (/^(POST|PUT)$/.test(args[args.indexOf('-X') + 1]) || /^(pr (comment|close)|issue close|workflow run)$/.test(args.slice(0, 2).join(' '))) {
+    require('node:fs').appendFileSync(process.env.GH_WRITES, JSON.stringify([process.env.GH_TOKEN, ...args]) + '\\n');
+    process.exit(0);
+}
+const issue = args.some((arg) => arg.includes('issue(number:')) && args.find((arg) => arg.startsWith('number=')).slice(7);
 const path = args[0] === 'pr' ? 'checks ' + args[2] + (args.includes('--required') ? ' required' : '')
+    : args[0] === 'run' ? 'runs'
+    : issue ? 'graphql issue ' + issue
     : args.find((arg) => /^((repos|search)\\/|graphql$)/.test(arg)).split('?')[0];
 const query = args.find((arg) => arg.startsWith('q='));
 if (query) console.error(query);
@@ -190,93 +198,136 @@ describe('claude-args', () => {
     }
 });
 
+// Pull requests of the agents, in a real git repository.
+const AGENT = { __typename: 'Bot', login: 'agent' };
+const WORKFLOW = { __typename: 'Bot', login: 'github-actions' };
+const PERSON = { __typename: 'User', login: OWNER.login };
+const LINES = Array.from({ length: 20 }, (_, i) => `line ${i}`);
+const FINISHED = [{ name: 'Test', bucket: 'pass' }];
+const IDENTITY = { GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@example.com', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@example.com' };
+// The merge base of all, and the tip of main.
+let start;
+let main;
+let dir;
+let commits;
+
+const git = (...args) => execFileSync('git', args, { cwd: join(dir, 'work'), encoding: 'utf8', env: { ...process.env, ...IDENTITY } }).trim();
+
+// Commits the files on top of `parent`, and returns the commit.
+const commit = (files, parent = start) => {
+    git('checkout', '-q', '--detach', parent);
+    for (const [file, text] of Object.entries(files)) {
+        mkdirSync(dirname(join(dir, 'work', file)), { recursive: true });
+        writeFileSync(join(dir, 'work', file), text);
+    }
+    git('add', '.');
+    git('commit', '-q', '-m', 'Commit');
+    return git('rev-parse', 'HEAD');
+};
+
+const names = (list) => ({ nodes: list.map((name) => ({ name })) });
+const issue = (number, labels = ['agent-found'], comments = []) => ({ number, labels: names(labels), comments: { nodes: comments } });
+const said = (author, body, minute = 1) => ({ author, body, createdAt: `2026-01-01T00:0${minute}:00Z` });
+const verdict = (kind, number, minute = 1, author = WORKFLOW) =>
+    said(author, `<!-- agent-review verdict=${kind} commit=abc patch=${patchOf(number)} -->\nText`, minute);
+const patchOf = (number) => {
+    const diff = execFileSync('git', ['diff', git('merge-base', 'main', commits[number]), commits[number]], { cwd: join(dir, 'work') });
+    return execFileSync('git', ['patch-id', '--verbatim'], { cwd: join(dir, 'work'), input: diff, encoding: 'utf8' }).split(' ')[0];
+};
+
+// A pull request as GraphQL returns it.
+const node = (number, { comments = [], labels = [], ...rest } = {}) => ({
+    number,
+    body: `Fixes #${number + 100}`,
+    isDraft: false,
+    baseRefName: 'main',
+    headRefName: `claude/issue-${number}`,
+    headRefOid: commits[number],
+    isCrossRepository: false,
+    author: AGENT,
+    labels: names(['agent-pr', ...labels]),
+    closingIssuesReferences: { nodes: [issue(number + 100)] },
+    comments: { nodes: comments },
+    reviews: { nodes: [] },
+    ...rest
+});
+
+const regression = (...conclusions) => ({
+    check_runs: conclusions.map((conclusion, i) => ({ status: 'completed', conclusion, started_at: `2026-01-01T00:0${i}:00Z` }))
+});
+
+// Pushes the commit of each pull request to a ref with its number.
+const push = (prefix, suffix = '') => git('push', '-q', '--force', 'origin', ...Object.entries(commits).map(([number, sha]) => `${sha}:${prefix}${number}${suffix}`));
+
+const onPulls = (script, nodes, { args = [], responses = {}, env = {} } = {}) => {
+    const answers = { graphql: { data: { repository: { pullRequests: { nodes } } } }, runs: [], ...responses };
+    for (const { number, headRefOid } of nodes) {
+        answers[`checks ${number}`] ??= FINISHED;
+        answers[`checks ${number} required`] ??= FINISHED;
+        answers[`repos/owner/repo/commits/${headRefOid}/check-runs`] ??= regression('success');
+    }
+    return run(script, args, answers, { cwd: join(dir, 'work'), env: { GITHUB_RUN_NUMBER: '0', ...IDENTITY, ...env } });
+};
+
+before(() => {
+    dir = mkdtempSync(join(tmpdir(), 'agent-review-'));
+    execFileSync('git', ['init', '-q', '--bare', '-b', 'main', join(dir, 'origin.git')]);
+    execFileSync('git', ['clone', '-q', join(dir, 'origin.git'), join(dir, 'work')], { stdio: 'ignore' });
+    writeFileSync(join(dir, 'work', 'README.md'), 'Read me');
+    mkdirSync(join(dir, 'work', 'src'));
+    writeFileSync(join(dir, 'work', 'src/a.ts'), LINES.join('\n'));
+    git('checkout', '-q', '-B', 'main');
+    git('add', '.');
+    git('commit', '-q', '-m', 'Start');
+    start = git('rev-parse', 'HEAD');
+    main = commit({ 'src/a.ts': ['new first line', ...LINES].join('\n') });
+    git('branch', '-f', 'main', main);
+    commits = {
+        1: commit({ 'src/a.ts': LINES.with(15, 'changed by 1').join('\n') }),
+        2: commit({ 'src/a.ts': LINES.with(15, 'changed by 2').join('\n') }),
+        4: main,
+        5: commit({ 'src/a.ts': ['another first line', ...LINES].join('\n') }),
+        6: commit({ 'src/b.ts': 'new' }, main),
+        7: commit({ '.github/workflows/a.yml': 'new' }, main)
+    };
+    // The first one once more, brought up to date with main.
+    git('checkout', '-q', '--detach', commits[1]);
+    git('merge', '-q', '--no-edit', 'main');
+    commits[3] = git('rev-parse', 'HEAD');
+    git('push', '-q', 'origin', 'main', 'main:agent-test');
+    push('refs/pull/', '/head');
+});
+
+after(() => rmSync(dir, { recursive: true }));
+
 describe('review-pick', () => {
-    const FINISHED = [{ name: 'Test', bucket: 'pass' }];
-    const AGENT = { __typename: 'Bot', login: 'agent' };
-    let dir;
-    let commits;
-
-    const git = (...args) =>
-        execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', ...args], { cwd: join(dir, 'work'), encoding: 'utf8' }).trim();
-
-    // A pull request as GraphQL returns it, for branch `pr-<number>` of the test repository.
-    const node = (number, rest = {}) => ({
-        number,
-        headRefName: `claude/issue-${number}`,
-        headRefOid: commits[number],
-        isCrossRepository: false,
-        author: AGENT,
-        closingIssuesReferences: { nodes: [{ number: number + 100, labels: { nodes: [{ name: 'agent-found' }] } }] },
-        comments: { nodes: [] },
-        ...rest
-    });
-
-    const pick = (nodes, { args = [], checks = {}, attempt = 0 } = {}) => {
+    const pick = (nodes, { args, checks, attempt = 0 } = {}) => {
         const output = join(dir, 'output');
         writeFileSync(output, '');
-        const responses = { graphql: { data: { repository: { pullRequests: { nodes } } } }, ...checks };
-        for (const { number } of nodes) {
-            responses[`checks ${number}`] ??= FINISHED;
-            responses[`checks ${number} required`] ??= FINISHED;
-        }
-        const result = run('review-pick.sh', args, responses, {
-            cwd: join(dir, 'work'),
-            env: { GITHUB_OUTPUT: output, GITHUB_RUN_NUMBER: String(attempt) }
-        });
+        const result = onPulls('review-pick.sh', nodes, { args, responses: checks, env: { GITHUB_OUTPUT: output, GITHUB_RUN_NUMBER: String(attempt) } });
         assert.equal(result.status, 0, result.stderr);
         return Object.fromEntries(readFileSync(output, 'utf8').split('\n').filter(Boolean).map((line) => line.split(/=(.*)/)));
     };
 
-    const verdict = (patch, author = { __typename: 'Bot', login: 'github-actions' }) => ({
-        comments: { nodes: [{ author, body: `<!-- agent-review verdict=owner commit=abc patch=${patch} -->\nText` }] }
-    });
-
-    before(() => {
-        dir = mkdtempSync(join(tmpdir(), 'agent-review-'));
-        commits = {};
-        execFileSync('git', ['init', '-q', '--bare', '-b', 'main', join(dir, 'origin.git')]);
-        execFileSync('git', ['clone', '-q', join(dir, 'origin.git'), join(dir, 'work')], { stdio: 'ignore' });
-        const commit = (file, text) => {
-            writeFileSync(join(dir, 'work', file), text);
-            git('add', file);
-            git('commit', '-q', '-m', file);
-        };
-        const lines = Array.from({ length: 20 }, (_, i) => `line ${i}`);
-        git('checkout', '-q', '-B', 'main');
-        commit('a.txt', lines.join('\n'));
-        for (const number of [1, 2]) {
-            git('checkout', '-q', '-b', `pr-${number}`, 'main');
-            commit('a.txt', lines.with(15, `changed by ${number}`).join('\n'));
-            commits[number] = git('rev-parse', 'HEAD');
-        }
-        git('checkout', '-q', 'main');
-        commit('a.txt', ['new first line', ...lines].join('\n'));
-        // The first pull request once more, brought up to date with main.
-        git('checkout', '-q', '-b', 'pr-3', 'pr-1');
-        git('merge', '-q', '--no-edit', 'main');
-        commits[3] = git('rev-parse', 'HEAD');
-        commits[4] = git('rev-parse', 'main');
-        git('push', '-q', 'origin', 'main', ...[1, 2, 3].map((number) => `pr-${number}:refs/pull/${number}/head`), 'main:refs/pull/4/head');
-    });
-
-    after(() => rmSync(dir, { recursive: true }));
-
     it('hands over a pull request of the agents whose checks are finished', () => {
-        const { patch, ...rest } = pick([node(1)]);
+        assert.deepEqual(pick([node(1)]), { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), red: '' });
+    });
 
-        assert.deepEqual(rest, { pr: '1', issue: '#101', base: git('rev-parse', 'main~1'), commit: commits[1], red: '' });
-        assert.match(patch, /^[0-9a-f]{40}$/);
+    it('finds the issue of a pull request into the test branch in its text, where GitHub links none', () => {
+        const test = node(1, { baseRefName: 'agent-test', closingIssuesReferences: { nodes: [] } });
+        const checks = { 'graphql issue 101': { data: { repository: { issue: issue(101) } } } };
+
+        assert.partialDeepStrictEqual(pick([test], { checks }), { pr: '1', issue: '#101', into: 'agent-test' });
     });
 
     for (const [name, rest] of [
         ['by anyone else', { author: { __typename: 'User', login: 'agent' } }],
         ['from a fork', { isCrossRepository: true }],
+        ['that is a draft', { isDraft: true }],
+        ['into any other branch', { baseRefName: 'claude/issue-9' }],
         ['without an issue', { closingIssuesReferences: { nodes: [] } }],
-        ['for an issue nobody of the agents found', { closingIssuesReferences: { nodes: [{ number: 5, labels: { nodes: [{ name: 'bug' }] } }] } }],
-        [
-            'for an order of the owner',
-            { closingIssuesReferences: { nodes: [{ number: 5, labels: { nodes: [{ name: 'agent-found' }, { name: 'agent-todo' }] } }] } }
-        ]
+        ['for an issue nobody of the agents found', { closingIssuesReferences: { nodes: [issue(5, ['bug'])] } }],
+        ['for an order of the owner', { closingIssuesReferences: { nodes: [issue(5, ['agent-found', 'agent-todo'])] } }]
     ]) {
         it(`leaves out a pull request ${name}`, () => {
             assert.deepEqual(pick([node(1, rest)]), {});
@@ -294,27 +345,64 @@ describe('review-pick', () => {
     });
 
     it('names the red checks that are not required', () => {
-        const checks = { 'checks 1': [...FINISHED, { name: 'Regression test', bucket: 'fail' }, { name: 'Other', bucket: 'skipping' }] };
+        const checks = { 'checks 1': [...FINISHED, { name: 'Lint', bucket: 'fail' }, { name: 'Other', bucket: 'skipping' }] };
 
-        assert.equal(pick([node(1)], { checks }).red, 'Regression test');
+        assert.equal(pick([node(1)], { checks }).red, 'Lint');
+    });
+
+    it('takes the last regression test that ran, not a skipped one after it', () => {
+        const checks = (...conclusions) => ({
+            checks: {
+                'checks 1': [...FINISHED, { name: 'Regression test', bucket: 'skipping' }],
+                [`repos/owner/repo/commits/${commits[1]}/check-runs`]: regression(...conclusions)
+            }
+        });
+
+        assert.equal(pick([node(1)], checks('success', 'failure', 'skipped')).red, 'Regression test');
+        assert.equal(pick([node(1)], checks('failure', 'success', 'skipped')).red, '');
+        assert.deepEqual(pick([node(1)], checks('skipped')), {});
     });
 
     it('waits when the branch has moved on', () => {
         assert.deepEqual(pick([node(1, { headRefOid: commits[2] })]), {});
     });
 
-    it('skips a diff that has a verdict, also after an update from main', () => {
-        const { patch } = pick([node(1)]);
+    it('waits while the feedback agent works on it or on its issue', () => {
+        const runs = (number, status) => ({ checks: { runs: [{ displayTitle: `Agent feedback #${number}`, status }] } });
 
-        assert.equal(pick([node(3)]).patch, patch);
-        assert.deepEqual(pick([node(3, verdict(patch))]), {});
-        assert.equal(pick([node(2, verdict(patch))]).pr, '2');
+        assert.deepEqual(pick([node(1)], runs(1, 'in_progress')), {});
+        assert.deepEqual(pick([node(1)], runs(101, 'queued')), {});
+        assert.equal(pick([node(1)], runs(1, 'completed')).pr, '1');
+        assert.equal(pick([node(1)], runs(11, 'in_progress')).pr, '1');
+    });
+
+    it('skips a diff that has a verdict, also after an update from main', () => {
+        assert.equal(pick([node(3)]).patch, patchOf(1));
+        assert.deepEqual(pick([node(3, { comments: [verdict('owner', 1)] })]), {});
+        assert.equal(pick([node(2, { comments: [verdict('owner', 1)] })]).pr, '2');
     });
 
     it('does not believe a verdict that no workflow wrote', () => {
-        const { patch } = pick([node(1)]);
+        assert.equal(pick([node(1, { comments: [verdict('merge', 1, 1, AGENT)] })]).pr, '1');
+    });
 
-        assert.equal(pick([node(1, verdict(patch, AGENT))]).pr, '1');
+    it('reviews again after a word of the owner, once the feedback agent has worked it in', () => {
+        const comments = [verdict('owner', 1)];
+        const answer = said(PERSON, 'Do it', 2);
+
+        assert.equal(pick([node(1, { comments: [...comments, answer] })]).pr, '1');
+        assert.equal(pick([node(1, { comments, reviews: { nodes: [{ ...answer, state: 'COMMENTED' }] } })]).pr, '1');
+        assert.equal(pick([node(1, { comments, closingIssuesReferences: { nodes: [issue(101, ['agent-found'], [answer])] } })]).pr, '1');
+        assert.deepEqual(pick([node(1, { comments: [...comments, answer], labels: ['agent-needs-human'] })]), {});
+        assert.deepEqual(pick([node(1, { comments: [answer, verdict('owner', 1, 3)] })]), {});
+    });
+
+    it('keeps the verdict after an approval without text, an E2E result, or a word of anyone else', () => {
+        const comments = [verdict('merge', 1)];
+
+        assert.deepEqual(pick([node(1, { comments, reviews: { nodes: [{ ...said(PERSON, '', 2), state: 'APPROVED' }] } })]), {});
+        assert.deepEqual(pick([node(1, { comments: [...comments, said(PERSON, '<!-- e2e-check commit=abc -->', 2)] })]), {});
+        assert.deepEqual(pick([node(1, { comments: [...comments, said({ __typename: 'User', login: 'stranger' }, 'No', 2)] })]), {});
     });
 
     it('skips a pull request that changes nothing', () => {
@@ -322,8 +410,7 @@ describe('review-pick', () => {
     });
 
     it('takes only the given branch, and reviews again on request', () => {
-        const { patch } = pick([node(1)]);
-        const nodes = [node(1, verdict(patch)), node(2)];
+        const nodes = [node(1, { comments: [verdict('merge', 1)] }), node(2)];
 
         assert.equal(pick(nodes, { args: ['--branch', 'claude/issue-2'] }).pr, '2');
         assert.deepEqual(pick(nodes, { args: ['--branch', 'claude/issue-1'] }), {});
@@ -332,6 +419,215 @@ describe('review-pick', () => {
 
     it('starts with another pull request each run', () => {
         assert.deepEqual([4, 5, 6].map((attempt) => pick([node(2), node(1)], { attempt }).pr), ['1', '2', '1']);
+    });
+});
+
+describe('merge-rules', () => {
+    const rules = (files, labels = [], parent = start) => {
+        const { status, stdout, stderr } = run('merge-rules.sh', [parent, commit(files, parent), ...labels], {}, { cwd: join(dir, 'work') });
+        assert.equal(status, 0, stderr);
+        return stdout;
+    };
+    const changeset = (text) => ({ '.changeset/some-fix.md': text });
+
+    it('has nothing against a fix with its test, its docs and a patch release', () => {
+        assert.equal(
+            rules({
+                'apis/some-api/src/Service.ts': '// Sorted by author, needs no auth\nsort(author);',
+                'apis/some-api/src/Service.spec.ts': 'authorize();',
+                'apis/some-api/README.md': 'Text',
+                ...changeset('---\n"@owner/a": patch\n\'some-api\': patch\n---\n\nminor: a word in the text\n')
+            }),
+            ''
+        );
+        assert.equal(rules(changeset('---\n---\n')), '');
+    });
+
+    for (const [path, reason] of [
+        ['.github/workflows/ci.yml', 'the workflows or the rules of the agents'],
+        ['.github/README.md', 'the workflows or the rules of the agents'],
+        ['.apm/skills/some/SKILL.md', 'what agents are told'],
+        ['packages/some/.apm/skills/some/SKILL.md', 'what agents are told'],
+        ['apis/some-api/AGENTS.md', 'what agents are told'],
+        ['packages/some/package.json', 'dependencies'],
+        ['pnpm-lock.yaml', 'dependencies'],
+        ['scripts/check.sh', 'how changes are checked'],
+        ['packages/some/vitest.config.ts', 'how changes are checked'],
+        ['eslint.config.mjs', 'how changes are checked'],
+        ['.husky/pre-commit', 'how changes are checked'],
+        ['some-tool.json', 'how changes are checked'],
+        ['Dockerfile', 'an image'],
+        ['ui/some-ui/deploy.json', 'an image'],
+        ['packages/ui-auth/src/a.ts', 'auth'],
+        ['apis/some-api/src/OAuthGuard.ts', 'auth'],
+        ['packages/miot-device/src/a.ts', 'device code'],
+        ['apis/some-api/src/migrations/001.ts', 'a migration'],
+        ['apis/some-api/src/ConfigModel.ts', 'configuration'],
+        ['packages/some/src/logging.schema.ts', 'configuration'],
+        ['src/with space/config "a".ts', 'configuration']
+    ]) {
+        it(`leaves ${path} to the owner`, () => {
+            assert.equal(rules({ [path]: 'text' }), `${reason} (\`${path}\`)\n`);
+        });
+    }
+
+    it('names each area once', () => {
+        assert.equal(rules({ '.github/a.yml': '', '.github/b.yml': '', 'scripts/a.sh': '' }).split('\n').length, 3);
+    });
+
+    it('sees a file that moved out of such a place, and one that was deleted', () => {
+        const parent = commit({ 'packages/ui-auth/src/a.ts': LINES.join('\n') });
+        git('mv', 'packages/ui-auth/src/a.ts', 'src/moved.ts');
+        git('commit', '-q', '-m', 'Move');
+
+        assert.match(run('merge-rules.sh', [parent, git('rev-parse', 'HEAD')], {}, { cwd: join(dir, 'work') }).stdout, /^auth \(/);
+    });
+
+    it('sees changed lines about auth in any other source file, also removed ones', () => {
+        const parent = commit({ 'src/Controller.ts': '@Authenticate()\nclass Controller {}' });
+
+        assert.equal(rules({ 'src/Controller.ts': 'class Controller {}' }, [], parent), 'auth (`src/Controller.ts`)\n');
+        for (const line of ['headers.authorization = a;', 'const AUTH_HEADER = 1;', 'x.auth?.y;', 'isAuthorized(user);']) {
+            assert.equal(rules({ 'src/a.ts': line }), 'auth (`src/a.ts`)\n', line);
+        }
+    });
+
+    it('allows only patch releases', () => {
+        for (const release of ['"@owner/a": minor', '"@owner/a": major', '"@owner/a": patch\n"@owner/b": minor', '"@owner/a": "minor"', '{"@owner/a": minor}']) {
+            assert.match(rules(changeset(`---\n${release}\n---\n\nText\n`)), /^more than a patch release/, release);
+        }
+    });
+
+    it('leaves a fix without a test to the owner', () => {
+        assert.match(rules({ 'src/a.ts': 'new' }, ['agent-pr', 'no-regression-test']), /^a fix without a test/);
+    });
+
+    it('fails when it cannot read the change', () => {
+        for (const args of [[start, 'no-such-commit'], [start, start]]) {
+            assert.notEqual(run('merge-rules.sh', args, {}, { cwd: join(dir, 'work') }).status, 0);
+        }
+    });
+});
+
+describe('review-act', () => {
+    // It pushes to the branches, so each test starts with the same ones.
+    beforeEach(() => push('refs/heads/claude/issue-'));
+
+    const act = (nodes, { mode = 'on', responses, status = 0 } = {}) => {
+        const file = join(dir, 'writes');
+        writeFileSync(file, '');
+        const result = onPulls('review-act.sh', nodes, {
+            responses,
+            env: { AGENT_MERGE: mode, MERGE_METHOD: 'squash', MERGE_TOKEN: 'merge-token', GH_TOKEN: 'workflow-token', GH_WRITES: file }
+        });
+        assert.equal(result.status === 0, status === 0, result.stderr);
+        return readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line).join(' '));
+    };
+    const reviewed = (number, rest = {}, kind = 'merge') => node(number, { ...rest, comments: [verdict(kind, number), ...(rest.comments ?? [])] });
+    const onOrigin = (number) => git('ls-remote', 'origin', `refs/heads/claude/issue-${number}`).split('\t')[0];
+    const REPAIR = said(WORKFLOW, '<!-- agent-review repair -->\nText', 2);
+
+    const merged = (number) =>
+        `merge-token api -X PUT repos/owner/repo/pulls/${number}/merge -f sha=${commits[number]} -f merge_method=squash --silent`;
+    const labelled = (number) => `workflow-token api -X POST repos/owner/repo/issues/${number}/labels -f labels[]=agent-needs-human --silent`;
+    const sent = (number) => `workflow-token workflow run Agent feedback -R owner/repo -f pr=${number}`;
+
+    it('merges the reviewed commit, with the token of the App that may', () => {
+        assert.deepEqual(act([reviewed(3), reviewed(6)]), [merged(3), merged(6)]);
+    });
+
+    it('does nothing in a trial, except for pull requests into the test branch', () => {
+        const test = reviewed(3, { baseRefName: 'agent-test' });
+        const responses = { 'graphql issue 103': { data: { repository: { issue: issue(103) } } } };
+
+        assert.deepEqual(act([reviewed(6), reviewed(1, {}, 'not-worth-it'), test], { mode: 'trial', responses }), [merged(3)]);
+    });
+
+    for (const [name, rest, responses] of [
+        ['has no verdict', { comments: [] }],
+        ['waits for the owner', { labels: ['agent-needs-human'] }],
+        ['waits for its E2E check', { labels: ['needs-e2e'] }],
+        ['has checks that run', {}, { 'checks 6': [{ name: 'Test', bucket: 'pending' }] }],
+        ['has no result of the regression test', {}, () => ({ [`repos/owner/repo/commits/${commits[6]}/check-runs`]: regression('skipped') })],
+        ['is with the feedback agent', {}, { runs: [{ displayTitle: 'Agent feedback #6', status: 'queued' }] }]
+    ]) {
+        it(`leaves a pull request alone that ${name}`, () => {
+            const pull = name === 'has no verdict' ? node(6) : reviewed(6, rest);
+
+            assert.deepEqual(act([pull], { responses: typeof responses === 'function' ? responses() : responses }), []);
+        });
+    }
+
+    it('leaves what the rules hold back to the owner', () => {
+        assert.deepEqual(act([reviewed(7)]), [labelled(7)]);
+        assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'] })]), [labelled(6)]);
+    });
+
+    it('merges nothing when the checks could not be read', () => {
+        assert.deepEqual(act([reviewed(6)], { responses: { [`repos/owner/repo/commits/${commits[6]}/check-runs`]: 'Bad gateway' }, status: 1 }), []);
+    });
+
+    it('sends a bug fix with a red regression test to repair instead of merging it', () => {
+        const [comment, ...rest] = act([reviewed(6)], { responses: { [`repos/owner/repo/commits/${commits[6]}/check-runs`]: regression('failure', 'skipped') } });
+
+        assert.match(comment, /^workflow-token pr comment 6 .*<!-- agent-review repair -->[^]*red checks \(Regression test\)/);
+        assert.deepEqual(rest, [sent(6)]);
+    });
+
+    it('sends a red required check to repair before any review', () => {
+        assert.deepEqual(act([node(6)], { responses: { 'checks 6 required': [{ name: 'Test', bucket: 'fail' }] } }).slice(1), [sent(6)]);
+    });
+
+    it('sends a conflict to repair and names the files', () => {
+        const [comment, ...rest] = act([reviewed(5)]);
+
+        assert.match(comment, /a conflict with `main` in `src\/a\.ts`\./);
+        assert.deepEqual(rest, [sent(5)]);
+    });
+
+    it('gives one repair round, then asks the owner, whose answer allows another', () => {
+        assert.deepEqual(act([reviewed(6, {}, 'fix')]).slice(1), [sent(6)]);
+
+        const [question, ...rest] = act([node(6, { comments: [REPAIR, verdict('fix', 6, 3)] })]);
+        assert.match(question, /pr comment 6 .*<!-- agent-review question -->[^]*\*\*Question:\*\*/);
+        assert.deepEqual(rest, [labelled(6)]);
+
+        assert.deepEqual(act([node(6, { comments: [REPAIR, said(PERSON, 'Try this', 3), verdict('fix', 6, 4)] })]).slice(1), [sent(6)]);
+    });
+
+    it('closes what is not worth it, and its issue', () => {
+        const [closedIssue, closedPull, ...rest] = act([reviewed(6, {}, 'not-worth-it')]);
+
+        assert.match(closedIssue, /^workflow-token issue close 106 -R owner\/repo --reason not planned /);
+        assert.equal(closedPull, 'workflow-token pr close 6 -R owner/repo');
+        assert.deepEqual(rest, []);
+    });
+
+    it('labels what the owner has to decide', () => {
+        assert.deepEqual(act([reviewed(6, {}, 'owner')]), [labelled(6)]);
+    });
+
+    it('brings a branch behind main up to date, one at a time, without merging it yet', () => {
+        assert.deepEqual(act([reviewed(1), reviewed(2)]), []);
+
+        const update = onOrigin(1);
+        git('fetch', '-q', 'origin', update);
+        const parents = git('log', '-1', '--format=%P', update).split(' ');
+        assert.deepEqual(parents, [commits[1], main]);
+        assert.equal(git('rev-parse', `${update}^{tree}`), git('rev-parse', `${commits[3]}^{tree}`));
+        assert.equal(onOrigin(2), commits[2]);
+    });
+
+    it('brings no other branch up to date while the checks of one run', () => {
+        assert.deepEqual(act([reviewed(1), reviewed(6)], { responses: { 'checks 6': [{ name: 'Test', bucket: 'pending' }] } }), []);
+        assert.equal(onOrigin(1), commits[1]);
+    });
+
+    it('leaves a branch alone that has moved on', () => {
+        git('push', '-q', '--force', 'origin', `${commits[2]}:refs/heads/claude/issue-1`);
+
+        act([reviewed(1)], { status: 1 });
+        assert.equal(onOrigin(1), commits[2]);
     });
 });
 
@@ -418,9 +714,10 @@ describe('review-answer', () => {
     });
 
     describe('review-comment', () => {
-        const comment = (output) => run('review-comment.sh', ['abc', 'def', 'https://example.com/run'], {}, { input: JSON.stringify(output) });
+        const comment = (output, mode = 'on', reasons = '') =>
+            run('review-comment.sh', ['abc', 'def', 'https://example.com/run', mode, reasons], {}, { input: output && JSON.stringify(output) });
 
-        it('starts with the line review-pick looks for', () => {
+        it('starts with the line agent-pulls looks for', () => {
             assert.match(comment(MERGE).stdout, /^<!-- agent-review verdict=merge commit=abc patch=def -->\n\*\*Agent review: `merge`\.\*\* Summary\.\n/);
         });
 
@@ -432,8 +729,17 @@ describe('review-answer', () => {
             assert.doesNotMatch(comment({ ...MERGE, ...rest }).stdout, /Question:|- \[ \]/);
         });
 
+        it('says what comes next, and that nothing does in a trial', () => {
+            const reasons = 'auth (`src/a.ts`)\nan image (`Dockerfile`)';
+
+            assert.match(comment(MERGE).stdout, /\nNext: it is merged once .* Commit abc, \[run\]\(https:\/\/example\.com\/run\)\.\n$/);
+            assert.match(comment(MERGE, 'on', reasons).stdout, /\nNext: it waits for the owner because of auth \(`src\/a\.ts`\), an image \(`Dockerfile`\)\./);
+            assert.match(comment(MERGE, 'trial').stdout, /\nA trial, nothing follows by itself\. Otherwise: it is merged once /);
+            assert.match(comment({ ...MERGE, verdict: 'not-worth-it' }, 'on', reasons).stdout, /\nNext: it is closed, and its issue/);
+        });
+
         it('posts nothing without an answer', () => {
-            const { status, stdout } = run('review-comment.sh', ['abc', 'def', 'https://example.com/run'], {}, { input: '' });
+            const { status, stdout } = comment('');
 
             assert.notEqual(status, 0);
             assert.equal(stdout, '');
