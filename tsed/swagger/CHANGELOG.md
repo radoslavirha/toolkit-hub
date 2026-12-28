@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-swagger
 
+## 9.2.4
+
+### Patch Changes
+
+- [#529](https://github.com/radoslavirha/toolkit-hub/pull/529) [`93163d0`](https://github.com/radoslavirha/toolkit-hub/commit/93163d0189e3f405bda7ceb2338344bbaf68fe55) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - Show the Swagger UI "Select a definition" dropdown when there is more than one document, so you can switch documents inside Swagger UI.
+
 ## 9.2.3
 
 ### Patch Changes

@@ -61,7 +61,8 @@ describe('SwaggerProvider', () => {
                         }
                     }
                 },
-                options: { validatorUrl: null }
+                options: { validatorUrl: null },
+                showExplorer: true
             },
             {
                 path: '/v2/docs',
@@ -84,7 +85,8 @@ describe('SwaggerProvider', () => {
                         }
                     }
                 },
-                options: { validatorUrl: null }
+                options: { validatorUrl: null },
+                showExplorer: true
             }
         ]);
     });
@@ -111,6 +113,7 @@ describe('SwaggerProvider', () => {
                 doc: 'v1',
                 specVersion: '3.0.3',
                 outFile: 'path1',
+                showExplorer: false,
                 spec: {
                     info: {
                         title: 'My API - v1',

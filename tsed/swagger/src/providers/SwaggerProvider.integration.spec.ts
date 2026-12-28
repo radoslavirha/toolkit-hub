@@ -69,5 +69,7 @@ describe('SwaggerProvider', () => {
             { name: 'v1', url: 'https://api.example.com/path/v1/docs/swagger.json' },
             { name: 'v2', url: 'https://api.example.com/path/v2/docs/swagger.json' }
         ]);
+        // Swagger UI renders the "Select a definition" dropdown inside `form.download-url-wrapper`
+        expect(response.text).not.toMatch(/\.download-url-wrapper\s*\{\s*display:\s*none/);
     });
 });
