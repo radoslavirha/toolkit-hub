@@ -3,7 +3,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { delimiter, dirname, join } from 'node:path';
-import { after, before, beforeEach, describe, it } from 'node:test';
+import { after, before, describe, it } from 'node:test';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
 // The scripts of the CI agents, run against a fake `gh`. Needs bash, jq and git.
@@ -15,12 +15,15 @@ const STRANGER = { login: 'stranger' };
 const ACTIONS = { login: 'github-actions[bot]' };
 
 // Answers `gh api <path>`, `gh pr checks <number>` and `gh run list` from GH_RESPONSES, and prints the search query to
-// stderr. What would change something on GitHub goes to GH_WRITES, with the token it was called with.
+// stderr. What would change something on GitHub goes to GH_WRITES, with the token it was called with. It fails with
+// the answer for `refuse <last part of the path>`, when there is one.
 const FAKE_GH = `#!${process.execPath}
 const args = process.argv.slice(2);
 if (/^(POST|PUT)$/.test(args[args.indexOf('-X') + 1]) || /^(pr (comment|close)|issue close|workflow run)$/.test(args.slice(0, 2).join(' '))) {
     require('node:fs').appendFileSync(process.env.GH_WRITES, JSON.stringify([process.env.GH_TOKEN, ...args]) + '\\n');
-    process.exit(0);
+    const refusal = JSON.parse(process.env.GH_RESPONSES)['refuse ' + args.find((arg) => arg.startsWith('repos/'))?.split('/').pop()];
+    if (refusal) console.error(refusal);
+    process.exit(refusal ? 1 : 0);
 }
 const issue = args.some((arg) => arg.includes('issue(number:')) && args.find((arg) => arg.startsWith('number=')).slice(7);
 const path = args[0] === 'pr' ? 'checks ' + args[2] + (args.includes('--required') ? ' required' : '')
@@ -252,15 +255,13 @@ const node = (number, { comments = [], labels = [], ...rest } = {}) => ({
     closingIssuesReferences: { nodes: [issue(number + 100)] },
     comments: { nodes: comments },
     reviews: { nodes: [] },
+    reviewRequests: { nodes: [] },
     ...rest
 });
 
 const regression = (...conclusions) => ({
     check_runs: conclusions.map((conclusion, i) => ({ status: 'completed', conclusion, started_at: `2026-01-01T00:0${i}:00Z` }))
 });
-
-// Pushes the commit of each pull request to a ref with its number.
-const push = (prefix, suffix = '') => git('push', '-q', '--force', 'origin', ...Object.entries(commits).map(([number, sha]) => `${sha}:${prefix}${number}${suffix}`));
 
 const onPulls = (script, nodes, { args = [], responses = {}, env = {} } = {}) => {
     const answers = { graphql: { data: { repository: { pullRequests: { nodes } } } }, runs: [], ...responses };
@@ -290,15 +291,14 @@ before(() => {
         2: commit({ 'src/a.ts': LINES.with(15, 'changed by 2').join('\n') }),
         4: main,
         5: commit({ 'src/a.ts': ['another first line', ...LINES].join('\n') }),
-        6: commit({ 'src/b.ts': 'new' }, main),
-        7: commit({ '.github/workflows/a.yml': 'new' }, main)
+        6: commit({ 'src/b.ts': 'new' }, main)
     };
     // The first one once more, brought up to date with main.
     git('checkout', '-q', '--detach', commits[1]);
     git('merge', '-q', '--no-edit', 'main');
     commits[3] = git('rev-parse', 'HEAD');
     git('push', '-q', 'origin', 'main', 'main:agent-test');
-    push('refs/pull/', '/head');
+    git('push', '-q', 'origin', ...Object.entries(commits).map(([number, sha]) => `${sha}:refs/pull/${number}/head`));
 });
 
 after(() => rmSync(dir, { recursive: true }));
@@ -315,9 +315,14 @@ describe('review-pick', () => {
     it('hands over a pull request of the agents whose checks are finished', () => {
         const { began, ...rest } = pick([node(1)]);
 
-        assert.deepEqual(rest, { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), red: '' });
+        assert.deepEqual(rest, { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), owned: 'false', red: '' });
         assert.match(began, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
         assert.ok(Math.abs(Date.now() - Date.parse(began)) < 60_000);
+    });
+
+    it('says when GitHub has asked the owner to review files of theirs', () => {
+        assert.equal(pick([node(1, { reviewRequests: { nodes: [{ asCodeOwner: true }] } })]).owned, 'true');
+        assert.equal(pick([node(1, { reviewRequests: { nodes: [{ asCodeOwner: false }] } })]).owned, 'false');
     });
 
     it('finds the issue of a pull request into the test branch in its text, where GitHub links none', () => {
@@ -455,8 +460,8 @@ describe('review-pick', () => {
 });
 
 describe('merge-rules', () => {
-    const rules = (files, labels = [], parent = start) => {
-        const { status, stdout, stderr } = run('merge-rules.sh', [parent, commit(files, parent), ...labels], {}, { cwd: join(dir, 'work') });
+    const rules = (files, labels = [], parent = start, owned = 'false') => {
+        const { status, stdout, stderr } = run('merge-rules.sh', [parent, commit(files, parent), owned, ...labels], {}, { cwd: join(dir, 'work') });
         assert.equal(status, 0, stderr);
         return stdout;
     };
@@ -475,61 +480,11 @@ describe('merge-rules', () => {
         assert.equal(rules(changeset('---\n---\n')), '');
     });
 
-    for (const [path, reason] of [
-        ['.github/workflows/ci.yml', 'the workflows or the rules of the agents'],
-        ['.github/README.md', 'the workflows or the rules of the agents'],
-        ['.apm/skills/some/SKILL.md', 'what agents are told'],
-        ['packages/some/.apm/skills/some/SKILL.md', 'what agents are told'],
-        ['apis/some-api/AGENTS.md', 'what agents are told'],
-        ['packages/some/package.json', 'dependencies'],
-        ['pnpm-lock.yaml', 'dependencies'],
-        ['scripts/check.sh', 'how changes are checked'],
-        ['packages/some/vitest.config.ts', 'how changes are checked'],
-        ['eslint.config.mjs', 'how changes are checked'],
-        ['.husky/pre-commit', 'how changes are checked'],
-        ['some-tool.json', 'how changes are checked'],
-        ['Dockerfile', 'an image'],
-        ['ui/some-ui/deploy.json', 'an image'],
-        ['ui/some-ui/nginx.conf.template', 'an image'],
-        ['ui/some-ui/docker-entrypoint.d/10-some.envsh', 'an image'],
-        ['packages/ui-auth/src/a.ts', 'auth'],
-        ['apis/some-api/src/OAuthGuard.ts', 'auth'],
-        ['apis/some-api/src/services/SomeAccessService.ts', 'auth'],
-        ['apis/some-api/src/services/OnBehalfOfService.ts', 'auth'],
-        ['apis/some-api/src/SecretScanService.ts', 'auth'],
-        ['apis/some-api/src/GitHubCredentials.ts', 'auth'],
-        ['mcp/some-mcp/src/RoleFilteredModule.ts', 'auth'],
-        ['packages/some/src/strategies/ApiKeyStrategy.ts', 'auth'],
-        ['packages/some/src/TokenExchange.ts', 'auth'],
-        ['packages/some/src/JwtSelfSigned.ts', 'auth'],
-        ['packages/some/src/SwaggerSecuritySchemes.ts', 'auth'],
-        ['packages/miot-device/src/a.ts', 'device code'],
-        ['apis/some-api/src/migrations/001.ts', 'a migration'],
-        ['apis/some-api/src/commands/MigrateCommand.ts', 'a migration'],
-        ['apis/some-api/src/storage/IndexReconciler.ts', 'a migration'],
-        ['apis/some-api/src/ConfigModel.ts', 'configuration'],
-        ['packages/some/src/logging.schema.ts', 'configuration'],
-        ['apis/some-api/src/rules/KbYamlSchema.ts', 'configuration'],
-        ['src/with space/config "a".ts', 'configuration']
-    ]) {
-        it(`leaves ${path} to the owner`, () => {
-            assert.equal(rules({ [path]: 'text' }), `${reason} (\`${path}\`)\n`);
-        });
-    }
-
-    it('names each area once', () => {
-        assert.equal(rules({ '.github/a.yml': '', '.github/b.yml': '', 'scripts/a.sh': '' }).split('\n').length, 3);
+    it('leaves files to the owner whose review GitHub has asked for', () => {
+        assert.equal(rules({ 'src/a.ts': 'text' }, [], start, 'true'), 'files that the owner has to approve (`.github/CODEOWNERS`)\n');
     });
 
-    it('sees a file that moved out of such a place, and one that was deleted', () => {
-        const parent = commit({ 'packages/ui-auth/src/a.ts': LINES.join('\n') });
-        git('mv', 'packages/ui-auth/src/a.ts', 'src/moved.ts');
-        git('commit', '-q', '-m', 'Move');
-
-        assert.match(run('merge-rules.sh', [parent, git('rev-parse', 'HEAD')], {}, { cwd: join(dir, 'work') }).stdout, /^auth \(/);
-    });
-
-    it('sees changed lines about auth in any other source file, also removed ones', () => {
+    it('sees changed lines about auth in any source file, also removed ones', () => {
         const parent = commit({ 'src/Controller.ts': '@Authenticate()\nclass Controller {}' });
 
         assert.equal(rules({ 'src/Controller.ts': 'class Controller {}' }, [], parent), 'auth (`src/Controller.ts`)\n');
@@ -561,49 +516,60 @@ describe('merge-rules', () => {
         }
     });
 
+    it('ignores a changeset that was deleted', () => {
+        const parent = commit(changeset('---\n"@owner/a": minor\n---\n'));
+        git('rm', '-q', '.changeset/some-fix.md');
+        git('commit', '-q', '-m', 'Release');
+
+        const { status, stdout } = run('merge-rules.sh', [parent, git('rev-parse', 'HEAD'), 'false'], {}, { cwd: join(dir, 'work') });
+
+        assert.deepEqual([status, stdout], [0, '']);
+    });
+
     it('leaves a fix without a test to the owner', () => {
         assert.match(rules({ 'src/a.ts': 'new' }, ['agent-pr', 'no-regression-test']), /^a fix without a test/);
     });
 
     it('fails when it cannot read the change', () => {
-        for (const args of [[start, 'no-such-commit'], [start, start]]) {
+        for (const args of [[start, 'no-such-commit', 'false'], [start, start, 'false'], [start, main]]) {
             assert.notEqual(run('merge-rules.sh', args, {}, { cwd: join(dir, 'work') }).status, 0);
         }
     });
 });
 
 describe('review-act', () => {
-    // It pushes to the branches, so each test starts with the same ones.
-    beforeEach(() => push('refs/heads/claude/issue-'));
-
     const act = (nodes, { mode = 'on', responses, status = 0 } = {}) => {
         const file = join(dir, 'writes');
         writeFileSync(file, '');
         const result = onPulls('review-act.sh', nodes, {
             responses,
-            env: { AGENT_MERGE: mode, MERGE_METHOD: 'squash', MERGE_TOKEN: 'merge-token', GH_TOKEN: 'workflow-token', GH_WRITES: file }
+            env: { AGENT_MERGE: mode, MERGE_METHOD: 'squash', MERGE_TOKEN: 'merge-token', UPDATE_TOKEN: 'update-token', GH_TOKEN: 'workflow-token', GH_WRITES: file }
         });
         assert.equal(result.status === 0, status === 0, result.stderr);
         return readFileSync(file, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line).join(' '));
     };
     const reviewed = (number, rest = {}, kind = 'merge') => node(number, { ...rest, comments: [verdict(kind, number), ...(rest.comments ?? [])] });
-    const onOrigin = (number) => git('ls-remote', 'origin', `refs/heads/claude/issue-${number}`).split('\t')[0];
     const REPAIR = said(WORKFLOW, '<!-- agent-review repair -->\nText', 2);
 
-    const merged = (number) =>
-        `merge-token api -X PUT repos/owner/repo/pulls/${number}/merge -f sha=${commits[number]} -f merge_method=squash --silent`;
+    // First the check that GitHub asks for, which the App that merges cannot set.
+    const merged = (number) => [
+        `workflow-token api -X POST repos/owner/repo/check-runs -f name=Agent review -f head_sha=${commits[number]} -f status=completed -f conclusion=success`
+            + ` -f output[title]=May be merged -f output[summary]=The verdict on this diff is a comment on #${number}. --silent`,
+        `merge-token api -X PUT repos/owner/repo/pulls/${number}/merge -f sha=${commits[number]} -f merge_method=squash`
+    ];
+    const updated = (number) => `update-token api -X PUT repos/owner/repo/pulls/${number}/update-branch -f expected_head_sha=${commits[number]}`;
     const labelled = (number) => `workflow-token api -X POST repos/owner/repo/issues/${number}/labels -f labels[]=agent-needs-human --silent`;
     const sent = (number) => `workflow-token workflow run Agent feedback -R owner/repo -f pr=${number}`;
 
     it('merges the reviewed commit, with the token of the App that may', () => {
-        assert.deepEqual(act([reviewed(3), reviewed(6)]), [merged(3), merged(6)]);
+        assert.deepEqual(act([reviewed(3), reviewed(6)]), [...merged(3), ...merged(6)]);
     });
 
     it('does nothing in a trial, except for pull requests into the test branch', () => {
         const test = reviewed(3, { baseRefName: 'agent-test' });
         const responses = { 'graphql issue 103': { data: { repository: { issue: issue(103) } } } };
 
-        assert.deepEqual(act([reviewed(6), reviewed(1, {}, 'not-worth-it'), test], { mode: 'trial', responses }), [merged(3)]);
+        assert.deepEqual(act([reviewed(6), reviewed(1, {}, 'not-worth-it'), test], { mode: 'trial', responses }), merged(3));
     });
 
     for (const [name, rest, responses] of [
@@ -622,8 +588,9 @@ describe('review-act', () => {
     }
 
     it('leaves what the rules hold back to the owner', () => {
-        assert.deepEqual(act([reviewed(7)]), [labelled(7)]);
+        assert.deepEqual(act([reviewed(6, { reviewRequests: { nodes: [{ asCodeOwner: false }, { asCodeOwner: true }] } })]), [labelled(6)]);
         assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'] })]), [labelled(6)]);
+        assert.deepEqual(act([reviewed(6, { reviewRequests: { nodes: [{ asCodeOwner: false }] } })]), merged(6));
     });
 
     it('leaves what the reviewer calls sensitive to the owner, also when it is unsure', () => {
@@ -682,27 +649,35 @@ describe('review-act', () => {
         assert.deepEqual(act([reviewed(6, {}, 'owner')]), [labelled(6)]);
     });
 
-    it('brings a branch behind main up to date, one at a time, without merging it yet', () => {
-        assert.deepEqual(act([reviewed(1), reviewed(2)]), []);
+    it('asks the owner when GitHub wants their approval all the same', () => {
+        const responses = { 'refuse merge': 'gh: Repository rule violations found  Waiting on code owner review from owner.   (HTTP 405)' };
+        const writes = act([reviewed(3), reviewed(6)], { responses });
 
-        const update = onOrigin(1);
-        git('fetch', '-q', 'origin', update);
-        const parents = git('log', '-1', '--format=%P', update).split(' ');
-        assert.deepEqual(parents, [commits[1], main]);
-        assert.equal(git('rev-parse', `${update}^{tree}`), git('rev-parse', `${commits[3]}^{tree}`));
-        assert.equal(onOrigin(2), commits[2]);
+        assert.equal(writes.length, 8);
+        for (const [i, number] of [3, 6].entries()) {
+            const [check, merge, question, label] = writes.slice(4 * i);
+            assert.deepEqual([check, merge, label], [...merged(number), labelled(number)]);
+            assert.match(question, /^workflow-token pr comment \d .*<!-- agent-review question -->[^]*`\.github\/CODEOWNERS`[^]*\*\*Question:\*\*/);
+        }
     });
 
-    it('brings no other branch up to date while the checks of one run', () => {
+    it('stops when GitHub refuses the merge for another reason, and asks nobody', () => {
+        const responses = { 'refuse merge': 'gh: Required status check "Agent review" is expected.   (HTTP 405)' };
+
+        assert.deepEqual(act([reviewed(3), reviewed(6)], { responses, status: 1 }), merged(3));
+    });
+
+    it('has a branch behind main brought up to date, one at a time, without merging it yet', () => {
+        assert.deepEqual(act([reviewed(1), reviewed(2)]), [updated(1)]);
+    });
+
+    it('has no other branch brought up to date while the checks of one run', () => {
         assert.deepEqual(act([reviewed(1), reviewed(6)], { responses: { 'checks 6': [{ name: 'Test', bucket: 'pending' }] } }), []);
-        assert.equal(onOrigin(1), commits[1]);
     });
 
-    it('leaves a branch alone that has moved on', () => {
-        git('push', '-q', '--force', 'origin', `${commits[2]}:refs/heads/claude/issue-1`);
-
-        act([reviewed(1)], { status: 1 });
-        assert.equal(onOrigin(1), commits[2]);
+    it('leaves a branch to the next run that GitHub cannot update, and fails when GitHub fails', () => {
+        assert.deepEqual(act([reviewed(1)], { responses: { 'refuse update-branch': 'gh: expected_head_sha does not match (HTTP 422)' } }), [updated(1)]);
+        assert.deepEqual(act([reviewed(1)], { responses: { 'refuse update-branch': 'gh: Bad gateway (HTTP 502)' }, status: 1 }), [updated(1)]);
     });
 });
 
