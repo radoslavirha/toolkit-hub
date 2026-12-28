@@ -17,6 +17,7 @@ apm.yml           @radoslavirha
 # Who may do what, and what proves who somebody is
 *auth*            @radoslavirha
 *Auth*            @radoslavirha
+*AUTH*            @radoslavirha
 *access*          @radoslavirha
 *Access*          @radoslavirha
 *role*            @radoslavirha
@@ -27,6 +28,7 @@ apm.yml           @radoslavirha
 *Token*           @radoslavirha
 *jwt*             @radoslavirha
 *Jwt*             @radoslavirha
+*JWT*             @radoslavirha
 *credential*      @radoslavirha
 *Credential*      @radoslavirha
 *secret*          @radoslavirha

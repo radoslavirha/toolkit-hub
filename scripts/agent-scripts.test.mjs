@@ -649,17 +649,19 @@ describe('review-act', () => {
         assert.deepEqual(act([reviewed(6, {}, 'owner')]), [labelled(6)]);
     });
 
-    it('asks the owner when GitHub wants their approval all the same', () => {
-        const responses = { 'refuse merge': 'gh: Repository rule violations found  Waiting on code owner review from owner.   (HTTP 405)' };
-        const writes = act([reviewed(3), reviewed(6)], { responses });
+    for (const refusal of ['Waiting on code owner review from owner.', '1 review requesting changes by reviewers with write access.']) {
+        it(`leaves the merge to the owner when GitHub says: ${refusal}`, () => {
+            const responses = { 'refuse merge': `gh: Repository rule violations found  ${refusal}   (HTTP 405)` };
+            const writes = act([reviewed(3), reviewed(6)], { responses });
 
-        assert.equal(writes.length, 8);
-        for (const [i, number] of [3, 6].entries()) {
-            const [check, merge, question, label] = writes.slice(4 * i);
-            assert.deepEqual([check, merge, label], [...merged(number), labelled(number)]);
-            assert.match(question, /^workflow-token pr comment \d .*<!-- agent-review question -->[^]*`\.github\/CODEOWNERS`[^]*\*\*Question:\*\*/);
-        }
-    });
+            assert.equal(writes.length, 8);
+            for (const [i, number] of [3, 6].entries()) {
+                const [check, merge, question, label] = writes.slice(4 * i);
+                assert.deepEqual([check, merge, label], [...merged(number), labelled(number)]);
+                assert.match(question, /^workflow-token pr comment \d .*<!-- agent-review question -->[^]*Only the owner can merge it[^]*\*\*Question:\*\*/);
+            }
+        });
+    }
 
     it('stops when GitHub refuses the merge for another reason, and asks nobody', () => {
         const responses = { 'refuse merge': 'gh: Required status check "Agent review" is expected.   (HTTP 405)' };
