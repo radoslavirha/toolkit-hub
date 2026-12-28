@@ -49,6 +49,8 @@ its own instructions. Keep that property:
 - For a convention, name the skill or rule and its path under `.apm/`, because `apm install` is allowed to fail in CI.
 - `reviewer.md` answers in the form of `reviewer.schema.json`, and `review-answer.sh` in `agent-setup` drops a verdict that
   does not follow from the answers. Change the three together.
+- The scripts in `agent-setup` are the same files in radoslavirha/homelab-apps, and only this repository tests them
+  (`scripts/agent-scripts.test.mjs`). Change both.
 
 ## Evals
 
