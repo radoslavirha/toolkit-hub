@@ -229,8 +229,14 @@ const commit = (files, parent = start) => {
 };
 
 const names = (list) => ({ nodes: list.map((name) => ({ name })) });
-const issue = (number, labels = ['agent-found'], comments = [], author = AGENT) => ({ number, author, labels: names(labels), comments: { nodes: comments } });
-const debt = (number, author = PERSON) => issue(number, ['agent-found', 'debt'], [], author);
+const labelEvent = (name, author) => ({ label: { name }, author });
+const issue = (number, labels = ['agent-found'], comments = [], labelledBy = [AGENT]) => ({
+    number,
+    labels: names(labels),
+    comments: { nodes: comments },
+    timelineItems: { nodes: labelledBy.flatMap((author) => labels.map((name) => labelEvent(name, author))) }
+});
+const debt = (number, ...labelledBy) => issue(number, ['agent-found', 'debt'], [], labelledBy.length ? labelledBy : [PERSON]);
 const at = (minute) => `2026-01-01T00:0${minute}:00Z`;
 const said = (author, body, minute = 1) => ({ author, body, createdAt: at(minute), lastEditedAt: null });
 // Its review began half a minute before.
@@ -326,14 +332,17 @@ describe('review-pick', () => {
         assert.equal(pick([node(1, { reviewRequests: { nodes: [{ asCodeOwner: false }] } })]).owned, 'false');
     });
 
-    it('says when all it settles is debt that the owner wrote down', () => {
+    it('says when all it settles is debt, by the word of the owner', () => {
         const settles = (...nodes) => pick([node(1, { closingIssuesReferences: { nodes } })]).debt;
 
         assert.equal(settles(debt(101)), 'true');
         assert.equal(settles(debt(101), debt(102)), 'true');
         assert.equal(settles(debt(101), issue(102)), 'false');
         assert.equal(settles(debt(101, AGENT)), 'false');
-        assert.equal(settles(issue(101, ['agent-found'], [], PERSON)), 'false');
+        assert.equal(settles(debt(101, PERSON, AGENT)), 'false');
+        assert.equal(settles({ ...debt(101), timelineItems: { nodes: [labelEvent('debt', AGENT), labelEvent('bug', PERSON)] } }), 'false');
+        assert.equal(settles({ ...debt(101), labels: names(['agent-found']) }), 'false');
+        assert.equal(settles(issue(101, ['agent-found'], [], [PERSON])), 'false');
     });
 
     it('finds the issue of a pull request into the test branch in its text, where GitHub links none', () => {

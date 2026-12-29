@@ -87,9 +87,9 @@ Don't edit AGENTS.md unless the owner explicitly asks for it.
 If the fix changes documented behavior, update the package README and its skill
 (<package>/.apm/skills/) to match — see the rule
 `.apm/instructions/readmes.instructions.md` and the `authoring-skills` skill.
-If the right fix is ambiguous or needs an API break: comment on the issue with your
-analysis and options, replace `agent-in-progress` with `agent-needs-human`, and stop
-without a PR.
+If the right fix is ambiguous or needs an API break, or an `agent-todo` order needs
+more than one package: comment on the issue with your analysis and options, replace
+`agent-in-progress` with `agent-needs-human`, and stop without a PR.
 
 # 5. Verify
 All of these must pass:
