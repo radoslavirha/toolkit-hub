@@ -168,6 +168,8 @@ it('GET / returns 200', async () => {
 Every behaviour change gets a test. A fix may go without one — PR labelled
 `no-regression-test`, with the reason in its description — only when no spec can observe it:
 
+- the change leaves behaviour as it is, such as a rename, a helper instead of a copy or a lint rule
+  applied everywhere. The specs that exist prove it
 - the change is type-only and `pnpm build` (`tsc --noEmit`) is what proves it
 - the change is to build, lint or packaging configuration (`tsdown`, `tsconfig`, `eslint`,
   the `exports` map), where the build output is the observable
