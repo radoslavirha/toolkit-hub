@@ -34,7 +34,7 @@ describe('check-regression-test', () => {
     };
 
     /** Commits the workspace, then changes the source of `rules` and the spec of `app`, and runs the check. */
-    const check = (rules) => {
+    const check = (rules, env = {}) => {
         write('packages/rules/package.json', JSON.stringify({ name: 'rules', ...rules }));
         git('init', '--quiet');
         git('add', '.');
@@ -45,7 +45,7 @@ describe('check-regression-test', () => {
         const { status, stdout } = spawnSync('bash', ['scripts/check-regression-test.sh'], {
             cwd: root,
             encoding: 'utf8',
-            env: { ...process.env, PATH: [join(root, 'bin'), process.env.PATH].join(delimiter), BASE: 'HEAD', GITHUB_STEP_SUMMARY: '' }
+            env: { ...process.env, PATH: [join(root, 'bin'), process.env.PATH].join(delimiter), BASE: 'HEAD', GITHUB_STEP_SUMMARY: '', ...env }
         });
         return { status, stdout };
     };
@@ -67,6 +67,15 @@ describe('check-regression-test', () => {
         const { status, stdout } = check({});
 
         assert.match(stdout, /✅ The regression test detects the change\. Failing without it:\n- app uses the rule\n$/);
+        assert.equal(status, 0);
+    });
+
+    it('asks for no proof when none is due, also with a changed spec', () => {
+        write('bin/vitest', '#!/bin/sh\nexit 1\n', { mode: 0o755 });
+
+        const { status, stdout } = check({}, { ALLOW_NO_TEST: '1' });
+
+        assert.match(stdout, /⏭️ No proof is due: the pull request has the label `no-regression-test`\.\n$/);
         assert.equal(status, 0);
     });
 

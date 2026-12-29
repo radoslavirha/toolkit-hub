@@ -229,7 +229,14 @@ const commit = (files, parent = start) => {
 };
 
 const names = (list) => ({ nodes: list.map((name) => ({ name })) });
-const issue = (number, labels = ['agent-found'], comments = []) => ({ number, labels: names(labels), comments: { nodes: comments } });
+const labelEvent = (name, author) => ({ label: { name }, author });
+const issue = (number, labels = ['agent-found'], comments = [], labelledBy = [AGENT]) => ({
+    number,
+    labels: names(labels),
+    comments: { nodes: comments },
+    timelineItems: { nodes: labelledBy.flatMap((author) => labels.map((name) => labelEvent(name, author))) }
+});
+const debt = (number, ...labelledBy) => issue(number, ['agent-found', 'debt'], [], labelledBy.length ? labelledBy : [PERSON]);
 const at = (minute) => `2026-01-01T00:0${minute}:00Z`;
 const said = (author, body, minute = 1) => ({ author, body, createdAt: at(minute), lastEditedAt: null });
 // Its review began half a minute before.
@@ -315,7 +322,7 @@ describe('review-pick', () => {
     it('hands over a pull request of the agents whose checks are finished', () => {
         const { began, ...rest } = pick([node(1)]);
 
-        assert.deepEqual(rest, { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), owned: 'false', red: '' });
+        assert.deepEqual(rest, { pr: '1', issue: '#101', into: 'main', base: start, commit: commits[1], patch: patchOf(1), owned: 'false', debt: 'false', red: '' });
         assert.match(began, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/);
         assert.ok(Math.abs(Date.now() - Date.parse(began)) < 60_000);
     });
@@ -323,6 +330,19 @@ describe('review-pick', () => {
     it('says when GitHub has asked the owner to review files of theirs', () => {
         assert.equal(pick([node(1, { reviewRequests: { nodes: [{ asCodeOwner: true }] } })]).owned, 'true');
         assert.equal(pick([node(1, { reviewRequests: { nodes: [{ asCodeOwner: false }] } })]).owned, 'false');
+    });
+
+    it('says when all it settles is debt, by the word of the owner', () => {
+        const settles = (...nodes) => pick([node(1, { closingIssuesReferences: { nodes } })]).debt;
+
+        assert.equal(settles(debt(101)), 'true');
+        assert.equal(settles(debt(101), debt(102)), 'true');
+        assert.equal(settles(debt(101), issue(102)), 'false');
+        assert.equal(settles(debt(101, AGENT)), 'false');
+        assert.equal(settles(debt(101, PERSON, AGENT)), 'false');
+        assert.equal(settles({ ...debt(101), timelineItems: { nodes: [labelEvent('debt', AGENT), labelEvent('bug', PERSON)] } }), 'false');
+        assert.equal(settles({ ...debt(101), labels: names(['agent-found']) }), 'false');
+        assert.equal(settles(issue(101, ['agent-found'], [], [PERSON])), 'false');
     });
 
     it('finds the issue of a pull request into the test branch in its text, where GitHub links none', () => {
@@ -460,8 +480,8 @@ describe('review-pick', () => {
 });
 
 describe('merge-rules', () => {
-    const rules = (files, labels = [], parent = start, owned = 'false') => {
-        const { status, stdout, stderr } = run('merge-rules.sh', [parent, commit(files, parent), owned, ...labels], {}, { cwd: join(dir, 'work') });
+    const rules = (files, labels = [], parent = start, owned = 'false', isDebt = 'false') => {
+        const { status, stdout, stderr } = run('merge-rules.sh', [parent, commit(files, parent), owned, isDebt, ...labels], {}, { cwd: join(dir, 'work') });
         assert.equal(status, 0, stderr);
         return stdout;
     };
@@ -521,7 +541,7 @@ describe('merge-rules', () => {
         git('rm', '-q', '.changeset/some-fix.md');
         git('commit', '-q', '-m', 'Release');
 
-        const { status, stdout } = run('merge-rules.sh', [parent, git('rev-parse', 'HEAD'), 'false'], {}, { cwd: join(dir, 'work') });
+        const { status, stdout } = run('merge-rules.sh', [parent, git('rev-parse', 'HEAD'), 'false', 'false'], {}, { cwd: join(dir, 'work') });
 
         assert.deepEqual([status, stdout], [0, '']);
     });
@@ -530,8 +550,17 @@ describe('merge-rules', () => {
         assert.match(rules({ 'src/a.ts': 'new' }, ['agent-pr', 'no-regression-test']), /^a fix without a test/);
     });
 
+    it('asks debt for no test, and for everything else', () => {
+        const ofDebt = (files, owned) => rules(files, ['agent-pr', 'no-regression-test'], start, owned, 'true');
+
+        assert.equal(ofDebt({ 'src/a.ts': 'new' }), '');
+        assert.equal(ofDebt({ 'src/a.ts': 'new' }, 'true'), 'files that the owner has to approve (`.github/CODEOWNERS`)\n');
+        assert.equal(ofDebt({ 'src/a.ts': 'authorize();' }), 'auth (`src/a.ts`)\n');
+        assert.match(ofDebt(changeset('---\n"@owner/a": minor\n---\n')), /^more than a patch release/);
+    });
+
     it('fails when it cannot read the change', () => {
-        for (const args of [[start, 'no-such-commit', 'false'], [start, start, 'false'], [start, main]]) {
+        for (const args of [[start, 'no-such-commit', 'false', 'false'], [start, start, 'false', 'false'], [start, main], [start, main, 'false']]) {
             assert.notEqual(run('merge-rules.sh', args, {}, { cwd: join(dir, 'work') }).status, 0);
         }
     });
@@ -565,6 +594,10 @@ describe('review-act', () => {
         assert.deepEqual(act([reviewed(3), reviewed(6)]), [...merged(3), ...merged(6)]);
     });
 
+    it('merges debt without a regression test', () => {
+        assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'], closingIssuesReferences: { nodes: [debt(106)] } })]), merged(6));
+    });
+
     it('does nothing in a trial, except for pull requests into the test branch', () => {
         const test = reviewed(3, { baseRefName: 'agent-test' });
         const responses = { 'graphql issue 103': { data: { repository: { issue: issue(103) } } } };
@@ -590,6 +623,7 @@ describe('review-act', () => {
     it('leaves what the rules hold back to the owner', () => {
         assert.deepEqual(act([reviewed(6, { reviewRequests: { nodes: [{ asCodeOwner: false }, { asCodeOwner: true }] } })]), [labelled(6)]);
         assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'] })]), [labelled(6)]);
+        assert.deepEqual(act([reviewed(6, { labels: ['no-regression-test'], closingIssuesReferences: { nodes: [debt(106, AGENT)] } })]), [labelled(6)]);
         assert.deepEqual(act([reviewed(6, { reviewRequests: { nodes: [{ asCodeOwner: false }] } })]), merged(6));
     });
 

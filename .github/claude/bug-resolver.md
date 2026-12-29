@@ -13,7 +13,7 @@ Steps: 0 Budget → 1 Pick → 2 Claim → 3 Reproduce → 4 Fix → 5 Verify �
 6 Changeset → 7 PR. Copy them into TodoWrite and tick each one off.
 
 # 0. Budget
-The owner reviews at most about 3 agent PRs a day, opened overnight. The Budget section at the
+As long as the owner merges every agent PR, about 3 a night are enough. The Budget section at the
 end of this prompt gives today's mode:
 - `normal` or `owner` — work as below. No Budget section (a run the owner
   started, e.g. through feedback) means `owner`.
@@ -27,7 +27,8 @@ end of this prompt gives today's mode:
 
 # 1. Pick an issue
 Two kinds of issue are in scope:
-- `agent-found` — filed by a finder, in the finder format, with a failing test.
+- `agent-found` — filed by a finder, in the finder format, with a failing test. With the label
+  `debt` too, it is small debt instead of a bug: see "Debt" at the end.
 - `agent-todo` — filed or approved by the owner. Free-form: a bug or a small
   feature, usually without a test, severity or location. Only collaborators can
   apply labels, so the label itself is the owner's approval.
@@ -46,8 +47,8 @@ Exceptions, also candidates:
   claim it
 Order: `agent-todo` issues first, oldest first — the owner asked for them. Then
 `agent-found` issues by the `## Severity` section (critical > high > medium >
-low), then oldest first. Take the first one. If there are no candidates, stop
-and say so.
+low), then oldest first, and the ones with the label `debt` last. Take the first one.
+If there are no candidates, stop and say so.
 
 Read the whole issue, including all comments
 (`agent-thread <N>`). Comments by
@@ -79,15 +80,15 @@ test, handle it like an ambiguous fix in step 4.
 
 # 4. Fix
 Make the smallest change that makes the test pass. Fix the root cause, not the
-symptom. No unrelated refactors, renames or formatting changes. A feature must
-stay additive — no breaking change to an exported API. Never edit
-.github/claude/ or .github/workflows/.
+symptom, in every package that it needs. No unrelated refactors, renames or
+formatting changes. A feature must stay additive — no breaking change to an
+exported API. Never edit .github/claude/ or .github/workflows/.
 Don't edit AGENTS.md unless the owner explicitly asks for it.
 If the fix changes documented behavior, update the package README and its skill
 (<package>/.apm/skills/) to match — see the rule
 `.apm/instructions/readmes.instructions.md` and the `authoring-skills` skill.
-If the right fix is ambiguous, needs an API break, or touches more than the one
-package: comment on the issue with your analysis and options, replace
+If the right fix is ambiguous or needs an API break, or an `agent-todo` order needs
+more than one package: comment on the issue with your analysis and options, replace
 `agent-in-progress` with `agent-needs-human`, and stop without a PR.
 
 # 5. Verify
@@ -133,6 +134,28 @@ Then comment on the issue with the PR link. Leave `agent-in-progress` on the
 issue — merging the PR closes it.
 If the issue has an `## Origin` section pointing to an issue in another repo,
 also comment the PR link there.
+
+# Debt
+An issue with the label `debt` is no bug: a session of the owner found code or docs that go
+against a rule of the repository. The steps above hold, except for this:
+- **Reproduce:** nothing fails, so write no test. Look at every place the issue names. If none is
+  as it says any more, go on as for a bug that you cannot reproduce.
+- **Fix:** do what the issue asks, in every place and every package it means, and nothing else.
+  What the code does stays the same.
+- **Verify:** the tests that exist are the proof. Adapt them to a new name or import, never what
+  they expect. No regression test is due: put the label `no-regression-test` on the PR instead of
+  running `scripts/check-regression-test.sh`.
+- **Changeset:** `patch` for each package whose shipped code changed. None when only tests or docs
+  did.
+- **Commit and PR:** the type is `refactor`, `style`, `docs`, `test` or `chore`. The Background
+  names the rule, and why nothing behaves differently.
+
+When a command can make the whole change, normally `pnpm lint:fix` after an edit of the lint rule,
+let it, and change nothing of its output by hand. The Background names that edit and the command:
+the reviewer repeats both and compares.
+
+Stop as in step 4 when it needs a decision, would change behaviour, or is about auth or security.
+Never set or remove the label `debt` yourself: what counts as debt is not for you to say.
 
 # Finish
 End with a short summary: issue picked and why, root cause, PR link, and anything
