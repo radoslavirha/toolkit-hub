@@ -20,7 +20,7 @@
     {
       "name": "auth",
       "description": "Agent guidance for @radoslavirha/auth - naming callers, verifying tokens",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "source": "./packages/auth"
     },
     {
@@ -50,13 +50,13 @@
     {
       "name": "health",
       "description": "Agent guidance for @radoslavirha/health - health checks and readiness",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./packages/health"
     },
     {
       "name": "http-provider",
       "description": "Agent guidance for @radoslavirha/http-provider - configured HTTP clients",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "source": "./packages/http-provider"
     },
     {
@@ -74,31 +74,31 @@
     {
       "name": "nginx-runtime",
       "description": "Agent guidance for @radoslavirha/nginx-runtime - nginx files in the image of a browser app",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./packages/nginx-runtime"
     },
     {
       "name": "otel",
       "description": "Agent guidance for @radoslavirha/otel - spans, job metrics and start-up",
-      "version": "0.8.0",
+      "version": "0.8.1",
       "source": "./packages/otel"
     },
     {
       "name": "react-auth",
       "description": "Agent guidance for @radoslavirha/react-auth - login, session and callback route of a React app",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "./react/auth"
     },
     {
       "name": "react-runtime",
       "description": "Agent guidance for @radoslavirha/react-runtime - runtime config and API status of a React app",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "./react/runtime"
     },
     {
       "name": "react-ui-kit",
       "description": "Agent guidance for @radoslavirha/react-ui-kit - page frame, theme and messages on top of Mantine",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "source": "./react/ui-kit"
     },
     {
@@ -110,19 +110,19 @@
     {
       "name": "resilience",
       "description": "Agent guidance for @radoslavirha/resilience - timeout, retry and circuit breaker",
-      "version": "0.4.0",
+      "version": "0.4.1",
       "source": "./packages/resilience"
     },
     {
       "name": "tsed-health",
       "description": "Agent guidance for @radoslavirha/tsed-health - health endpoints, checks and shutdown",
-      "version": "0.6.0",
+      "version": "0.7.0",
       "source": "./tsed/health"
     },
     {
       "name": "tsed-http-provider",
       "description": "Agent guidance for @radoslavirha/tsed-http-provider - calling external APIs from a service",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "./tsed/http-provider"
     },
     {
@@ -134,7 +134,7 @@
     {
       "name": "tsed-request-signal",
       "description": "Agent guidance for @radoslavirha/tsed-request-signal - stopping work when the client leaves",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "source": "./tsed/request-signal"
     },
     {
@@ -152,7 +152,7 @@
     {
       "name": "tsed-auth",
       "description": "Agent guidance for @radoslavirha/tsed-auth - guarding routes, roles, the caller in a service",
-      "version": "0.7.0",
+      "version": "0.7.1",
       "source": "./tsed/auth"
     },
     {
@@ -176,13 +176,13 @@
     {
       "name": "tsed-migrations",
       "description": "Agent guidance for @radoslavirha/tsed-migrations - writing and running database migrations",
-      "version": "0.5.0",
+      "version": "0.5.1",
       "source": "./tsed/migrations"
     },
     {
       "name": "tsed-mongoose",
       "description": "Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern",
-      "version": "6.0.2",
+      "version": "6.1.0",
       "source": "./tsed/mongoose"
     },
     {

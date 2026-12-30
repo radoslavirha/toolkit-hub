@@ -1,5 +1,11 @@
 # @radoslavirha/resilience
 
+## 0.4.1
+
+### Patch Changes
+
+- [#543](https://github.com/radoslavirha/toolkit-hub/pull/543) [`6182b66`](https://github.com/radoslavirha/toolkit-hub/commit/6182b66da3f424bbbf41f149fecd116355999692) Thanks [@radoslavirha](https://github.com/radoslavirha)! - First version published from toolkit-hub, with a skill for coding agents. What the package does is unchanged.
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,5 +1,16 @@
 # @radoslavirha/tsed-mongoose
 
+## 6.1.0
+
+### Minor Changes
+
+- [#543](https://github.com/radoslavirha/toolkit-hub/pull/543) [`52b054e`](https://github.com/radoslavirha/toolkit-hub/commit/52b054e13385973c8e8859cbab8f2aa2964d44bc) Thanks [@radoslavirha](https://github.com/radoslavirha)! - `MongoHealthCheck` moves from `@radoslavirha/tsed-health/mongoose` to `@radoslavirha/tsed-mongoose/health`. `tsed-health` no longer has `mongoose` and `@tsed/mongoose` as peers and is published from toolkit-hub for the first time. `tsed-mongoose` has `@tsed/di` as a new peer, and `tsed-health` as an optional one.
+
+### Patch Changes
+
+- Updated dependencies [[`52b054e`](https://github.com/radoslavirha/toolkit-hub/commit/52b054e13385973c8e8859cbab8f2aa2964d44bc)]:
+  - @radoslavirha/tsed-health@0.7.0
+
 ## 6.0.2
 
 ### Patch Changes
