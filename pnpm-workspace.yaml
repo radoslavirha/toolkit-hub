@@ -10,25 +10,33 @@ allowBuilds:
   protobufjs: false
   ssh2: false
 
+# What a published package names as a dependency or peer is a caret range: pnpm writes the entry into
+# the package, and an exact version gives an app with a newer patch a second copy of Ts.ED or an unmet
+# peer. Tools that no package publishes stay exact.
 catalog:
-  '@pinojs/redact': 0.4.0
-  '@testcontainers/mongodb': 12.2.3
-  '@types/mdast': 4.0.4
+  '@pinojs/redact': ^0.4.0
+  '@stylistic/eslint-plugin': ^6.1.1
+  '@testcontainers/mongodb': ^12.2.3
+  '@types/mdast': ^4.0.4
   '@types/node': 26.6.12
   '@types/supertest': 7.2.1
-  '@vitest/coverage-v8': 5.1.2
-  eslint: 10.17.0
-  mdast-util-from-markdown: 2.1.0
-  mdast-util-gfm: 3.1.0
-  micromark-extension-gfm: 3.0.0
-  mongoose: 9.13.6
+  '@vitest/coverage-v8': ^5.1.2
+  config: ^5.0.1
+  eslint: ^10.17.0
+  lodash: ^4.18.1
+  mdast-util-from-markdown: ^2.1.0
+  mdast-util-gfm: ^3.1.0
+  micromark-extension-gfm: ^3.0.0
+  mongoose: ^9.13.6
+  read-pkg: ^10.1.0
   supertest: 7.3.2
-  tsdown: 0.23.12
-  tslib: 2.9.1
-  typescript: 6.0.3
-  vitest: 5.1.2
-  winston: 3.19.0
-  zod: 4.6.7
+  tsdown: ^0.23.12
+  tslib: ^2.9.1
+  typescript: ^6.0.3
+  typescript-eslint: ^8.77.0
+  vitest: ^5.1.2
+  winston: ^3.19.0
+  zod: ^4.6.7
 
 catalogs:
   express:
@@ -37,29 +45,29 @@ catalogs:
     '@types/cookie-parser': 1.4.10
     '@types/cors': 2.8.19
     '@types/http-errors': 2.0.5
-    body-parser: 2.4.0
-    compression: 1.8.2
-    cookie-parser: 1.4.7
+    body-parser: ^2.4.0
+    compression: ^1.8.2
+    cookie-parser: ^1.4.7
     cors: 2.8.6
-    http-errors: 2.0.1
+    http-errors: ^2.0.1
   tsed:
-    '@tsed/ajv': 8.53.5
-    '@tsed/core': 8.53.5
-    '@tsed/di': 8.53.5
-    '@tsed/exceptions': 8.53.5
-    '@tsed/json-mapper': 8.53.5
-    '@tsed/logger': 8.0.7
-    '@tsed/logger-connect': 8.0.7
-    '@tsed/mongoose': 8.53.5
-    '@tsed/openspec': 8.53.5
-    '@tsed/platform-exceptions': 8.53.5
-    '@tsed/platform-express': 8.53.5
-    '@tsed/platform-http': 8.53.5
-    '@tsed/platform-log-request': 8.53.5
-    '@tsed/platform-params': 8.53.5
-    '@tsed/platform-views': 8.53.5
-    '@tsed/schema': 8.53.5
-    '@tsed/swagger': 8.53.5
+    '@tsed/ajv': ^8.53.5
+    '@tsed/core': ^8.53.5
+    '@tsed/di': ^8.53.5
+    '@tsed/exceptions': ^8.53.5
+    '@tsed/json-mapper': ^8.53.5
+    '@tsed/logger': ^8.0.7
+    '@tsed/logger-connect': ^8.0.7
+    '@tsed/mongoose': ^8.53.5
+    '@tsed/openspec': ^8.53.5
+    '@tsed/platform-exceptions': ^8.53.5
+    '@tsed/platform-express': ^8.53.5
+    '@tsed/platform-http': ^8.53.5
+    '@tsed/platform-log-request': ^8.53.5
+    '@tsed/platform-params': ^8.53.5
+    '@tsed/platform-views': ^8.53.5
+    '@tsed/schema': ^8.53.5
+    '@tsed/swagger': ^8.53.5
     '@tsed/testcontainers-mongo': 8.53.5
-    ajv: 8.20.0
-    ajv-formats: 3.0.1
+    ajv: ^8.20.0
+    ajv-formats: ^3.0.1

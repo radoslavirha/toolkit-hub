@@ -42,9 +42,9 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/logger": "workspace:*",
-        "@radoslavirha/redaction": "workspace:*",
-        "@radoslavirha/utils": "workspace:*",
+        "@radoslavirha/logger": "workspace:^",
+        "@radoslavirha/redaction": "workspace:^",
+        "@radoslavirha/utils": "workspace:^",
         "zod": "catalog:"
     },
     "devDependencies": {

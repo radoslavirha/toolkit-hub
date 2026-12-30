@@ -39,8 +39,8 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/tsed-configuration": "workspace:*",
-        "@radoslavirha/utils": "workspace:*",
+        "@radoslavirha/tsed-configuration": "workspace:^",
+        "@radoslavirha/utils": "workspace:^",
         "@tsed/logger": "catalog:tsed",
         "@tsed/logger-connect": "catalog:tsed",
         "body-parser": "catalog:express",
@@ -81,7 +81,7 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@radoslavirha/tsed-logger": "workspace:*",
+        "@radoslavirha/tsed-logger": "workspace:^",
         "@tsed/ajv": "catalog:tsed",
         "@tsed/core": "catalog:tsed",
         "@tsed/di": "catalog:tsed",

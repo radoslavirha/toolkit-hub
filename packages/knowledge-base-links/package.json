@@ -43,7 +43,7 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/utils": "workspace:*",
+        "@radoslavirha/utils": "workspace:^",
         "@types/mdast": "catalog:",
         "mdast-util-from-markdown": "catalog:",
         "mdast-util-gfm": "catalog:",

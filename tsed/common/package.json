@@ -39,7 +39,7 @@
         "test": "vitest run"
     },
     "dependencies": {
-        "@radoslavirha/utils": "workspace:*",
+        "@radoslavirha/utils": "workspace:^",
         "ajv": "catalog:tsed",
         "ajv-formats": "catalog:tsed"
     },

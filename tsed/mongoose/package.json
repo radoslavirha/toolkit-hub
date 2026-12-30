@@ -40,7 +40,7 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/utils": "workspace:*"
+        "@radoslavirha/utils": "workspace:^"
     },
     "devDependencies": {
         "@radoslavirha/config-eslint": "workspace:*",
@@ -66,7 +66,7 @@
         "zod": "catalog:"
     },
     "peerDependencies": {
-        "@radoslavirha/tsed-common": "workspace:*",
+        "@radoslavirha/tsed-common": "workspace:^",
         "@tsed/core": "catalog:tsed",
         "@tsed/mongoose": "catalog:tsed",
         "@tsed/schema": "catalog:tsed",
