@@ -1,5 +1,6 @@
 import { describe, expect, it, vi, beforeEach, afterEach } from 'vitest';
 import { z } from 'zod';
+import { ObjectUtils } from '@radoslavirha/utils';
 import { ConfigJsonProvider } from './ConfigJsonProvider.js';
 import { BaseConfig } from './models/BaseConfig.js';
 
@@ -41,5 +42,14 @@ describe('ConfigJsonProvider', () => {
             expect((error as Error).message).toMatch('Invalid configuration!');
             expect(consoleErrorSpy).not.toHaveBeenCalledWith('Configuration validation failed:');
         }
+    });
+
+    it('should hand the schema a plain object, so that a root preprocess can guard on it', () => {
+        const schema = z.preprocess(
+            (value) => ObjectUtils.isPlainObject(value) ? Object.assign({ filled: 'by preprocess' }, value) : value,
+            ConfigModel.extend({ filled: z.string() })
+        );
+
+        expect(new ConfigJsonProvider(schema).config.filled).toBe('by preprocess');
     });
 });
