@@ -9,8 +9,7 @@ export default defineConfig(mergeConfig(defaultConfig, {
                 'src/models/**'
             ],
             thresholds: {
-                // There is some problem with v8 coverage
-                branches: 66.66
+                branches: 91
             }
         }
     }

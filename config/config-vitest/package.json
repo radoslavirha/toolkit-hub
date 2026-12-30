@@ -46,7 +46,9 @@
         "build": "tsc --noEmit && tsdown",
         "cleanup:modules": "rm -rf node_modules",
         "lint": "eslint .",
-        "lint:fix": "eslint --fix ."
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
     },
     "devDependencies": {
         "@radoslavirha/config-eslint": "workspace:*",
