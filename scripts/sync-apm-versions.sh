@@ -16,7 +16,7 @@ if [[ "${1:-}" == "--check" ]]; then
 fi
 
 status=0
-for manifest in packages/*/apm.yml config/*/apm.yml tsed/*/apm.yml; do
+for manifest in packages/*/apm.yml config/*/apm.yml react/*/apm.yml tsed/*/apm.yml; do
     [[ -e "$manifest" ]] || continue
 
     dir=$(dirname "$manifest")

@@ -18,6 +18,7 @@ on:
       - "README.md"
       - "AGENTS.md"
       - "packages/*/README.md"
+      - "react/*/README.md"
       - "tsed/*/README.md"
       - "config/*/README.md"
   issues:

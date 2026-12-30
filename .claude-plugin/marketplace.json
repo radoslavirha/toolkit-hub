@@ -72,10 +72,34 @@
       "source": "./packages/logger"
     },
     {
+      "name": "nginx-runtime",
+      "description": "Agent guidance for @radoslavirha/nginx-runtime - nginx files in the image of a browser app",
+      "version": "0.3.0",
+      "source": "./packages/nginx-runtime"
+    },
+    {
       "name": "otel",
       "description": "Agent guidance for @radoslavirha/otel - spans, job metrics and start-up",
       "version": "0.8.0",
       "source": "./packages/otel"
+    },
+    {
+      "name": "react-auth",
+      "description": "Agent guidance for @radoslavirha/react-auth - login, session and callback route of a React app",
+      "version": "0.5.0",
+      "source": "./react/auth"
+    },
+    {
+      "name": "react-runtime",
+      "description": "Agent guidance for @radoslavirha/react-runtime - runtime config and API status of a React app",
+      "version": "0.5.0",
+      "source": "./react/runtime"
+    },
+    {
+      "name": "react-ui-kit",
+      "description": "Agent guidance for @radoslavirha/react-ui-kit - page frame, theme and messages on top of Mantine",
+      "version": "1.3.0",
+      "source": "./react/ui-kit"
     },
     {
       "name": "redaction",

@@ -1,0 +1,46 @@
+{
+    "name": "@radoslavirha/nginx-runtime",
+    "version": "0.3.0",
+    "description": "Shared nginx files for the images of browser apps: probe endpoint, security headers, entrypoint hooks",
+    "keywords": [
+        "nginx",
+        "docker",
+        "spa",
+        "security-headers"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "files": [
+        "conf.d",
+        "docker-entrypoint.d",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "true",
+        "cleanup": "true",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "true",
+        "test": "./test/run.sh"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com",
+        "executableFiles": [
+            "./docker-entrypoint.d/05-validate-runtime-config.sh",
+            "./docker-entrypoint.d/10-normalize-base-path.envsh"
+        ]
+    },
+    "README": "README.md"
+}

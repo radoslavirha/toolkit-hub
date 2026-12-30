@@ -6,8 +6,8 @@ tags: [agent-guidance, tsed]
 
 # Working on toolkit-hub
 
-pnpm monorepo of published npm packages: `config/*` (shared tool configuration), `packages/*` (no framework) and `tsed/*`
-(extensions of Ts.ED). The [root README](README.md) says what each package is for.
+pnpm monorepo of published npm packages: `config/*` (shared tool configuration), `packages/*` (no framework), `tsed/*`
+(extensions of Ts.ED) and `react/*` (React, published as TypeScript source). The [root README](README.md) says what each package is for.
 
 ## Checks
 
@@ -16,7 +16,7 @@ pnpm monorepo of published npm packages: `config/*` (shared tool configuration),
 | Install | `pnpm install` |
 | Types and build | `pnpm build` (type-checks each package first, there is no separate script) |
 | Lint | `pnpm lint` (also runs before every commit) |
-| All tests | `pnpm test` (`tsed-mongoose` needs Docker) |
+| All tests | `pnpm test` (some packages need Docker) |
 | One test file | `pnpm --filter @radoslavirha/utils exec vitest run src/GeoUtils.spec.ts --coverage.enabled=false` |
 | Docs and skills | `pnpm check:doc-snippets` (after a build), `pnpm check:doc-links`, `pnpm check:agent-docs` |
 | Before a pull request | `pnpm verify`: lint, build, the APM version check, the docs checks and all tests |

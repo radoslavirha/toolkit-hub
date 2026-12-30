@@ -15,7 +15,7 @@ const NAME_MAX = 64;
 const DESCRIPTION_MAX = 1024;
 const SKILL_BODY_MAX_LINES = 500;
 
-const ROOTS = ['packages', 'config', 'tsed'];
+const ROOTS = ['packages', 'config', 'react', 'tsed'];
 
 const skills = [];
 const collectSkills = (dir) => {

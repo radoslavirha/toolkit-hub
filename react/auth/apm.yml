@@ -1,0 +1,6 @@
+name: react-auth
+version: 0.5.0
+description: Agent guidance for @radoslavirha/react-auth - login, session and callback route of a React app
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill

@@ -13,7 +13,7 @@ const addIfExists = (p) => existsSync(p) && docs.push(p);
 
 addIfExists('README.md');
 addIfExists('AGENTS.md');
-for (const root of ['packages', 'config', 'tsed']) {
+for (const root of ['packages', 'config', 'react', 'tsed']) {
     if (!existsSync(root)) continue;
     for (const name of readdirSync(root)) addIfExists(join(root, name, 'README.md'));
 }
@@ -22,7 +22,7 @@ const collectSkills = (dir) => {
     for (const name of readdirSync(dir)) addIfExists(join(dir, name, 'SKILL.md'));
 };
 collectSkills('.apm/skills');
-for (const root of ['packages', 'config', 'tsed', 'apm-plugins']) {
+for (const root of ['packages', 'config', 'react', 'tsed', 'apm-plugins']) {
     if (!existsSync(root)) continue;
     for (const name of readdirSync(root)) collectSkills(join(root, name, '.apm', 'skills'));
 }

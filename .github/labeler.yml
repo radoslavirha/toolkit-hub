@@ -44,10 +44,30 @@
   - any-glob-to-any-file:
     - 'packages/logger/**'
 
+'@radoslavirha/nginx-runtime':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/nginx-runtime/**'
+
 '@radoslavirha/otel':
 - changed-files:
   - any-glob-to-any-file:
     - 'packages/otel/**'
+
+'@radoslavirha/react-auth':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'react/auth/**'
+
+'@radoslavirha/react-runtime':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'react/runtime/**'
+
+'@radoslavirha/react-ui-kit':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'react/ui-kit/**'
 
 '@radoslavirha/redaction':
 - changed-files:

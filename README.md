@@ -1,13 +1,13 @@
 ---
 type: repository
-description: Monorepo of TypeScript utilities, shared build and test configuration, and Ts.ED framework extensions for building microservices.
-tags: [tsed, typescript, build-tooling, testing, observability, config, validation, openapi, mongodb, redaction, agent-guidance]
+description: Monorepo of TypeScript utilities, shared build and test configuration, Ts.ED extensions for building microservices, and packages for React apps.
+tags: [tsed, react, typescript, build-tooling, testing, observability, config, validation, openapi, mongodb, redaction, agent-guidance]
 ---
 
 # Toolkit HUB
 
 Packages for TypeScript services and libraries: shared configuration for ESLint, TypeScript, builds and tests,
-utilities without a framework, and extensions of [Ts.ED](https://tsed.dev). They are published to GitHub Packages
+utilities without a framework, extensions of [Ts.ED](https://tsed.dev), and the shared parts of React apps. They are published to GitHub Packages
 under the `@radoslavirha` scope.
 
 ## Packages
@@ -23,11 +23,15 @@ under the `@radoslavirha` scope.
 | [http-provider](packages/http-provider/README.md) | HTTP clients from configuration, with credentials, retry and circuit breaker |
 | [knowledge-base-links](packages/knowledge-base-links/README.md) | reading and resolving links between Markdown documents |
 | [logger](packages/logger/README.md) | structured JSON logs in any Node.js package |
+| [nginx-runtime](packages/nginx-runtime/README.md) | nginx files for the image of a browser app: probe, headers, start checks |
 | [otel](packages/otel/README.md) | starting OpenTelemetry, spans and metrics for work no instrumentation sees |
 | [redaction](packages/redaction/README.md) | removing sensitive fields from data before it is logged |
 | [resilience](packages/resilience/README.md) | timeout, retry and circuit breaker around any call |
 | [types](packages/types/README.md) | TypeScript utility types |
 | [utils](packages/utils/README.md) | guards, model building, mapping, numbers and distances |
+| [react-auth](react/auth/README.md) | login with OIDC in a React app |
+| [react-runtime](react/runtime/README.md) | loading `config.json` and knowing whether the API answers |
+| [react-ui-kit](react/ui-kit/README.md) | page frame and theme on top of Mantine |
 | [tsed-auth](tsed/auth/README.md) | authentication and roles for the routes of an API |
 | [tsed-common](tsed/common/README.md) | base model, schema decorators, serialization and validation |
 | [tsed-configuration](tsed/configuration/README.md) | validated configuration from files and environment variables |

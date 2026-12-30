@@ -1,0 +1,77 @@
+{
+    "name": "@radoslavirha/react-auth",
+    "version": "0.5.0",
+    "description": "OIDC authorization-code + PKCE login for browser apps in React",
+    "keywords": [
+        "react",
+        "oidc",
+        "pkce",
+        "authentication"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        }
+    },
+    "files": [
+        "src",
+        "!src/**/*.spec.*",
+        "!src/test-setup.ts",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit",
+        "cleanup": "rm -rf coverage",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "eslint .",
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@radoslavirha/react-runtime": "workspace:^",
+        "oidc-client-ts": "catalog:react",
+        "zod": "catalog:"
+    },
+    "peerDependencies": {
+        "react": "catalog:react"
+    },
+    "devDependencies": {
+        "@radoslavirha/config-eslint": "workspace:*",
+        "@radoslavirha/config-typescript": "workspace:*",
+        "@radoslavirha/config-vitest": "workspace:*",
+        "@testing-library/jest-dom": "catalog:react",
+        "@testing-library/react": "catalog:react",
+        "@testing-library/user-event": "catalog:react",
+        "@types/react": "catalog:react",
+        "@vitejs/plugin-react": "catalog:react",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "jsdom": "catalog:react",
+        "react": "catalog:react",
+        "react-dom": "catalog:react",
+        "typescript": "catalog:",
+        "typescript-eslint": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}

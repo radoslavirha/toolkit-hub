@@ -25,7 +25,7 @@ import { join, sep } from 'node:path';
 import { listedExports } from './listed-exports.mjs';
 
 const verbose = process.argv.includes('--verbose');
-const roots = ['packages', 'config', 'tsed'];
+const roots = ['packages', 'config', 'react', 'tsed'];
 const TMP = '.doccheck';
 const EXPORTS_FILE = 'listed_exports.ts';
 
