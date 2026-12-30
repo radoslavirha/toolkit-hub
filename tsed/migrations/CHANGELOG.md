@@ -1,5 +1,11 @@
 # @radoslavirha/tsed-migrations
 
+## 0.5.1
+
+### Patch Changes
+
+- [#543](https://github.com/radoslavirha/toolkit-hub/pull/543) [`52b054e`](https://github.com/radoslavirha/toolkit-hub/commit/52b054e13385973c8e8859cbab8f2aa2964d44bc) Thanks [@radoslavirha](https://github.com/radoslavirha)! - First version published from toolkit-hub, with a skill for coding agents. What the package does is unchanged.
+
 ## 0.5.0
 
 ### Minor Changes

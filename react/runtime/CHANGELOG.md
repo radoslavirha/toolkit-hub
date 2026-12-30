@@ -1,5 +1,11 @@
 # @radoslavirha/ui-runtime
 
+## 0.5.1
+
+### Patch Changes
+
+- [#543](https://github.com/radoslavirha/toolkit-hub/pull/543) [`5147220`](https://github.com/radoslavirha/toolkit-hub/commit/514722011ee2507154abd0a6f1521459f9fac6e4) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The package has a new name: `@radoslavirha/ui-runtime` is now `@radoslavirha/react-runtime`. First version published from toolkit-hub, with a skill for coding agents. What the package does is unchanged.
+
 ## 0.5.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/nginx-runtime",
-    "version": "0.3.0",
+    "version": "0.3.1",
     "description": "Shared nginx files for the images of browser apps: probe endpoint, security headers, entrypoint hooks",
     "keywords": [
         "nginx",

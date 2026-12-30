@@ -1,5 +1,5 @@
 name: tsed-migrations
-version: 0.5.0
+version: 0.5.1
 description: Agent guidance for @radoslavirha/tsed-migrations - writing and running database migrations
 license: MIT
 repository: https://github.com/radoslavirha/toolkit-hub

@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/tsed-http-provider",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "description": "Ts.ED wiring for @radoslavirha/http-provider: config-driven external API clients with request/response logging",
     "keywords": [
         "tsed",

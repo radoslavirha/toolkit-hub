@@ -1,5 +1,5 @@
 name: auth
-version: 0.7.0
+version: 0.7.1
 description: Agent guidance for @radoslavirha/auth - naming callers, verifying tokens
 license: MIT
 repository: https://github.com/radoslavirha/toolkit-hub

@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/react-ui-kit",
-    "version": "1.3.0",
+    "version": "1.3.1",
     "description": "Look of browser apps in React on top of Mantine: theme, page shell and status messages",
     "keywords": [
         "react",

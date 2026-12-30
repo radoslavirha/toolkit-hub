@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-http-provider
 
+## 0.5.1
+
+### Patch Changes
+
+- [#543](https://github.com/radoslavirha/toolkit-hub/pull/543) [`52b054e`](https://github.com/radoslavirha/toolkit-hub/commit/52b054e13385973c8e8859cbab8f2aa2964d44bc) Thanks [@radoslavirha](https://github.com/radoslavirha)! - First version published from toolkit-hub, with a skill for coding agents. What the package does is unchanged.
+- Updated dependencies [[`6182b66`](https://github.com/radoslavirha/toolkit-hub/commit/6182b66da3f424bbbf41f149fecd116355999692)]:
+  - @radoslavirha/http-provider@0.8.1
+  - @radoslavirha/resilience@0.4.1
+
 ## 0.5.0
 
 ### Minor Changes

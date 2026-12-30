@@ -1,5 +1,5 @@
 name: tsed-request-signal
-version: 0.3.0
+version: 0.3.1
 description: Agent guidance for @radoslavirha/tsed-request-signal - stopping work when the client leaves
 license: MIT
 repository: https://github.com/radoslavirha/toolkit-hub

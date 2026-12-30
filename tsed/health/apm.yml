@@ -1,5 +1,5 @@
 name: tsed-health
-version: 0.6.0
+version: 0.7.0
 description: Agent guidance for @radoslavirha/tsed-health - health endpoints, checks and shutdown
 license: MIT
 repository: https://github.com/radoslavirha/toolkit-hub

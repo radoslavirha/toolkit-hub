@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/react-auth",
-    "version": "0.5.0",
+    "version": "0.5.1",
     "description": "OIDC authorization-code + PKCE login for browser apps in React",
     "keywords": [
         "react",
