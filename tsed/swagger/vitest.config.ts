@@ -13,7 +13,7 @@ export default defineConfig(mergeConfig(defaultConfig, {
                 'src/test/**'
             ],
             thresholds: {
-                branches: 78.57
+                branches: 92
             }
         }
     }

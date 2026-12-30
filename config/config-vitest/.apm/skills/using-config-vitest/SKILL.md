@@ -23,6 +23,11 @@ hand-written object detaches the package from every future change to the base.
 the default choice for a package; `Coverage100` is reasonable for small pure-function
 packages.
 
+**Decorators are no reason for a lower branch threshold.** The base leaves the metadata that the
+compiler writes for them (`typeof Token === "undefined" ? Object : Token`) out of the report, through
+`coverage.ignoreNode`. Every other branch is still reported: cover it. Do not set an `ignoreNode` in
+a package, because it replaces the one of the base.
+
 ## Package-specific overrides
 
 Add them in the merge object, not the base:

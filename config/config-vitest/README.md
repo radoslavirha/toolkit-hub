@@ -41,6 +41,11 @@ export default defineConfig(mergeConfig(defaultConfig, {
 of your package, so tests compile like the build. For Ts.ED extend
 [`tsconfig.tsed.json`](../config-typescript/README.md).
 
+**Coverage of decorated code:** for the type of a decorated member the compiler writes
+`typeof Token === "undefined" ? Object : Token`, and no test can take `Object`. The configuration leaves
+exactly this expression out of the report, through Vitest's `coverage.ignoreNode`. Every other branch is
+still reported. An `ignoreNode` of your own replaces the one from here.
+
 ## MongoDB global setup
 
 `@radoslavirha/config-vitest/mongo-setup` starts one MongoDB container through

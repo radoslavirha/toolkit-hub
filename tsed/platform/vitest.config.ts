@@ -11,12 +11,8 @@ export default defineConfig(mergeConfig(defaultConfig, {
             exclude: [
                 'src/test/**'
             ],
-            // Branches: each `@Inject(Token)` property compiles to the metadata ternary
-            // `typeof Token === "undefined" ? Object : Token`, whose fallback never runs.
             thresholds: {
-                statements: 94.73,
-                lines: 94.73,
-                branches: 84.73
+                branches: 90
             }
         }
     }
