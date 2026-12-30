@@ -77,9 +77,21 @@ marketplace:
       description: Agent guidance for @radoslavirha/resilience - timeout, retry and circuit breaker
       source: ./packages/resilience
 
+    - name: tsed-health
+      description: Agent guidance for @radoslavirha/tsed-health - health endpoints, checks and shutdown
+      source: ./tsed/health
+
+    - name: tsed-http-provider
+      description: Agent guidance for @radoslavirha/tsed-http-provider - calling external APIs from a service
+      source: ./tsed/http-provider
+
     - name: tsed-logger
       description: Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes
       source: ./tsed/logger
+
+    - name: tsed-request-signal
+      description: Agent guidance for @radoslavirha/tsed-request-signal - stopping work when the client leaves
+      source: ./tsed/request-signal
 
     - name: tsed-swagger
       description: Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI
@@ -88,6 +100,10 @@ marketplace:
     - name: types
       description: Agent guidance for @radoslavirha/types - shared type helpers
       source: ./packages/types
+
+    - name: tsed-auth
+      description: Agent guidance for @radoslavirha/tsed-auth - guarding routes, roles, the caller in a service
+      source: ./tsed/auth
 
     - name: tsed-common
       description: Agent guidance for @radoslavirha/tsed-common - models, serialization, validation
@@ -100,6 +116,10 @@ marketplace:
     - name: tsed-platform
       description: Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers
       source: ./tsed/platform
+
+    - name: tsed-migrations
+      description: Agent guidance for @radoslavirha/tsed-migrations - writing and running database migrations
+      source: ./tsed/migrations
 
     - name: tsed-mongoose
       description: Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern

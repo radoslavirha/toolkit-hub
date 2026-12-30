@@ -1,8 +1,8 @@
 ---
 type: component
 component: '@radoslavirha/tsed-mongoose'
-description: Clean-architecture MongoDB integration for Ts.ED, with Mongoose repositories and mappers that keep database documents apart from API models.
-tags: [tsed, mongodb]
+description: Clean-architecture MongoDB integration for Ts.ED, with Mongoose repositories and mappers that keep database documents apart from API models, and a health check for the connection.
+tags: [tsed, mongodb, health]
 ---
 
 # @radoslavirha/tsed-mongoose
@@ -14,7 +14,7 @@ two, and a repository owns the queries. For another database use another package
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-mongoose @radoslavirha/tsed-common @radoslavirha/utils \
-    @tsed/core @tsed/mongoose @tsed/schema mongoose zod
+    @tsed/core @tsed/di @tsed/mongoose @tsed/schema mongoose zod
 ```
 
 The [root README](../../README.md#installation) has the registry set-up.
@@ -229,6 +229,23 @@ export const AppConfigSchema = BaseConfig.extend({ mongodb: MongoConfigSchema })
 
 `enabled` is required, and `url` too when it is `true`. The schema does not connect: pass the values to the `mongoose`
 setting of Ts.ED.
+
+## Health check
+
+`MongoHealthCheck` reports the connection to the endpoints of [@radoslavirha/tsed-health](../health/README.md). Exporting
+it from the file that registers the checks of the app is enough:
+
+```ts
+// src/health/index.ts
+export { MongoHealthCheck } from '@radoslavirha/tsed-mongoose/health';
+```
+
+- **An entry of its own,** because `@radoslavirha/tsed-health` is an optional peer: install it for this check. The main
+  entry does not load it.
+- **It is critical,** so a lost connection takes the pod out of service until the driver is connected again. Nothing
+  restarts.
+- **It reads the state of the connection and sends no `ping`,** which would be a round trip for every probe.
+- **An app without a configured connection passes,** with the detail `disabled`.
 
 ## Transactions
 

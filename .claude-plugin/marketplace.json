@@ -90,10 +90,28 @@
       "source": "./packages/resilience"
     },
     {
+      "name": "tsed-health",
+      "description": "Agent guidance for @radoslavirha/tsed-health - health endpoints, checks and shutdown",
+      "version": "0.6.0",
+      "source": "./tsed/health"
+    },
+    {
+      "name": "tsed-http-provider",
+      "description": "Agent guidance for @radoslavirha/tsed-http-provider - calling external APIs from a service",
+      "version": "0.5.0",
+      "source": "./tsed/http-provider"
+    },
+    {
       "name": "tsed-logger",
       "description": "Agent guidance for @radoslavirha/tsed-logger - DI logger and scopes",
       "version": "0.8.7",
       "source": "./tsed/logger"
+    },
+    {
+      "name": "tsed-request-signal",
+      "description": "Agent guidance for @radoslavirha/tsed-request-signal - stopping work when the client leaves",
+      "version": "0.3.0",
+      "source": "./tsed/request-signal"
     },
     {
       "name": "tsed-swagger",
@@ -106,6 +124,12 @@
       "description": "Agent guidance for @radoslavirha/types - shared type helpers",
       "version": "0.4.12",
       "source": "./packages/types"
+    },
+    {
+      "name": "tsed-auth",
+      "description": "Agent guidance for @radoslavirha/tsed-auth - guarding routes, roles, the caller in a service",
+      "version": "0.7.0",
+      "source": "./tsed/auth"
     },
     {
       "name": "tsed-common",
@@ -124,6 +148,12 @@
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
       "version": "8.0.4",
       "source": "./tsed/platform"
+    },
+    {
+      "name": "tsed-migrations",
+      "description": "Agent guidance for @radoslavirha/tsed-migrations - writing and running database migrations",
+      "version": "0.5.0",
+      "source": "./tsed/migrations"
     },
     {
       "name": "tsed-mongoose",

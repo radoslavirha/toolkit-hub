@@ -69,6 +69,11 @@
   - any-glob-to-any-file:
     - 'packages/utils/**'
 
+'@radoslavirha/tsed-auth':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'tsed/auth/**'
+
 '@radoslavirha/tsed-common':
 - changed-files:
   - any-glob-to-any-file:
@@ -79,10 +84,25 @@
   - any-glob-to-any-file:
     - 'tsed/configuration/**'
 
+'@radoslavirha/tsed-health':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'tsed/health/**'
+
+'@radoslavirha/tsed-http-provider':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'tsed/http-provider/**'
+
 '@radoslavirha/tsed-logger':
 - changed-files:
   - any-glob-to-any-file:
     - 'tsed/logger/**'
+
+'@radoslavirha/tsed-migrations':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'tsed/migrations/**'
 
 '@radoslavirha/tsed-mongoose':
 - changed-files:
@@ -93,6 +113,11 @@
 - changed-files:
   - any-glob-to-any-file:
     - 'tsed/platform/**'
+
+'@radoslavirha/tsed-request-signal':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'tsed/request-signal/**'
 
 '@radoslavirha/tsed-swagger':
 - changed-files:

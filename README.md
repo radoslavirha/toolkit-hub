@@ -28,11 +28,16 @@ under the `@radoslavirha` scope.
 | [resilience](packages/resilience/README.md) | timeout, retry and circuit breaker around any call |
 | [types](packages/types/README.md) | TypeScript utility types |
 | [utils](packages/utils/README.md) | guards, model building, mapping, numbers and distances |
+| [tsed-auth](tsed/auth/README.md) | authentication and roles for the routes of an API |
 | [tsed-common](tsed/common/README.md) | base model, schema decorators, serialization and validation |
 | [tsed-configuration](tsed/configuration/README.md) | validated configuration from files and environment variables |
+| [tsed-health](tsed/health/README.md) | health endpoints for probes, graceful shutdown and a crash handler |
+| [tsed-http-provider](tsed/http-provider/README.md) | calling external APIs with injected, logged HTTP clients |
 | [tsed-logger](tsed/logger/README.md) | the logger as an injectable, with request logs |
+| [tsed-migrations](tsed/migrations/README.md) | forward-only migrations for MongoDB and PostgreSQL |
 | [tsed-mongoose](tsed/mongoose/README.md) | MongoDB with documents kept apart from API models |
 | [tsed-platform](tsed/platform/README.md) | server bootstrap, middleware and strict request validation |
+| [tsed-request-signal](tsed/request-signal/README.md) | an `AbortSignal` that aborts when the client disconnects |
 | [tsed-swagger](tsed/swagger/README.md) | Swagger UI with one OpenAPI document for each API version |
 
 ## Installation

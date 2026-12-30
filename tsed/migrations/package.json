@@ -1,0 +1,130 @@
+{
+    "name": "@radoslavirha/tsed-migrations",
+    "version": "0.5.0",
+    "description": "Forward-only database migrations for Ts.ED apps: one up/pending/verify contract, reconcilers that apply in the Job and check at boot, a MongoDB engine on umzug with a lease lock and an order check, a PostgreSQL engine on node-pg-migrate, and a boot step that applies or verifies",
+    "keywords": [
+        "tsed",
+        "migrations",
+        "mongodb",
+        "postgresql"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.mts",
+                "import": "./dist/esm/index.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.cts",
+                "require": "./dist/cjs/index.cjs"
+            }
+        },
+        "./mongodb": {
+            "import": {
+                "types": "./dist/esm/mongodb.d.mts",
+                "import": "./dist/esm/mongodb.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/mongodb.d.cts",
+                "require": "./dist/cjs/mongodb.cjs"
+            }
+        },
+        "./postgres": {
+            "import": {
+                "types": "./dist/esm/postgres.d.mts",
+                "import": "./dist/esm/postgres.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/postgres.d.cts",
+                "require": "./dist/cjs/postgres.cjs"
+            }
+        }
+    },
+    "main": "./dist/cjs/index.cjs",
+    "module": "./dist/esm/index.mjs",
+    "types": "./dist/esm/index.d.mts",
+    "files": [
+        "dist",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit && tsdown",
+        "cleanup": "rm -rf coverage dist",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "eslint --max-warnings 0 .",
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@radoslavirha/utils": "workspace:^",
+        "zod": "catalog:"
+    },
+    "peerDependencies": {
+        "@radoslavirha/tsed-logger": "workspace:^",
+        "@tsed/di": "catalog:tsed",
+        "mongoose": "catalog:",
+        "node-pg-migrate": "catalog:",
+        "pg": "catalog:",
+        "umzug": "catalog:"
+    },
+    "peerDependenciesMeta": {
+        "mongoose": {
+            "optional": true
+        },
+        "node-pg-migrate": {
+            "optional": true
+        },
+        "pg": {
+            "optional": true
+        },
+        "umzug": {
+            "optional": true
+        }
+    },
+    "devDependencies": {
+        "@radoslavirha/config-eslint": "workspace:*",
+        "@radoslavirha/config-tsdown": "workspace:*",
+        "@radoslavirha/config-typescript": "workspace:*",
+        "@radoslavirha/config-vitest": "workspace:*",
+        "@radoslavirha/tsed-logger": "workspace:*",
+        "@testcontainers/mongodb": "catalog:",
+        "@testcontainers/postgresql": "catalog:",
+        "@tsed/core": "catalog:tsed",
+        "@tsed/di": "catalog:tsed",
+        "@tsed/platform-http": "catalog:tsed",
+        "@tsed/testcontainers-mongo": "catalog:tsed",
+        "@types/node": "catalog:",
+        "@types/pg": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "mongoose": "catalog:",
+        "node-pg-migrate": "catalog:",
+        "pg": "catalog:",
+        "tsdown": "catalog:",
+        "tslib": "catalog:",
+        "typescript": "catalog:",
+        "typescript-eslint": "catalog:",
+        "umzug": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}
