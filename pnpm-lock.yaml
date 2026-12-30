@@ -7,13 +7,16 @@ settings:
 catalogs:
   default:
     '@pinojs/redact':
-      specifier: 0.4.0
+      specifier: ^0.4.0
       version: 0.4.0
+    '@stylistic/eslint-plugin':
+      specifier: ^6.1.1
+      version: 6.1.1
     '@testcontainers/mongodb':
-      specifier: 12.2.3
+      specifier: ^12.2.3
       version: 12.2.3
     '@types/mdast':
-      specifier: 4.0.4
+      specifier: ^4.0.4
       version: 4.0.4
     '@types/node':
       specifier: 26.6.12
@@ -22,43 +25,55 @@ catalogs:
       specifier: 7.2.1
       version: 7.2.1
     '@vitest/coverage-v8':
-      specifier: 5.1.2
+      specifier: ^5.1.2
       version: 5.1.2
+    config:
+      specifier: ^5.0.1
+      version: 5.0.1
     eslint:
-      specifier: 10.17.0
+      specifier: ^10.17.0
       version: 10.17.0
+    lodash:
+      specifier: ^4.18.1
+      version: 4.18.1
     mdast-util-from-markdown:
-      specifier: 2.1.0
+      specifier: ^2.1.0
       version: 2.1.0
     mdast-util-gfm:
-      specifier: 3.1.0
+      specifier: ^3.1.0
       version: 3.1.0
     micromark-extension-gfm:
-      specifier: 3.0.0
+      specifier: ^3.0.0
       version: 3.0.0
     mongoose:
-      specifier: 9.13.6
+      specifier: ^9.13.6
       version: 9.13.6
+    read-pkg:
+      specifier: ^10.1.0
+      version: 10.1.0
     supertest:
       specifier: 7.3.2
       version: 7.3.2
     tsdown:
-      specifier: 0.23.12
+      specifier: ^0.23.12
       version: 0.23.12
     tslib:
-      specifier: 2.9.1
+      specifier: ^2.9.1
       version: 2.9.1
     typescript:
-      specifier: 6.0.3
+      specifier: ^6.0.3
       version: 6.0.3
+    typescript-eslint:
+      specifier: ^8.77.0
+      version: 8.77.0
     vitest:
-      specifier: 5.1.2
+      specifier: ^5.1.2
       version: 5.1.2
     winston:
-      specifier: 3.19.0
+      specifier: ^3.19.0
       version: 3.19.0
     zod:
-      specifier: 4.6.7
+      specifier: ^4.6.7
       version: 4.6.7
   express:
     '@types/body-parser':
@@ -77,80 +92,80 @@ catalogs:
       specifier: 2.0.5
       version: 2.0.5
     body-parser:
-      specifier: 2.4.0
+      specifier: ^2.4.0
       version: 2.4.0
     compression:
-      specifier: 1.8.2
+      specifier: ^1.8.2
       version: 1.8.2
     cookie-parser:
-      specifier: 1.4.7
+      specifier: ^1.4.7
       version: 1.4.7
     cors:
       specifier: 2.8.6
       version: 2.8.6
     http-errors:
-      specifier: 2.0.1
+      specifier: ^2.0.1
       version: 2.0.1
   tsed:
     '@tsed/ajv':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/core':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/di':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/exceptions':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/json-mapper':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/logger':
-      specifier: 8.0.7
+      specifier: ^8.0.7
       version: 8.0.7
     '@tsed/logger-connect':
-      specifier: 8.0.7
+      specifier: ^8.0.7
       version: 8.0.7
     '@tsed/mongoose':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/openspec':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-exceptions':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-express':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-http':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-log-request':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-params':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/platform-views':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/schema':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/swagger':
-      specifier: 8.53.5
+      specifier: ^8.53.5
       version: 8.53.5
     '@tsed/testcontainers-mongo':
       specifier: 8.53.5
       version: 8.53.5
     ajv:
-      specifier: 8.20.0
+      specifier: ^8.20.0
       version: 8.20.0
     ajv-formats:
-      specifier: 3.0.1
+      specifier: ^3.0.1
       version: 3.0.1
 
 importers:
@@ -174,10 +189,10 @@ importers:
   config/config-eslint:
     dependencies:
       '@stylistic/eslint-plugin':
-        specifier: 6.1.1
+        specifier: 'catalog:'
         version: 6.1.1(eslint@10.17.0)
       typescript-eslint:
-        specifier: 8.77.0
+        specifier: 'catalog:'
         version: 8.77.0(eslint@10.17.0)(typescript@6.0.3)
     devDependencies:
       '@vitest/coverage-v8':
@@ -256,7 +271,7 @@ importers:
   packages/knowledge-base-links:
     dependencies:
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../utils
       '@types/mdast':
         specifier: 'catalog:'
@@ -308,7 +323,7 @@ importers:
   packages/logger:
     dependencies:
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../utils
       winston:
         specifier: 'catalog:'
@@ -354,7 +369,7 @@ importers:
         specifier: 'catalog:'
         version: 0.4.0
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../utils
     devDependencies:
       '@radoslavirha/config-eslint':
@@ -415,10 +430,10 @@ importers:
   packages/utils:
     dependencies:
       '@radoslavirha/types':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../types
       lodash:
-        specifier: 4.18.1
+        specifier: 'catalog:'
         version: 4.18.1
     devDependencies:
       '@radoslavirha/config-eslint':
@@ -461,7 +476,7 @@ importers:
   tsed/common:
     dependencies:
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
       ajv:
         specifier: catalog:tsed
@@ -522,16 +537,16 @@ importers:
   tsed/configuration:
     dependencies:
       '@radoslavirha/tsed-common':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../common
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
       config:
-        specifier: 5.0.1
+        specifier: 'catalog:'
         version: 5.0.1
       read-pkg:
-        specifier: 10.1.0
+        specifier: 'catalog:'
         version: 10.1.0
     devDependencies:
       '@radoslavirha/config-eslint':
@@ -589,13 +604,13 @@ importers:
   tsed/logger:
     dependencies:
       '@radoslavirha/logger':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/logger
       '@radoslavirha/redaction':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/redaction
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
       zod:
         specifier: 'catalog:'
@@ -677,7 +692,7 @@ importers:
   tsed/mongoose:
     dependencies:
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
     devDependencies:
       '@radoslavirha/config-eslint':
@@ -747,10 +762,10 @@ importers:
   tsed/platform:
     dependencies:
       '@radoslavirha/tsed-configuration':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../configuration
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
       '@tsed/logger':
         specifier: catalog:tsed
@@ -865,10 +880,10 @@ importers:
   tsed/swagger:
     dependencies:
       '@radoslavirha/types':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/types
       '@radoslavirha/utils':
-        specifier: workspace:*
+        specifier: workspace:^
         version: link:../../packages/utils
     devDependencies:
       '@radoslavirha/config-eslint':

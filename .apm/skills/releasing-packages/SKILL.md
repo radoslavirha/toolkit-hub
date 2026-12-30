@@ -29,8 +29,15 @@ So APM versions update *inside* `changeset version`, only ever when a changeset 
   not in the npm tarball (`files` is `dist`, `package.json`, `README.md`)
 - Not: repo tooling, workflows, root-level docs, the maintainer skills in `.apm/skills/`
 
-Expect a cascade: `updateInternalDependencies: "patch"` means a `utils` patch also bumps the
-`tsed-*` packages that depend on it. That is normal dependency behaviour, not a mistake.
+## Which dependents come along
+
+The packages name each other with `workspace:^`, so a dependent is released, as a patch, only when
+the new version is outside its range. Below 1.0 a minor is outside: a minor of `utils` brings a
+patch of every package that uses it, a patch of `utils` brings none.
+
+An app that does not name `utils` itself then gets that patch with its next lock file update. When a
+fix has to reach the apps at once, name the packages they do use in the changeset as well: their
+new release asks for the fixed version.
 
 ## Writing a changeset
 
@@ -47,7 +54,8 @@ One line describing the change from a consumer's point of view.
 ```
 
 `patch` for a fix or a skill-only change, `minor` for an additive feature, `major` for a
-breaking change. Name only packages you changed; the cascade adds their dependents.
+breaking change. Name the packages you changed, and a dependent only for a fix that cannot wait (see
+above).
 
 ## Never hand-edit
 
@@ -79,7 +87,7 @@ apm marketplace check        # every marketplace entry resolves
 - [ ] Every bumped package.json has a matching apm.yml version
 - [ ] marketplace.json versions match the bumped packages
 - [ ] CHANGELOG entries describe the change for consumers, not the implementation
-- [ ] Cascade bumps are patch-level dependents of a changed package, nothing unexplained
+- [ ] A package that no changeset names is a dependent whose range the new version left, with a patch
 - [ ] CI is green, including the documentation checks
 ```
 

@@ -12,14 +12,14 @@
     "dependencyDashboardApproval": false
   },
   "lockFileMaintenance": {
-    "description": "The reason Renovate is here at all. Every open Dependabot alert in this repo sits in pnpm-lock.yaml, never in a manifest, and Dependabot cannot move a transitive dependency whose parent range already permits the fix. Lock file maintenance deletes pnpm-lock.yaml and re-resolves it, which is the only mechanism that reaches those. Do NOT automerge it: the Ts.ED packages declare their peers unbounded (`express: >=4.17.1`, `testcontainers: >=10.11.0`), so a re-resolve can carry framework majors along with the patches. Read the diff.",
+    "description": "The reason Renovate is here at all. Every open Dependabot alert in this repo sits in pnpm-lock.yaml, never in a manifest, and Dependabot cannot move a transitive dependency whose parent range already permits the fix. Lock file maintenance deletes pnpm-lock.yaml and re-resolves it, which is the only mechanism that reaches those. Do NOT automerge it: the Ts.ED packages declare their peers unbounded (`express: >=4.17.1`, `testcontainers: >=10.11.0`), so a re-resolve can carry framework majors along with the patches, and it takes every catalog range to its newest version without a tick on the dashboard. Read the diff.",
     "enabled": true,
     "schedule": ["before 6am on monday"],
     "dependencyDashboardApproval": false
   },
   "packageRules": [
     {
-      "description": "Catalog entries in pnpm-workspace.yaml are pinned exact, so every upstream patch would otherwise open a PR. Everything is listed on the Dependency Dashboard instead and opens a PR only when ticked there. This is deliberately not a blanket `enabled: false`, which would suppress the lookup itself and leave the dependencies invisible rather than merely unautomated.",
+      "description": "Every upstream patch would otherwise open a PR, also one inside the range of a catalog entry, which changes only the lock file. Everything is listed on the Dependency Dashboard instead and opens a PR only when ticked there. This is deliberately not a blanket `enabled: false`, which would suppress the lookup itself and leave the dependencies invisible rather than merely unautomated. There is no `rangeStrategy: bump` on purpose: a published package asks its consumers for the lower end of a catalog range, so that stays low until a package needs more.",
       "matchPackageNames": ["**"],
       "dependencyDashboardApproval": true
     }

@@ -40,8 +40,8 @@
         "test:watch": "vitest"
     },
     "dependencies": {
-        "@radoslavirha/types": "workspace:*",
-        "@radoslavirha/utils": "workspace:*"
+        "@radoslavirha/types": "workspace:^",
+        "@radoslavirha/utils": "workspace:^"
     },
     "devDependencies": {
         "@radoslavirha/config-eslint": "workspace:*",
@@ -71,9 +71,9 @@
         "vitest": "catalog:"
     },
     "peerDependencies": {
-        "@radoslavirha/tsed-configuration": "workspace:*",
-        "@radoslavirha/tsed-logger": "workspace:*",
-        "@radoslavirha/tsed-platform": "workspace:*",
+        "@radoslavirha/tsed-configuration": "workspace:^",
+        "@radoslavirha/tsed-logger": "workspace:^",
+        "@radoslavirha/tsed-platform": "workspace:^",
         "@tsed/di": "catalog:tsed",
         "@tsed/json-mapper": "catalog:tsed",
         "@tsed/openspec": "catalog:tsed",

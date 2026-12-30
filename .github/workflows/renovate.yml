@@ -48,7 +48,7 @@ jobs:
           RENOVATE_ONBOARDING: 'false'
           RENOVATE_REQUIRE_CONFIG: required
           # No RENOVATE_HOST_RULES here, unlike iot-miniservers: every
-          # @radoslavirha/* dependency in this repo is a workspace:* link and no
+          # @radoslavirha/* dependency in this repo is a workspace: link and no
           # catalog entry resolves from GitHub Packages, so npmjs.org covers it.
           GITHUB_COM_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
           LOG_LEVEL: ${{ inputs.logLevel || 'info' }}

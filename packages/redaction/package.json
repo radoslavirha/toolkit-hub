@@ -44,7 +44,7 @@
     },
     "dependencies": {
         "@pinojs/redact": "catalog:",
-        "@radoslavirha/utils": "workspace:*"
+        "@radoslavirha/utils": "workspace:^"
     },
     "peerDependencies": {
         "zod": "catalog:"
