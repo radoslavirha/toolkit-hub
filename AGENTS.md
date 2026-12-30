@@ -34,7 +34,7 @@ re-proposing a design.
 | Kind | Place |
 |---|---|
 | What holds for any task in this repo | this file |
-| What concerns one kind of file | a path-scoped rule in `.apm/instructions/`: `readmes`, `package-source` |
+| What concerns one kind of file | a path-scoped rule in `.apm/instructions/`: `readmes`, `package-source`, `package-relations` |
 | A recipe for one task in this repo | a skill in `.apm/skills/` |
 | How to use one package, for agents | the skill in that package's `.apm/skills/` |
 | How to combine packages into a service | the skill `building-a-tsed-service` in `apm-plugins/tsed-service/` |

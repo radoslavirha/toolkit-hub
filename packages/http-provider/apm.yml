@@ -1,0 +1,6 @@
+name: http-provider
+version: 0.8.0
+description: Agent guidance for @radoslavirha/http-provider - configured HTTP clients
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill

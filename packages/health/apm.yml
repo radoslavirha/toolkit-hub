@@ -1,0 +1,6 @@
+name: health
+version: 0.3.0
+description: Agent guidance for @radoslavirha/health - health checks and readiness
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill

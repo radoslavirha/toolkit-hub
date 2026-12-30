@@ -19,6 +19,21 @@
   - any-glob-to-any-file:
     - 'config/config-vitest/**'
 
+'@radoslavirha/auth':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/auth/**'
+
+'@radoslavirha/health':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/health/**'
+
+'@radoslavirha/http-provider':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/http-provider/**'
+
 '@radoslavirha/knowledge-base-links':
 - changed-files:
   - any-glob-to-any-file:
@@ -29,10 +44,20 @@
   - any-glob-to-any-file:
     - 'packages/logger/**'
 
+'@radoslavirha/otel':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/otel/**'
+
 '@radoslavirha/redaction':
 - changed-files:
   - any-glob-to-any-file:
     - 'packages/redaction/**'
+
+'@radoslavirha/resilience':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/resilience/**'
 
 '@radoslavirha/types':
 - changed-files:

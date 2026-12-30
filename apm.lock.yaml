@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-30T18:10:49.092553+00:00'
+generated_at: '2026-12-30T20:00:02.931156+00:00'
 apm_version: 0.28.0
 dependencies: []
 deployments:
@@ -95,6 +95,15 @@ deployments:
   content_hash: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
 - kind: project-relative
   target: claude
+  value: .claude/rules/package-relations.md
+  runtime: null
+  scope: project
+  owners:
+  - .
+  active_owner: .
+  content_hash: sha256:ed443516f7688f18821cbf1c3d695e1b3d2a966cb6a1f396de3943ab14de25c2
+- kind: project-relative
+  target: claude
   value: .claude/rules/package-source.md
   runtime: null
   scope: project
@@ -176,6 +185,7 @@ local_deployed_files:
 - .agents/skills/release-flow/SKILL.md
 - .agents/skills/tests
 - .agents/skills/tests/SKILL.md
+- .claude/rules/package-relations.md
 - .claude/rules/package-source.md
 - .claude/rules/readmes.md
 - .claude/skills/authoring-skills
@@ -190,6 +200,7 @@ local_deployed_file_hashes:
   .agents/skills/package-skill-authoring/SKILL.md: sha256:d9dc5c8b5cc5cc22d0f6afb04072d4ff2f210342eb3aeb1851dce700c01c1456
   .agents/skills/release-flow/SKILL.md: sha256:65cfa6229b162e28a87fd985f5115726a292f30783d4906d699058793853ff48
   .agents/skills/tests/SKILL.md: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
+  .claude/rules/package-relations.md: sha256:ed443516f7688f18821cbf1c3d695e1b3d2a966cb6a1f396de3943ab14de25c2
   .claude/rules/package-source.md: sha256:1b6ee3e88bca43aa2c09594a24f6894afb0b5f3ffa8075e25bab0e7d86130e20
   .claude/rules/readmes.md: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
   .claude/skills/authoring-skills/SKILL.md: sha256:db8bb9a99d0f823791ea0e825ee480240c8cba519ac1a1ed1933bfeef4e13f18

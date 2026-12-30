@@ -18,6 +18,12 @@
       "source": "./apm-plugins/adoption"
     },
     {
+      "name": "auth",
+      "description": "Agent guidance for @radoslavirha/auth - naming callers, verifying tokens",
+      "version": "0.7.0",
+      "source": "./packages/auth"
+    },
+    {
       "name": "config-eslint",
       "description": "Agent guidance for @radoslavirha/config-eslint - shared flat config",
       "version": "0.6.1",
@@ -42,6 +48,18 @@
       "source": "./config/config-vitest"
     },
     {
+      "name": "health",
+      "description": "Agent guidance for @radoslavirha/health - health checks and readiness",
+      "version": "0.3.0",
+      "source": "./packages/health"
+    },
+    {
+      "name": "http-provider",
+      "description": "Agent guidance for @radoslavirha/http-provider - configured HTTP clients",
+      "version": "0.8.0",
+      "source": "./packages/http-provider"
+    },
+    {
       "name": "knowledge-base-links",
       "description": "Agent guidance for @radoslavirha/knowledge-base-links - markdown link parsing and resolution",
       "version": "0.2.3",
@@ -54,10 +72,22 @@
       "source": "./packages/logger"
     },
     {
+      "name": "otel",
+      "description": "Agent guidance for @radoslavirha/otel - spans, job metrics and start-up",
+      "version": "0.8.0",
+      "source": "./packages/otel"
+    },
+    {
       "name": "redaction",
       "description": "Agent guidance for @radoslavirha/redaction - compiled redaction profiles",
       "version": "0.5.1",
       "source": "./packages/redaction"
+    },
+    {
+      "name": "resilience",
+      "description": "Agent guidance for @radoslavirha/resilience - timeout, retry and circuit breaker",
+      "version": "0.4.0",
+      "source": "./packages/resilience"
     },
     {
       "name": "tsed-logger",

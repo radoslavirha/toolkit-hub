@@ -18,9 +18,14 @@ under the `@radoslavirha` scope.
 | [config-typescript](config/config-typescript/README.md) | `tsconfig` presets for Ts.ED, Node.js and React |
 | [config-tsdown](config/config-tsdown/README.md) | building a library as ESM and CommonJS |
 | [config-vitest](config/config-vitest/README.md) | tests with coverage thresholds, and a MongoDB container for them |
+| [auth](packages/auth/README.md) | deciding who a caller is, from a token and the configuration |
+| [health](packages/health/README.md) | health checks with a deadline each, and one report from them |
+| [http-provider](packages/http-provider/README.md) | HTTP clients from configuration, with credentials, retry and circuit breaker |
 | [knowledge-base-links](packages/knowledge-base-links/README.md) | reading and resolving links between Markdown documents |
 | [logger](packages/logger/README.md) | structured JSON logs in any Node.js package |
+| [otel](packages/otel/README.md) | starting OpenTelemetry, spans and metrics for work no instrumentation sees |
 | [redaction](packages/redaction/README.md) | removing sensitive fields from data before it is logged |
+| [resilience](packages/resilience/README.md) | timeout, retry and circuit breaker around any call |
 | [types](packages/types/README.md) | TypeScript utility types |
 | [utils](packages/utils/README.md) | guards, model building, mapping, numbers and distances |
 | [tsed-common](tsed/common/README.md) | base model, schema decorators, serialization and validation |
