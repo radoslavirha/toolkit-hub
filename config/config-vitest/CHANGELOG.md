@@ -1,5 +1,11 @@
 # @radoslavirha/config-vitest
 
+## 0.7.0
+
+### Minor Changes
+
+- [#538](https://github.com/radoslavirha/toolkit-hub/pull/538) [`fe581de`](https://github.com/radoslavirha/toolkit-hub/commit/fe581dea8d2abc305bd32e313829623526886ee6) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The coverage report no longer counts the fallback that the compiler writes into decorator metadata (`typeof Token === "undefined" ? Object : Token`), because no test can take it. A branch threshold that was lowered for decorated classes can go up again. `defaultConfig` is now typed as `ViteUserConfig`.
+
 ## 0.6.2
 
 ### Patch Changes

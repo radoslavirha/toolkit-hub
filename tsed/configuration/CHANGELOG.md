@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-configuration
 
+## 0.12.2
+
+### Patch Changes
+
+- [#536](https://github.com/radoslavirha/toolkit-hub/pull/536) [`a4f5486`](https://github.com/radoslavirha/toolkit-hub/commit/a4f548609a29706c32d14cd9facac9ac6d90f7ff) Thanks [@claude-agent-irha](https://github.com/apps/claude-agent-irha)! - The schema now receives the merged configuration files as a plain object, so a root-level `z.preprocess` that guards on a plain object, or a root `z.record`, is no longer skipped or rejected.
+- Updated dependencies []:
+  - @radoslavirha/utils@0.12.0
+  - @radoslavirha/tsed-common@0.7.8
+
 ## 0.12.1
 
 ### Patch Changes
