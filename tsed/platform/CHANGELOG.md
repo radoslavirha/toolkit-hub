@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-platform
 
+## 8.0.3
+
+### Patch Changes
+
+- Updated dependencies [[`a4f5486`](https://github.com/radoslavirha/toolkit-hub/commit/a4f548609a29706c32d14cd9facac9ac6d90f7ff)]:
+  - @radoslavirha/tsed-configuration@0.12.2
+  - @radoslavirha/utils@0.12.0
+  - @radoslavirha/tsed-logger@0.8.6
+
 ## 8.0.2
 
 ### Patch Changes

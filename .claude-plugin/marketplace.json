@@ -38,7 +38,7 @@
     {
       "name": "config-vitest",
       "description": "Agent guidance for @radoslavirha/config-vitest - test config and coverage",
-      "version": "0.6.2",
+      "version": "0.7.0",
       "source": "./config/config-vitest"
     },
     {
@@ -68,7 +68,7 @@
     {
       "name": "tsed-swagger",
       "description": "Agent guidance for @radoslavirha/tsed-swagger - multi-version OpenAPI",
-      "version": "9.2.4",
+      "version": "9.2.5",
       "source": "./tsed/swagger"
     },
     {
@@ -86,13 +86,13 @@
     {
       "name": "tsed-configuration",
       "description": "Agent guidance for @radoslavirha/tsed-configuration - schema-validated config",
-      "version": "0.12.1",
+      "version": "0.12.2",
       "source": "./tsed/configuration"
     },
     {
       "name": "tsed-platform",
       "description": "Agent guidance for @radoslavirha/tsed-platform - server bootstrap and handlers",
-      "version": "8.0.2",
+      "version": "8.0.3",
       "source": "./tsed/platform"
     },
     {
