@@ -50,7 +50,8 @@ export class ConfigJsonProvider<T extends BaseConfig> extends BaseConfigProvider
      */
     static validateConfigFile<T extends BaseConfig>(schema: ZodType<T>, debug = false): T {
         try {
-            return ZodValidator.validate<T>(schema, cfg, debug);
+            // `cfg` is a class instance, which a root `z.preprocess` guarding on a plain object would skip.
+            return ZodValidator.validate<T>(schema, { ...cfg }, debug);
         } catch (error) {
             console.error(`Configuration validation failed: ${error}`);
             throw new Error(`Invalid configuration! ${error}`);
