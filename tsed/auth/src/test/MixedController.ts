@@ -3,7 +3,7 @@ import { Get } from '@tsed/schema';
 import { TEST_METHOD } from '@radoslavirha/auth/testing';
 import { Authenticate } from '../decorators.js';
 
-// The behaviour `interactive-map-feeder-api` depends on to keep a
+// The behaviour an app depends on to keep a
 // person's token out of the device route. It works only because the
 // encoded value is a string: Ts.ED concatenates arrays on merge, so a
 // plain `string[]` here would have made this route admit both.

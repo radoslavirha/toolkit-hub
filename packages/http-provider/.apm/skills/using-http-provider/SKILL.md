@@ -47,8 +47,8 @@ export const createOrders = (config: z.infer<typeof ConfigSchema>) => {
 ## What surprises
 
 - **`resilience` left out means no timeout at all.** Set at least `timeout` for every upstream.
-- **`retry` needs a `count`,** and an upstream called less than once per second needs `circuitBreaker.minimumCalls`, or its
-  breaker never opens.
+- **`retry` needs a `count`,** and an upstream called less than five times per second needs `circuitBreaker.minimumCalls`, or
+  its breaker never opens with the defaults.
 - **`retriableStatusCodes` replaces the default list.** Name the defaults again when you add 429.
 - **`transport` names a credential, it has no template.** `{ "name": "Authorization", "credential": "value", "prefix": "Bearer " }`.
   `value` is the name of the credential here; a fixed header has a field `value` instead of `credential`.

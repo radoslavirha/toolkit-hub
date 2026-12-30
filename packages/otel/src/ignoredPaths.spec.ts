@@ -25,7 +25,7 @@ describe('isIgnoredTracePath', () => {
         it.each([
             '/',
             '/v1/devices',
-            '/qr/x7k2',
+            '/items/x7k2',
             '/doc'
         ])('Should trace %s', (url) => {
             expect(isIgnoredTracePath(url)).toBe(false);

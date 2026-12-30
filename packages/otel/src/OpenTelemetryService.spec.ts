@@ -182,7 +182,7 @@ describe('OpenTelemetryService', () => {
 
             expect(ignoreIncomingRequestHook({ url: '/health/ready' })).toBe(true);
             expect(ignoreIncomingRequestHook({ url: '/healthz' })).toBe(true);
-            expect(ignoreIncomingRequestHook({ url: '/api/v1/qr' })).toBe(false);
+            expect(ignoreIncomingRequestHook({ url: '/api/v1/items' })).toBe(false);
         });
 
         it('Should start one SDK however many times it is initialised', () => {

@@ -27,13 +27,14 @@ A new package plugin needs an `apm.yml` beside its `package.json`, and an entry 
 
 - **Name:** gerund first and equal to the directory name. **Description:** starts with `Use when …` and names the acts
   that should trigger it. Write `PACKAGE`, not `<pkg>`. `pnpm check:agent-docs` has the exact limits.
-- **Every `ts` block is compiled by CI** against the source of its package. Prefer a complete example; tag a block that
+- **Every `ts` block of a `SKILL.md` is compiled by CI** against the source of its package. Prefer a complete example; tag a block that
   cannot stand alone with `ts ignore`.
 - **Leave out what the type declarations hold:** no method lists, no counts.
 - **Point outside the skill by a path that exists for the consumer:** `node_modules/@radoslavirha/<package>/README.md`.
   Another skill may not be installed there.
 - **Reference files** lie beside `SKILL.md` and link no further file. One over 100 lines starts with `## Contents`,
-  because agents preview files with partial reads.
+  because agents preview files with partial reads. CI checks neither their code nor their links: compile an example
+  yourself.
 - **Replaced APIs** go into a migration table, as in `using-tsed-mongoose`.
 - **Never edit `.claude/` or `.agents/`.** `apm install` generates both.
 

@@ -12,6 +12,7 @@ import { context, metrics, trace } from '@opentelemetry/api';
 import { AsyncLocalStorageContextManager } from '@opentelemetry/context-async-hooks';
 import { MeterProvider, MetricReader } from '@opentelemetry/sdk-metrics';
 import { InMemorySpanExporter, SimpleSpanProcessor, TracerProvider } from '@opentelemetry/sdk-trace';
+import { afterEach, beforeEach } from 'vitest';
 
 /** Collects on demand and starts no timer. */
 class OnDemandMetricReader extends MetricReader {
@@ -54,7 +55,7 @@ afterEach(() => {
 3. A run with `suppressTrace: true` emits no span and still records `job.run.duration`.
 4. A handled fault shows: status `ERROR` on the span, `job.item.outcome` = `failure` in `job.run.items`.
 
-```ts
+```ts ignore
 const { resourceMetrics } = await reader.collect();
 const recorded = resourceMetrics.scopeMetrics.flatMap((scope) => scope.metrics).map((metric) => metric.descriptor.name);
 

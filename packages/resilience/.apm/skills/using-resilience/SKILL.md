@@ -34,8 +34,8 @@ export const readOrder = (url: string, parent?: AbortSignal): Promise<Response> 
 
 - **A left out section is off, `{}` turns it on with defaults.** `retry: {}` still retries nothing: set `count`.
 - **The timeout holds per attempt.** With `count: 2` a call can take three timeouts and two pauses.
-- **A breaker of a dependency called less than once per second never opens** by default. Set `minimumCalls`, and keep the
-  default window.
+- **A breaker of a dependency called less than five times per second never opens** with the defaults. Set `minimumCalls`, and
+  keep the default window.
 - **Without `shouldHandle` every error counts,** also a 404 and the error of the open breaker itself, which is then
   retried. Name the transient errors:
 

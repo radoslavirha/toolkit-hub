@@ -6,7 +6,7 @@ export type ApiStatusBannerStatus = 'ok' | 'degraded' | 'unreachable' | 'unauthe
 
 export interface ApiStatusBannerProps {
     readonly status: ApiStatusBannerStatus;
-    /** Human name of the backend, e.g. "QR Manager API". Never a URL. */
+    /** Human name of the backend, e.g. "Orders API". Never a URL. */
     readonly serviceName: string;
 }
 

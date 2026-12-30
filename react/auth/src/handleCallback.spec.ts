@@ -46,10 +46,10 @@ describe('handleCallback', () => {
         // saying nobody is signed in, and the caller renders a sign-in page.
         at('?error=login_required&state=xyz');
         const c = client({
-            signinRedirectCallback: vi.fn().mockRejectedValue(errorResponse('login_required', '/qr/admin/671b'))
+            signinRedirectCallback: vi.fn().mockRejectedValue(errorResponse('login_required', '/orders/admin/671b'))
         });
 
-        await expect(handleCallback(c)).resolves.toEqual({ result: 'no-session', returnTo: '/qr/admin/671b' });
+        await expect(handleCallback(c)).resolves.toEqual({ result: 'no-session', returnTo: '/orders/admin/671b' });
     });
 
     it.each(['consent_required', 'interaction_required'])(
@@ -150,8 +150,8 @@ describe('handleCallback', () => {
         // A real client: oidc-client-ts consumes the state entry before the
         // exchange, so the URL left in the address bar can never succeed again.
         const config = {
-            issuer: 'https://auth.example.test/application/o/qr/',
-            clientId: 'qr',
+            issuer: 'https://auth.example.test/application/o/orders/',
+            clientId: 'orders',
             scope: 'openid profile email roles',
             redirectUri: 'http://localhost:3000/callback',
             postLogoutRedirectUri: 'http://localhost:3000/'
@@ -187,7 +187,7 @@ describe('handleCallback', () => {
 describe('handleCallback — no session, real client', () => {
     it('keeps the return path when the prompt=none probe finds no session', async () => {
         const { createAuthClient } = await import('./createAuthClient.js');
-        const issuer = 'https://auth.test/application/o/qr/';
+        const issuer = 'https://auth.test/application/o/orders/';
         vi.stubGlobal(
             'fetch',
             vi.fn(async () =>
@@ -200,7 +200,7 @@ describe('handleCallback — no session, real client', () => {
         );
         const c = createAuthClient({
             issuer,
-            clientId: 'qr',
+            clientId: 'orders',
             scope: 'openid profile roles',
             redirectUri: 'http://localhost/callback',
             postLogoutRedirectUri: 'http://localhost/'

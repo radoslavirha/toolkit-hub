@@ -25,7 +25,7 @@ const OPTIONS: MqttSpanOptions = {
     qos: 1,
     bodySize: 42,
     clientId: 'pump-control',
-    brokerUrl: 'mqtt://server.home:1883'
+    brokerUrl: 'mqtt://broker.example.com:1883'
 };
 
 const spans = (): ReadableSpan[] => exporter.getFinishedSpans();
@@ -71,7 +71,7 @@ describe('mqttTracing', () => {
                 'messaging.message.body.size': 42,
                 'messaging.client.id': 'pump-control',
                 [ATTR_MESSAGING_MQTT_QOS]: 1,
-                'server.address': 'server.home',
+                'server.address': 'broker.example.com',
                 'server.port': 1883
             });
         });
@@ -262,11 +262,11 @@ describe('mqttTracing', () => {
         });
 
         it('Should omit the port for a broker URL that does not carry one', () => {
-            withMqttPublishSpan({ ...OPTIONS, brokerUrl: 'mqtt://server.home' }, () => undefined);
+            withMqttPublishSpan({ ...OPTIONS, brokerUrl: 'mqtt://broker.example.com' }, () => undefined);
 
             const { attributes } = spanNamed(`publish ${TEMPLATE}`);
 
-            expect(attributes['server.address']).toBe('server.home');
+            expect(attributes['server.address']).toBe('broker.example.com');
             expect(attributes['server.port']).toBeUndefined();
         });
 

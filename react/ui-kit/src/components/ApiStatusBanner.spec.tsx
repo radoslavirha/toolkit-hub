@@ -5,13 +5,13 @@ import type { ApiStatusBannerStatus } from './ApiStatusBanner.js';
 import { UiProvider } from './UiProvider.js';
 
 const renderBanner = (status: ApiStatusBannerStatus) =>
-    render(<UiProvider env="test"><ApiStatusBanner status={status} serviceName="QR Manager API" /></UiProvider>);
+    render(<UiProvider env="test"><ApiStatusBanner status={status} serviceName="Orders API" /></UiProvider>);
 
 describe('ApiStatusBanner', () => {
     it('renders nothing while ok', () => {
         renderBanner('ok');
 
-        expect(screen.queryByText(/QR Manager API/)).not.toBeInTheDocument();
+        expect(screen.queryByText(/Orders API/)).not.toBeInTheDocument();
         expect(screen.queryByRole('status')).not.toBeInTheDocument();
         expect(screen.queryByRole('alert')).not.toBeInTheDocument();
     });
@@ -19,13 +19,13 @@ describe('ApiStatusBanner', () => {
     it('names the service when unreachable', () => {
         renderBanner('unreachable');
 
-        expect(screen.getByText('Cannot reach QR Manager API.')).toBeInTheDocument();
+        expect(screen.getByText('Cannot reach Orders API.')).toBeInTheDocument();
     });
 
     it('names the service when degraded, and promises no retry it knows nothing about', () => {
         renderBanner('degraded');
 
-        expect(screen.getByText('QR Manager API is having problems.')).toBeInTheDocument();
+        expect(screen.getByText('Orders API is having problems.')).toBeInTheDocument();
     });
 
     it('tells the user to sign in again when unauthenticated', () => {
@@ -40,13 +40,13 @@ describe('ApiStatusBanner', () => {
     it('speaks of the permission, not of signing in again, when forbidden', () => {
         renderBanner('forbidden');
 
-        expect(screen.getByText('QR Manager API refused this — your account does not have the permission.')).toBeInTheDocument();
+        expect(screen.getByText('Orders API refused this — your account does not have the permission.')).toBeInTheDocument();
         expect(screen.queryByText(/sign in again/)).not.toBeInTheDocument();
     });
 
     it.each(['degraded', 'unreachable', 'unauthenticated', 'forbidden'] as const)('leaks no URL or status code when %s', (status) => {
         renderBanner(status);
 
-        expect(screen.getByText(/QR Manager API/).textContent).not.toMatch(/https?:\/\/|\b\d{3}\b/);
+        expect(screen.getByText(/Orders API/).textContent).not.toMatch(/https?:\/\/|\b\d{3}\b/);
     });
 });

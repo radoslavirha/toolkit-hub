@@ -12,7 +12,7 @@ const SENTINEL = 'sup3r-s3cret-sentinel';
 const schema = z.object({
     apiBaseURL: httpUrl(),
     basePath: absolutePath().default('/'),
-    unifi: z.object({ apiKey: z.string().min(1) }).optional()
+    billing: z.object({ apiKey: z.string().min(1) }).optional()
 });
 
 let dir: string;
@@ -75,7 +75,7 @@ describe('validateConfigFile', () => {
         const path = await fixture('secret.json', JSON.stringify({
             apiBaseURL: SENTINEL,
             basePath: SENTINEL,
-            unifi: { apiKey: '' }
+            billing: { apiKey: '' }
         }));
 
         const result = await validateConfigFile(schema, path);

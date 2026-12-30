@@ -6,7 +6,8 @@ description: Use when a Ts.ED service calls another HTTP API - adding an externa
 # Using @radoslavirha/tsed-http-provider
 
 `node_modules/@radoslavirha/tsed-http-provider/README.md` has the set-up, the logging options and the table of failures.
-`node_modules/@radoslavirha/http-provider/README.md` has the configuration of credentials, retry and circuit breaker.
+The configuration of credentials, retry and circuit breaker is in the README of `@radoslavirha/http-provider`. An app does not
+have that package itself, so read it at https://github.com/radoslavirha/toolkit-hub/blob/main/packages/http-provider/README.md.
 
 ## Write an endpoint service
 

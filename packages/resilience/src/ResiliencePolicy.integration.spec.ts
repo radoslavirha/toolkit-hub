@@ -7,17 +7,17 @@ import { HttpProviderHarness, isRetriableHttpError } from './test/HttpProviderHa
 import { HttpStatusError } from './test/HttpStatusError.js';
 
 const SLUG_LOOKUP_TIMEOUT_MS = 2000;
-const MONGOOSE_MODEL_NAME = 'ResilienceQrSlug';
-const MONGOOSE_COLLECTION_NAME = 'resilience_qr_slugs';
+const MONGOOSE_MODEL_NAME = 'ResilienceItem';
+const MONGOOSE_COLLECTION_NAME = 'resilience_items';
 
-interface QrSlugDocument {
+interface ItemDocument {
     slug: string;
     targetURL: string;
 }
 
 // mongoose 9 QueryOptions does not yet type the driver's `signal`, but the
 // mongodb driver honours it at runtime — augment the options locally.
-type AbortableQueryOptions = QueryOptions<QrSlugDocument> & { signal?: AbortSignal };
+type AbortableQueryOptions = QueryOptions<ItemDocument> & { signal?: AbortSignal };
 
 const buildMongooseDatabaseName = (): string => {
     const random = Math.floor(Math.random() * 1_000_000_000);
@@ -38,7 +38,7 @@ const createSlugLookupPolicy = (): ResiliencePolicy => createResiliencePolicy({
     shouldHandle: (error) => !isTaskCancelledError(error)
 });
 
-let qrSlugModel: Model<QrSlugDocument>;
+let itemModel: Model<ItemDocument>;
 let holdQueryExecution: boolean = false;
 let notifyQueryStarted: (() => void) | undefined;
 let releaseQueryExecution: (() => void) | undefined;
@@ -51,7 +51,7 @@ const findBySlugWithPolicy = async (
     return policy.execute(
         (lookupSignal) => {
             const options: AbortableQueryOptions = { maxTimeMS: SLUG_LOOKUP_TIMEOUT_MS, signal: lookupSignal };
-            return qrSlugModel.findOne({ slug }, null, options).lean<SlugLookupResult>().exec();
+            return itemModel.findOne({ slug }, null, options).lean<SlugLookupResult>().exec();
         },
         parentSignal
     );
@@ -67,7 +67,7 @@ describe('ResiliencePolicy integration use cases', () => {
             delete mongoose.models[MONGOOSE_MODEL_NAME];
         }
 
-        const schema = new Schema<QrSlugDocument>({
+        const schema = new Schema<ItemDocument>({
             slug: { type: String, required: true, index: true },
             targetURL: { type: String, required: true }
         }, {
@@ -86,7 +86,7 @@ describe('ResiliencePolicy integration use cases', () => {
             });
         });
 
-        qrSlugModel = mongoose.model<QrSlugDocument>(MONGOOSE_MODEL_NAME, schema);
+        itemModel = mongoose.model<ItemDocument>(MONGOOSE_MODEL_NAME, schema);
     }, 120_000);
 
     beforeEach(async () => {
@@ -94,10 +94,10 @@ describe('ResiliencePolicy integration use cases', () => {
         notifyQueryStarted = undefined;
         releaseQueryExecution = undefined;
 
-        await qrSlugModel.deleteMany({});
-        await qrSlugModel.create({
+        await itemModel.deleteMany({});
+        await itemModel.create({
             slug: 'x7k2',
-            targetURL: 'https://ui.example.com/devices/shelf-1'
+            targetURL: 'https://ui.example.com/items/1'
         });
     });
 
@@ -153,14 +153,14 @@ describe('ResiliencePolicy integration use cases', () => {
 
             await expect(findBySlugWithPolicy(policy, 'x7k2')).resolves.toMatchObject({
                 slug: 'x7k2',
-                targetURL: 'https://ui.example.com/devices/shelf-1'
+                targetURL: 'https://ui.example.com/items/1'
             });
         });
 
         it('rejects immediately when parent signal is already aborted', async () => {
             const policy = createSlugLookupPolicy();
             const parent = new AbortController();
-            const findOne = vi.spyOn(qrSlugModel, 'findOne');
+            const findOne = vi.spyOn(itemModel, 'findOne');
             parent.abort();
 
             await expect(findBySlugWithPolicy(policy, 'x7k2', parent.signal)).rejects.toSatisfy(isTaskCancelledError);
@@ -171,7 +171,7 @@ describe('ResiliencePolicy integration use cases', () => {
 
         it('threads maxTimeMS and signal into findOne options', async () => {
             const policy = createSlugLookupPolicy();
-            const findOne = vi.spyOn(qrSlugModel, 'findOne');
+            const findOne = vi.spyOn(itemModel, 'findOne');
 
             await expect(findBySlugWithPolicy(policy, 'x7k2')).resolves.toMatchObject({ slug: 'x7k2' });
 

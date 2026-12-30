@@ -27,8 +27,7 @@ The [root README](../../README.md#installation) has the registry set-up.
 ## Usage
 
 ```ts
-import { InjectHttpClient } from '@radoslavirha/tsed-http-provider';
-import type { HttpClient } from '@radoslavirha/http-provider';
+import { InjectHttpClient, type HttpClient } from '@radoslavirha/tsed-http-provider';
 
 @Injectable()
 @Scope(ProviderScope.SINGLETON)
