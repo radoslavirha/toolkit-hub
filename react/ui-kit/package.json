@@ -1,0 +1,78 @@
+{
+    "name": "@radoslavirha/react-ui-kit",
+    "version": "1.3.0",
+    "description": "Look of browser apps in React on top of Mantine: theme, page shell and status messages",
+    "keywords": [
+        "react",
+        "mantine",
+        "theme",
+        "ui"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        }
+    },
+    "files": [
+        "src",
+        "!src/**/*.spec.*",
+        "!src/test-setup.ts",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit",
+        "cleanup": "rm -rf coverage",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "eslint .",
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "peerDependencies": {
+        "@mantine/core": "catalog:react",
+        "@mantine/hooks": "catalog:react",
+        "react": "catalog:react",
+        "react-dom": "catalog:react"
+    },
+    "devDependencies": {
+        "@mantine/core": "catalog:react",
+        "@mantine/hooks": "catalog:react",
+        "@radoslavirha/config-eslint": "workspace:*",
+        "@radoslavirha/config-typescript": "workspace:*",
+        "@radoslavirha/config-vitest": "workspace:*",
+        "@testing-library/jest-dom": "catalog:react",
+        "@testing-library/react": "catalog:react",
+        "@testing-library/user-event": "catalog:react",
+        "@types/react": "catalog:react",
+        "@types/react-dom": "catalog:react",
+        "@vitejs/plugin-react": "catalog:react",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "jsdom": "catalog:react",
+        "react": "catalog:react",
+        "react-dom": "catalog:react",
+        "typescript": "catalog:",
+        "typescript-eslint": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}

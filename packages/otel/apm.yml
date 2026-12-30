@@ -1,0 +1,6 @@
+name: otel
+version: 0.8.0
+description: Agent guidance for @radoslavirha/otel - spans, job metrics and start-up
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill

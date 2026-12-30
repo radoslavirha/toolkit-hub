@@ -1,0 +1,6 @@
+name: tsed-http-provider
+version: 0.5.0
+description: Agent guidance for @radoslavirha/tsed-http-provider - calling external APIs from a service
+license: MIT
+repository: https://github.com/radoslavirha/toolkit-hub
+type: skill

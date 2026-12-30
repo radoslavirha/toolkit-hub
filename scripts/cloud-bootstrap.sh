@@ -27,7 +27,7 @@ done
 
 echo "node $(node -v), pnpm $(pnpm -v), $(apm --version)"
 
-# tsed/mongoose tests start MongoDB through testcontainers. Docker is installed
+# Some packages start a database or nginx in a container for their tests. Docker is installed
 # in the cloud image but the daemon isn't running, and the environment cache
 # keeps files, not processes — so start it on every cloud run. Locally, only
 # report whether a daemon is reachable.
@@ -56,7 +56,7 @@ echo "starting docker..."
 if command -v docker >/dev/null && start_docker; then
     echo "docker $(docker version --format '{{.Server.Version}}')"
 else
-    echo "WARN: Docker daemon unavailable — tsed/mongoose tests will fail for environment reasons, not bugs (see /tmp/dockerd.log)" >&2
+    echo "WARN: Docker daemon unavailable — tests that start a container will fail for environment reasons, not bugs (see /tmp/dockerd.log)" >&2
 fi
 
 pnpm install --frozen-lockfile

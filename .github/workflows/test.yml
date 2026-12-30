@@ -99,7 +99,7 @@ jobs:
       # Skill frontmatter and size limits.
       - name: Check agent documentation structure
         run: pnpm check:agent-docs
-      # Type-check the TypeScript in skills (all blocks) and READMEs (tagged blocks).
+      # Type-check the TypeScript in each SKILL.md (all blocks) and READMEs (tagged blocks).
       - name: Check documentation snippets
         run: pnpm check:doc-snippets
       # Every marketplace entry resolves.

@@ -1,0 +1,76 @@
+{
+    "name": "@radoslavirha/react-runtime",
+    "version": "0.5.0",
+    "description": "Runtime config loading and API status primitives for browser apps in React",
+    "keywords": [
+        "react",
+        "runtime-config",
+        "fetch"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "types": "./src/index.ts",
+            "default": "./src/index.ts"
+        },
+        "./validator": {
+            "types": "./src/validator.ts",
+            "default": "./src/validator.ts"
+        }
+    },
+    "files": [
+        "src",
+        "!src/**/*.spec.*",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit",
+        "cleanup": "rm -rf coverage",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "eslint .",
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "zod": "catalog:"
+    },
+    "peerDependencies": {
+        "react": "catalog:react"
+    },
+    "devDependencies": {
+        "@radoslavirha/config-eslint": "workspace:*",
+        "@radoslavirha/config-typescript": "workspace:*",
+        "@radoslavirha/config-vitest": "workspace:*",
+        "@testing-library/react": "catalog:react",
+        "@types/node": "catalog:",
+        "@types/react": "catalog:react",
+        "@vitejs/plugin-react": "catalog:react",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "jsdom": "catalog:react",
+        "react": "catalog:react",
+        "react-dom": "catalog:react",
+        "typescript": "catalog:",
+        "typescript-eslint": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}

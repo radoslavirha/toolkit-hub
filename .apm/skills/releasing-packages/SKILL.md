@@ -26,7 +26,7 @@ So APM versions update *inside* `changeset version`, only ever when a changeset 
 
 - Any change to a package's code
 - **A change to a package's skill** — it changes what consumers get, even though skills are
-  not in the npm tarball (`files` is `dist`, `package.json`, `README.md`)
+  not in the npm tarball (no `files` list names `.apm`)
 - Not: repo tooling, workflows, root-level docs, the maintainer skills in `.apm/skills/`
 
 ## Which dependents come along
@@ -63,7 +63,7 @@ above).
 - `.claude-plugin/marketplace.json` — written by `apm pack`
 
 `apm-plugins/*` are the exception: they have no npm package, sit outside the sync script's
-globs (`packages/*`, `config/*`, `tsed/*`), and their versions are bumped by hand.
+globs (`packages/*`, `config/*`, `react/*`, `tsed/*`), and their versions are bumped by hand.
 
 ## When versions disagree
 

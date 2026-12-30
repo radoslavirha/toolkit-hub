@@ -9,8 +9,8 @@ description: Use when writing or changing a `*.spec.ts` file in toolkit-hub, wri
 
 - Node 24+ and pnpm 11.26+ (`node --version`, `pnpm --version`), then `pnpm install && pnpm build`
   — workspace packages resolve each other through `dist/`, so tests need a build.
-- **Docker running** for `tsed/mongoose`, whose tests start MongoDB through testcontainers.
-  Check with `docker info`; without it the global setup fails before any test runs.
+- **Docker running** for the packages whose tests start a database through testcontainers, such as `tsed/mongoose`,
+  and for `packages/nginx-runtime`. Check with `docker info`; without it the global setup fails before any test runs.
 
 ## Run, fix, repeat
 

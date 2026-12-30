@@ -1,6 +1,6 @@
 ---
 name: using-tsed-mongoose
-description: Use when writing or changing a Mongoose document, mapper or repository in a Ts.ED service — converting documents to API models, typing create/update payloads, handling refs and populated fields, or extending MongoMapper / MongoRepository. Covers the three-layer contract, the members each base class requires, and the migration traps from the older mutating mapper API.
+description: Use when writing or changing a Mongoose document, mapper or repository in a Ts.ED service — converting documents to API models, typing create/update payloads, handling refs and populated fields, adding a MongoDB health check, or extending MongoMapper / MongoRepository. Covers the three-layer contract, the members each base class requires, and the migration traps from the older mutating mapper API.
 ---
 
 # Using @radoslavirha/tsed-mongoose
@@ -190,6 +190,12 @@ Pinned by `src/storage.integration.spec.ts` (Mongoose 9, @tsed/mongoose 8, real 
 - Map keys containing `.` or starting with `$` throw a cast error — reject them at the API edge.
   Enum keys are not enforced by Mongo.
 - `lean()` returns maps as plain objects; `MongoRepository.deserialize` restores `Map` and class instances.
+
+## Health check
+
+For the health endpoints of `@radoslavirha/tsed-health` write no check of your own: export `MongoHealthCheck` of
+`@radoslavirha/tsed-mongoose/health` from the file that registers the checks. It comes from that entry only, because
+`@radoslavirha/tsed-health` is an optional peer.
 
 ## Migration traps
 

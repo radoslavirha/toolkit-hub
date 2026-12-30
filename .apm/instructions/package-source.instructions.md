@@ -1,6 +1,6 @@
 ---
-description: "Source conventions for the packages of toolkit-hub: how a package logs, and @radoslavirha/utils before a hand-written guard. Use when writing or reviewing TypeScript under packages/*/src or tsed/*/src."
-applyTo: "{packages,tsed}/*/src/**/*.ts"
+description: "Source conventions for the packages of toolkit-hub: how a package logs, and @radoslavirha/utils before a hand-written guard. Use when writing or reviewing TypeScript under packages/*/src, react/*/src or tsed/*/src."
+applyTo: "{packages,react,tsed}/*/src/**/*.{ts,tsx}"
 ---
 
 # Package source
@@ -16,7 +16,7 @@ removes sensitive fields before it calls the logger.
 - **Payloads, headers or query strings:** build one `RedactionProfile` when the class is constructed, and call
   `collect()` for each log line.
 - **Scope names:** `SUBSYSTEM` or `SUBSYSTEM:instance`, such as `HTTP_REQUEST` for inbound requests and
-  `HTTP_CLIENT:miot-spec` for one configured provider.
+  `HTTP_CLIENT:CATALOG` for one configured provider.
 
 ## Guards and helpers
 

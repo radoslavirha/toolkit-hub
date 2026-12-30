@@ -2,15 +2,15 @@
 // Compile the TypeScript snippets embedded in package docs against the real package, and import
 // every name a README lists as an export.
 //
-// Selected ```ts blocks from a package's README.md and .apm/skills/**/*.md are written to a
+// Selected ```ts blocks from a package's README.md and .apm/skills/*/SKILL.md are written to a
 // scratch directory (<pkg>/.doccheck/, gitignored, removed afterwards) and type-checked with
 // a tsconfig extending the package's own. Imports of the package's own name are rewritten to
 // its source entrypoint. Nothing is ever written into src/, so a crashed run cannot leave
 // stray .ts files where lint, build or vitest would pick them up.
 //
 // Which blocks are checked:
-//   .apm/skills/**  every block, unless tagged  ```ts ignore
-//   README.md       only blocks tagged          ```ts check
+//   .apm/skills/*/SKILL.md  every block, unless tagged  ```ts ignore
+//   README.md               only blocks tagged          ```ts check
 //
 // READMEs deliberately contain fragments (placeholder inventories, snippets whose import
 // sits in an earlier block), so blanket checking there reports style, not defects.
@@ -25,7 +25,7 @@ import { join, sep } from 'node:path';
 import { listedExports } from './listed-exports.mjs';
 
 const verbose = process.argv.includes('--verbose');
-const roots = ['packages', 'config', 'tsed'];
+const roots = ['packages', 'config', 'react', 'tsed'];
 const TMP = '.doccheck';
 const EXPORTS_FILE = 'listed_exports.ts';
 
@@ -43,7 +43,7 @@ const docsOf = (pkgDir) => {
     return docs;
 };
 
-// Skills are small, self-contained and travel to consumers, so every block in one is
+// Skills are small, self-contained and travel to consumers, so every block in a SKILL.md is
 // compiled unless tagged `ignore`. READMEs deliberately use fragments — placeholder
 // inventories, continuation snippets that import in an earlier block — so there a block
 // is only compiled when tagged `check`.

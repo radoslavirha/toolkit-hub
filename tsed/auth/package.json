@@ -1,0 +1,107 @@
+{
+    "name": "@radoslavirha/tsed-auth",
+    "version": "0.7.0",
+    "description": "Ts.ED wiring for @radoslavirha/auth: the request guard, the endpoint decorators and the injectable Principal",
+    "keywords": [
+        "tsed",
+        "authentication",
+        "jwt",
+        "guard"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "type": "module",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.mts",
+                "import": "./dist/esm/index.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.cts",
+                "require": "./dist/cjs/index.cjs"
+            }
+        },
+        "./testing": {
+            "import": {
+                "types": "./dist/esm/testing.d.mts",
+                "import": "./dist/esm/testing.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/testing.d.cts",
+                "require": "./dist/cjs/testing.cjs"
+            }
+        }
+    },
+    "main": "./dist/cjs/index.cjs",
+    "module": "./dist/esm/index.mjs",
+    "types": "./dist/esm/index.d.mts",
+    "files": [
+        "dist",
+        "package.json",
+        "README.md"
+    ],
+    "scripts": {
+        "build": "tsc --noEmit && tsdown",
+        "cleanup": "rm -rf coverage dist",
+        "cleanup:modules": "rm -rf node_modules",
+        "lint": "eslint .",
+        "lint:fix": "eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest"
+    },
+    "dependencies": {
+        "@radoslavirha/auth": "workspace:^",
+        "@radoslavirha/utils": "workspace:^"
+    },
+    "peerDependencies": {
+        "@radoslavirha/tsed-logger": "workspace:^",
+        "@tsed/core": "catalog:tsed",
+        "@tsed/di": "catalog:tsed",
+        "@tsed/exceptions": "catalog:tsed",
+        "@tsed/platform-http": "catalog:tsed",
+        "@tsed/platform-middlewares": "catalog:tsed",
+        "@tsed/platform-params": "catalog:tsed",
+        "@tsed/schema": "catalog:tsed"
+    },
+    "devDependencies": {
+        "@radoslavirha/config-eslint": "workspace:*",
+        "@radoslavirha/config-tsdown": "workspace:*",
+        "@radoslavirha/config-typescript": "workspace:*",
+        "@radoslavirha/config-vitest": "workspace:*",
+        "@radoslavirha/tsed-logger": "workspace:*",
+        "@radoslavirha/tsed-swagger": "workspace:*",
+        "@tsed/core": "catalog:tsed",
+        "@tsed/di": "catalog:tsed",
+        "@tsed/exceptions": "catalog:tsed",
+        "@tsed/platform-express": "catalog:tsed",
+        "@tsed/platform-http": "catalog:tsed",
+        "@tsed/platform-middlewares": "catalog:tsed",
+        "@tsed/platform-params": "catalog:tsed",
+        "@tsed/schema": "catalog:tsed",
+        "@types/node": "catalog:",
+        "@types/supertest": "catalog:",
+        "@vitest/coverage-v8": "catalog:",
+        "eslint": "catalog:",
+        "supertest": "catalog:",
+        "tsdown": "catalog:",
+        "typescript": "catalog:",
+        "typescript-eslint": "catalog:",
+        "vitest": "catalog:"
+    },
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}

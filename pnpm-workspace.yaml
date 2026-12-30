@@ -1,6 +1,7 @@
 packages:
   - config/*
   - packages/*
+  - react/*
   - tsed/*
 
 allowBuilds:
@@ -17,23 +18,32 @@ catalog:
   '@pinojs/redact': ^0.4.0
   '@stylistic/eslint-plugin': ^6.1.1
   '@testcontainers/mongodb': ^12.2.3
+  '@testcontainers/postgresql': 12.2.3
   '@types/mdast': ^4.0.4
   '@types/node': 26.6.12
+  '@types/pg': 8.23.1
   '@types/supertest': 7.2.1
   '@vitest/coverage-v8': ^5.1.2
+  axios: ^1.23.0
+  axios-mock-adapter: 2.1.0
+  cockatiel: ^4.0.0
   config: ^5.0.1
   eslint: ^10.17.0
+  jose: ^6.3.1
   lodash: ^4.18.1
   mdast-util-from-markdown: ^2.1.0
   mdast-util-gfm: ^3.1.0
   micromark-extension-gfm: ^3.0.0
   mongoose: ^9.13.6
+  node-pg-migrate: ^9.0.1
+  pg: ^8.23.1
   read-pkg: ^10.1.0
   supertest: 7.3.2
   tsdown: ^0.23.12
   tslib: ^2.9.1
   typescript: ^6.0.3
   typescript-eslint: ^8.77.0
+  umzug: ^3.8.3
   vitest: ^5.1.2
   winston: ^3.19.0
   zod: ^4.6.7
@@ -50,6 +60,37 @@ catalogs:
     cookie-parser: ^1.4.7
     cors: 2.8.6
     http-errors: ^2.0.1
+  otel:
+    '@opentelemetry/api': ^1.10.0
+    '@opentelemetry/context-async-hooks': 3.2.0
+    '@opentelemetry/core': ^3.2.0
+    '@opentelemetry/exporter-logs-otlp-http': ^0.303.0
+    '@opentelemetry/exporter-metrics-otlp-http': ^0.303.0
+    '@opentelemetry/exporter-trace-otlp-http': ^0.303.0
+    '@opentelemetry/instrumentation': ^0.303.0
+    '@opentelemetry/instrumentation-express': ^0.75.0
+    '@opentelemetry/instrumentation-http': ^0.303.0
+    '@opentelemetry/instrumentation-winston': ^0.72.0
+    '@opentelemetry/resources': ^3.2.0
+    '@opentelemetry/sdk-logs': ^3.2.0
+    '@opentelemetry/sdk-metrics': ^3.2.0
+    '@opentelemetry/sdk-node': ^0.303.0
+    '@opentelemetry/sdk-trace': ^3.2.0
+    '@opentelemetry/semantic-conventions': ^1.45.0
+    '@opentelemetry/winston-transport': ^0.35.1
+  react:
+    '@mantine/core': ^9.9.2
+    '@mantine/hooks': ^9.9.2
+    '@testing-library/jest-dom': 8.0.0
+    '@testing-library/react': 16.3.3
+    '@testing-library/user-event': 14.6.15
+    '@types/react': 19.3.4
+    '@types/react-dom': 19.3.0
+    '@vitejs/plugin-react': 6.4.0
+    jsdom: 31.3.0
+    oidc-client-ts: ^3.5.0
+    react: ^19.3.1
+    react-dom: ^19.3.1
   tsed:
     '@tsed/ajv': ^8.53.5
     '@tsed/core': ^8.53.5
@@ -64,6 +105,7 @@ catalogs:
     '@tsed/platform-express': ^8.53.5
     '@tsed/platform-http': ^8.53.5
     '@tsed/platform-log-request': ^8.53.5
+    '@tsed/platform-middlewares': ^8.53.5
     '@tsed/platform-params': ^8.53.5
     '@tsed/platform-views': ^8.53.5
     '@tsed/schema': ^8.53.5
