@@ -43,7 +43,7 @@ const docsOf = (pkgDir) => {
     return docs;
 };
 
-// Skills are small, self-contained and travel to consumers, so every block in one is
+// Skills are small, self-contained and travel to consumers, so every block in a SKILL.md is
 // compiled unless tagged `ignore`. READMEs deliberately use fragments — placeholder
 // inventories, continuation snippets that import in an earlier block — so there a block
 // is only compiled when tagged `check`.
