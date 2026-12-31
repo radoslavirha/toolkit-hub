@@ -93,6 +93,7 @@ jobs:
           repositories: |
             toolkit-hub
             homelab-apps
+            knowledge-base-apps
           permission-contents: read
           permission-issues: read
           permission-pull-requests: read

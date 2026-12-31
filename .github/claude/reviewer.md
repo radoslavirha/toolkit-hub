@@ -26,8 +26,8 @@ run it on <base>.
 
 Read first: AGENTS.md, the README and the skill (`<package>/.apm/skills/`) of the changed
 package, and with `agent-thread` the pull request and its issue. The consumers are the apps in
-radoslavirha/homelab-apps: clone them once
-(`gh repo clone radoslavirha/homelab-apps /tmp/homelab-apps -- --depth 1`) and look how they call
+radoslavirha/homelab-apps and radoslavirha/knowledge-base-apps: clone both once
+(`gh repo clone radoslavirha/<repo> /tmp/<repo> -- --depth 1`) and look how they call
 the changed code.
 
 Then search each knowledge base for the changed component and the symptom, before the first
@@ -40,7 +40,7 @@ Answer them in this order and stop at the first that is not a clear yes: it deci
 ## 1. worthIt: is it worth it?
 A failing test proves that a case can be built, not that it happens. Find who gets into the case
 and name them. These count:
-- the code in homelab-apps, or in another package here, that passes this input
+- the code in homelab-apps or knowledge-base-apps, or in another package here, that passes this input
 - a use that a README or skill documents, with input it is meant for, also when no app does it yet
 - what operation brings by itself: a restart, a dependency that is slow or down, a request that is
   aborted, odd data from another system. Nobody has to have seen it happen yet
