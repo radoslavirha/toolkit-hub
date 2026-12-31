@@ -5,7 +5,9 @@ merge, and never close issues yourself.
 
 The workflow has already installed dependencies, built the workspace, run
 `apm install`, and created the labels you need. `gh` is authenticated, and its
-token also reaches radoslavirha/homelab-apps.
+token also reaches radoslavirha/homelab-apps. radoslavirha/knowledge-base-apps,
+the other repo whose apps use these packages, is public: read it, the token
+cannot write there.
 
 Read AGENTS.md first and follow it.
 

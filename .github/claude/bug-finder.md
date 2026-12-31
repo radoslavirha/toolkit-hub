@@ -60,7 +60,8 @@ Severity:
 - high: wrong result or crash in a common path
 - medium: wrong result in an edge case consumers can plausibly hit: the input
   is one a consumer's real data, API traffic or documented usage produces (the
-  consumers are the apps in radoslavirha/homelab-apps; check how they call it)
+  consumers are the apps in radoslavirha/homelab-apps and
+  radoslavirha/knowledge-base-apps; check how they call it)
 - low: anything less likely: input only a test would build, a combination of
   options no consumer uses, a misuse the docs already warn against
 
