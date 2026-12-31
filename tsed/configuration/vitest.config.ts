@@ -7,10 +7,7 @@ export default defineConfig(mergeConfig(defaultConfig, {
             exclude: [
                 'src/helpers/**',
                 'src/models/**'
-            ],
-            thresholds: {
-                branches: 91
-            }
+            ]
         }
     }
 }));

@@ -404,4 +404,98 @@ describe('ConfigDocs', () => {
         expect(md).toMatch(/`extract(\[\])?\.as`/);
         expect(md).toContain('| `aud` | string \\| array of string | yes |');
     });
+
+    it('renders a root schema without keys as an empty section table and example', () => {
+        const md = render(z.record(z.string(), z.string()));
+
+        expect(md).toContain('| Section | Required | Description |\n| --- | --- | --- |\n\n## Minimal example');
+        expect(md).toContain('```json\n{}\n```');
+    });
+
+    it('renders no table for a variant without keys', () => {
+        const md = render(z.object({ cache: z.union([z.object({ ttl: z.number() }), z.object({})]) }));
+
+        expect(md).toContain('<summary><code>cache</code> — variant 2</summary>\n<blockquote>\n\n</blockquote>\n</details>');
+    });
+
+    it('puts the description of a variant above its keys', () => {
+        const md = render(z.object({
+            auth: z.discriminatedUnion('type', [
+                z.object({ type: z.literal('none') }).describe('No authentication.'),
+                z.object({ type: z.literal('token'), token: z.string() })
+            ])
+        }));
+
+        expect(md).toContain('<summary><code>auth</code> — <code>type: "none"</code></summary>\n<blockquote>\n\nNo authentication.\n\n| Key |');
+    });
+
+    it('renders the union of the items of an array variant', () => {
+        const md = render(z.object({
+            extract: z.union([
+                z.string(),
+                z.array(z.discriminatedUnion('from', [
+                    z.object({ from: z.literal('body'), path: z.string() }),
+                    z.object({ from: z.literal('header'), name: z.string() })
+                ]))
+            ])
+        }));
+
+        expect(md).toContain('Type: array of one of (see below)\n\n<details>\n<summary><code>extract[]</code>: one of 2</summary>');
+        expect(md).toContain('<summary><code>extract[]</code> — <code>from: "header"</code></summary>');
+        expect(md).toContain('| `extract[].name` | string | yes |');
+    });
+
+    it('gives an array variant of scalars only its type line', () => {
+        const md = render(z.object({ aud: z.union([z.object({ id: z.string() }), z.array(z.string())]) }));
+
+        expect(md).toContain('<summary><code>aud</code> — variant 2</summary>\n<blockquote>\n\nType: array of string\n\n</blockquote>');
+    });
+
+    it('prints any for the items of an array that does not say what they are', () => {
+        const md = render(z.object({ list: z.any().meta({ type: 'array' }) }));
+
+        expect(md).toContain('| `list` | array of any | yes |');
+    });
+
+    it('fills a required item of an array that does not say what it holds with null', () => {
+        const md = render(z.object({ list: z.any().meta({ type: 'array', minItems: 1 }) }));
+
+        expect(md).toContain('"list": [\n    null\n  ]');
+    });
+
+    it('names a minimum length or item count other than one', () => {
+        const md = render(z.object({ code: z.string().min(3), tags: z.array(z.string()).min(2), ids: z.array(z.string()).min(1) }));
+
+        expect(md).toContain('| `code` | string (min length 3) | yes |');
+        expect(md).toContain('| `tags` | array of string (at least 2 items) | yes |');
+        expect(md).toContain('| `ids` | array of string (at least 1 item) | yes |');
+    });
+
+    it('leaves a required key that falls back to a default out of the minimal example', () => {
+        const md = render(z.object({ level: z.string().catch('info') }));
+
+        expect(md).toContain('```json\n{}\n```');
+    });
+
+    it('omits an object default when the other children have no default', () => {
+        const md = render(z.object({
+            health: z.object({
+                ttl: z.number().default(1),
+                path: z.string().optional(),
+                probe: z.object({ url: z.string().optional() }).optional()
+            }).default({ ttl: 1 })
+        }));
+
+        expect(md).toContain('| `health.ttl` | number |  | `1` |  |');
+        expect(md).not.toContain('{"ttl":1}');
+    });
+
+    it('omits an object default that restates an array default of a child', () => {
+        const md = render(z.object({
+            cors: z.object({ origins: z.array(z.string()).default(['a']) }).default({ origins: ['a'] })
+        }));
+
+        expect(md).toContain('| `cors.origins` | array of string |  | `["a"]` |  |');
+        expect(md).not.toContain('{"origins"');
+    });
 });

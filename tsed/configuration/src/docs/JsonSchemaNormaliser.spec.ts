@@ -57,4 +57,36 @@ describe('JsonSchemaNormaliser', () => {
 
         expect(JsonSchemaNormaliser.splitNullable(schema)).toEqual({ schema, nullable: false });
     });
+
+    it('replaces items and map values that can never be satisfied with an open schema', () => {
+        const never: JsonSchemaNode = { allOf: [{ const: true }, { const: false }] };
+
+        const result = JsonSchemaNormaliser.normalise({ items: never, additionalProperties: never });
+
+        expect(result).toEqual({ items: {}, additionalProperties: {} });
+    });
+
+    it('returns null when a nested allOf member can never be satisfied', () => {
+        const result = JsonSchemaNormaliser.normalise({ allOf: [{ allOf: [{ const: true }, { const: false }] }] });
+
+        expect(result).toBeNull();
+    });
+
+    it('keeps a union of more than two variants', () => {
+        const schema: JsonSchemaNode = { anyOf: [{ type: 'string' }, { type: 'number' }, { type: 'boolean' }] };
+
+        expect(JsonSchemaNormaliser.normalise(schema)).toEqual(schema);
+    });
+
+    it('merges a toggle whose true variant requires no key', () => {
+        const result = JsonSchemaNormaliser.normalise({
+            anyOf: [
+                { type: 'object', properties: { enabled: { const: true } } },
+                { type: 'object', properties: { enabled: { const: false } }, required: ['enabled'] }
+            ]
+        });
+
+        expect(result?.required).toEqual([]);
+        expect(result?.properties?.enabled.type).toBe('boolean');
+    });
 });
