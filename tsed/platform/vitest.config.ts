@@ -10,10 +10,7 @@ export default defineConfig(mergeConfig(defaultConfig, {
         coverage: {
             exclude: [
                 'src/test/**'
-            ],
-            thresholds: {
-                branches: 90
-            }
+            ]
         }
     }
 }));

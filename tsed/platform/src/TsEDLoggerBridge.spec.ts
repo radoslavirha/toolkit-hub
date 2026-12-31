@@ -140,6 +140,32 @@ describe('TsEDLoggerBridge', () => {
         expect(logSpy.mock.calls[0]).toEqual([LogLevel.INFO, 'Skipped ids', { data: ['a1', 'b2'] }]);
     });
 
+    it('should put the nested data of an object argument into the message', () => {
+        // arrange
+        const logSpy = spyOnBridgeLog();
+
+        // act
+        $log.info('Loaded', { data: ['a1', 'b2'] });
+
+        // assert
+        expect(logSpy).toHaveBeenCalledOnce();
+        expect(logSpy.mock.calls[0]).toEqual([LogLevel.INFO, 'Loaded a1 b2']);
+    });
+
+    it('should use the Error message when the Error has no stack', () => {
+        // arrange
+        const logSpy = spyOnBridgeLog();
+        const error = new Error('boom');
+        delete error.stack;
+
+        // act
+        $log.error('Failed', error);
+
+        // assert
+        expect(logSpy).toHaveBeenCalledOnce();
+        expect(logSpy.mock.calls[0]).toEqual([LogLevel.ERROR, 'Failed boom']);
+    });
+
     it('should not let object arguments overwrite the toolkit logger fields', () => {
         // arrange
         const logSpy = spyOnBridgeLog();
