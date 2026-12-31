@@ -63,6 +63,20 @@ describe('ServerBase', () => {
         expect(appSpy).toHaveBeenCalledTimes(4);
     });
 
+    it('registerMiddlewares mounts both body parsers when the settings have no middlewares', () => {
+        // @ts-expect-error protected property
+        const settingsGet = server.settings.get.bind(server.settings);
+        // @ts-expect-error protected property
+        vi.spyOn(server.settings, 'get').mockImplementation((key: string) => key === 'middlewares' ? undefined : settingsGet(key));
+        // @ts-expect-error protected property
+        const appSpy = vi.spyOn(server.app, 'use');
+
+        // @ts-expect-error protected method
+        server.registerMiddlewares();
+
+        expect(appSpy).toHaveBeenCalledTimes(4);
+    });
+
     it('should register routes', async () => {
         const request = SuperTest.agent(PlatformTest.callback());
 
@@ -171,5 +185,29 @@ describe('ServerBase body parser configuration', () => {
         const response = await SuperTest(PlatformTest.callback()).post('/echo').set('Content-Type', 'application/json').send(payload);
 
         expect(response.status).toBe(200);
+    });
+});
+
+describe('ServerBase urlencoded parser configuration', () => {
+    beforeEach(() => {
+        silenceLogs();
+        vi.spyOn(Logger.prototype, 'info').mockImplementation(vi.fn());
+    });
+
+    beforeEach(PlatformTest.bootstrap(EchoServer, {
+        middlewares: [{ use: 'urlencoded-parser', options: { limit: '1mb' } }],
+        mount: { '/': [TestController] }
+    }));
+
+    afterEach(PlatformTest.reset);
+    afterEach(() => vi.restoreAllMocks());
+
+    it('honours the urlencoded-parser limit configured in middlewares', async () => {
+        const blob = 'x'.repeat(200 * 1024);
+
+        const response = await SuperTest(PlatformTest.callback()).post('/echo').type('form').send(`blob=${blob}`);
+
+        expect(response.status).toBe(200);
+        expect(response.body.body).toStrictEqual({ blob });
     });
 });

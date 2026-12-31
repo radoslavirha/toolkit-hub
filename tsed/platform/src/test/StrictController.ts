@@ -1,5 +1,5 @@
 import { Controller } from '@tsed/di';
-import { BodyParams, QueryParams } from '@tsed/platform-params';
+import { BodyParams, PathParams, QueryParams } from '@tsed/platform-params';
 import { CollectionOf, Nullable, Post, Get, Property, Required } from '@tsed/schema';
 
 export class StrictBody {
@@ -24,6 +24,7 @@ export class StrictBody {
 export class StrictQuery {
     @Property() public oBoolean?: boolean;
     @Nullable(Number) public onNumber?: number | null;
+    @CollectionOf(Boolean) public oFlags?: boolean[];
 }
 
 @Controller('/strict')
@@ -100,6 +101,11 @@ export class StrictController {
 
     @Get('/string/on')
     public onString(@QueryParams('v') @Nullable(String) v?: string | null): { v: unknown } {
+        return { v };
+    }
+
+    @Get('/path/any/:v')
+    public anyPath(@PathParams('v') v: unknown): { v: unknown } {
         return { v };
     }
 

@@ -1,5 +1,7 @@
 import { describe, beforeEach, afterEach, expect, it, vi } from 'vitest';
 import { PlatformTest } from '@tsed/platform-http/testing';
+import { ValidationPipe } from '@tsed/platform-params';
+import { JsonParameterStore } from '@tsed/schema';
 import SuperTest from 'supertest';
 import { BaseServer } from './BaseServer.js';
 import { silenceLogs } from './test/silenceLogs.js';
@@ -142,6 +144,22 @@ describe('RequestValidationPipe', () => {
             });
         });
 
+        describe('pipe call', () => {
+            it('should keep array items that are already booleans', () => {
+                const pipe = PlatformTest.get<ValidationPipe>(ValidationPipe);
+                const metadata = JsonParameterStore.get(StrictController, 'oBooleans', 0);
+
+                expect(pipe.coerceTypes([true, '0', false], metadata)).toStrictEqual([true, false, false]);
+            });
+
+            it('should keep items of a boolean array model field that are already booleans', () => {
+                const pipe = PlatformTest.get<ValidationPipe>(ValidationPipe);
+                const metadata = JsonParameterStore.get(StrictController, 'model', 0);
+
+                expect(pipe.coerceTypes({ oFlags: [true, '0'] }, metadata)).toMatchObject({ oFlags: [true, false] });
+            });
+        });
+
         describe('query', () => {
             it('should resolve the schema types once per parameter', async () => {
                 await request.get('/strict/boolean/o?v=true');
@@ -183,7 +201,13 @@ describe('RequestValidationPipe', () => {
                 ['/strict/model?oBoolean=1', 200, { oBoolean: true }],
                 ['/strict/model?oBoolean=0', 200, { oBoolean: false }],
                 ['/strict/model?oBoolean=foo', 400],
-                ['/strict/model?onNumber=null', 200, { onNumber: null }]
+                ['/strict/model?onNumber=null', 200, { onNumber: null }],
+                ['/strict/model?onNumber=7', 200, { onNumber: 7 }],
+                ['/strict/model?oBoolean=null', 400],
+                ['/strict/model?oFlags=1&oFlags=0&oFlags=true', 200, { oFlags: [true, false, true] }],
+                ['/strict/model?oFlags=1&oFlags=foo', 400],
+                // `any` path parameter: Ts.ED skips it, so the text is not turned into null
+                ['/strict/path/any/null', 200, 'null']
             ];
 
             it.each(cases)('GET %s', async (path, status, value) => {
