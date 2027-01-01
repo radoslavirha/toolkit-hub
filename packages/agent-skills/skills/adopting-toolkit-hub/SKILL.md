@@ -115,13 +115,17 @@ lists its links in `.gitignore` itself:
 skills-lock.json
 ```
 
-Run `pnpm install`, then check that the skill is there:
+Link the skills now, and check that they are there. From then on `pnpm install` does it:
 
 ```bash
+pnpm link-skills
 ls .claude/skills
 ```
 
-- **The warnings of `pnpm link-skills` are normal.** It names every toolkit package that is not installed.
+- **A warning for a toolkit package that is not installed is normal.** A warning with `Skipped` is not: it names a skill that
+  could not be linked, and why.
+- **`pnpm install` repairs no links when the packages have not changed.** pnpm then skips `prepare`. Run
+  `pnpm link-skills` instead.
 - **Do not add toolkit packages to the root for their skills.** The pack finds every package that any member of the
   workspace installs, also one that comes along with another.
 - **Never edit a linked skill.** It is a file in `node_modules`. Fix the source in `toolkit-hub` instead.
@@ -131,12 +135,13 @@ If a skill is missing or old:
 | Found | Cause | Fix |
 |---|---|---|
 | no link for an installed package | the package is from before it shipped its skill, or the pack is older than the package | update both |
-| a folder in `.claude/skills/`, not a link | a copy from another tool; `skills` never replaces a folder it did not create, and does not say so | delete the folder, run `pnpm install` |
-| a broken link | `node_modules` changed without the script | `pnpm install` |
+| a folder in `.claude/skills/`, not a link | a copy from another tool; `skills` never replaces a folder it did not create. Only `pnpm link-skills` reports it, as `Skipped` | delete the folder, run `pnpm link-skills` |
+| a broken link | the package was removed from the root, or `node_modules` changed without `prepare` | `pnpm link-skills` |
 | no links at all | `pnpm install` ran with `--ignore-scripts`, or `link-skills` failed | `pnpm link-skills` shows why |
 | only the two skills of the pack | `hoist: false` in `pnpm-workspace.yaml` | the pack needs the default, `hoist: true` |
 
 ## 4. Staying current
 
-Nothing to do for the skills: adding, updating or removing a package with pnpm adds, updates or removes its skill. The
-version in `pnpm-lock.yaml` decides for both.
+Nothing to do for the skills: adding or updating a package with pnpm links its skill, and the version in `pnpm-lock.yaml`
+decides for both. One exception: pnpm does not run `prepare` after `pnpm remove -w`, so run `pnpm link-skills` to remove the
+link of that package.

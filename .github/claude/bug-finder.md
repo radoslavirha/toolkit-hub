@@ -16,7 +16,8 @@ Pick the package with the review log — never by date arithmetic or your own ch
 2. Read all its comments with `agent-thread <N>`. Each records one review as `<package-path> <UTC timestamp>`,
    e.g. `tsed/mongoose/ 2026-10-03T14:07:00Z`. A package's last review is its
    newest comment.
-3. List the packages: `ls -d tsed/*/ packages/*/ react/*/`.
+3. List the packages: `ls -d tsed/*/ packages/*/ react/*/`. Leave out
+   `packages/agent-skills/`: it holds only skills, no code.
 4. Pick a package with no review comment yet. If every package has one, pick the
    one whose last review is oldest. Say which package you picked and why.
 5. Immediately comment `<package-path> <current UTC timestamp>` on the log issue
