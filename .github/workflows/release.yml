@@ -17,10 +17,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Use pnpm 11
+      - name: Use pnpm
         uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
         with:
-          version: 11
           run_install: false
       - name: Use Node.js 22
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
@@ -30,8 +29,9 @@ jobs:
           scope: '@radoslavirha'
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      # Temporary, need some workspace manager
       - name: Build workspaces
+        env:
+          TURBO_TELEMETRY_DISABLED: 1
         run: pnpm build
       - name: Install APM CLI
         uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad # v1.12.0

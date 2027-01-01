@@ -41,10 +41,8 @@ outputs:
 runs:
   using: composite
   steps:
-    - name: Use pnpm 11
+    - name: Use pnpm
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
-      with:
-        version: 11
     - name: Use Node.js 24
       uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
       with:
@@ -52,7 +50,9 @@ runs:
         cache: pnpm
     - name: Install dependencies
       shell: bash
-      run: pnpm install --frozen-lockfile
+      run: |
+        echo "TURBO_TELEMETRY_DISABLED=1" >> "$GITHUB_ENV"
+        pnpm install --frozen-lockfile
     # Workspace packages resolve each other through dist/, so tests need a build.
     - name: Build workspaces
       shell: bash

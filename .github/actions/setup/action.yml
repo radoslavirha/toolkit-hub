@@ -1,0 +1,42 @@
+name: Setup
+description: Prepare a checkout for a job with pnpm, Node, the dependencies and the cache of Turborepo.
+inputs:
+  turbo-cache:
+    description: >-
+      Name under which the job saves the cache of Turborepo. It starts from the last cache of this
+      name, else from the last `workspace`, which holds the builds of all packages. Without a name
+      the job has no such cache
+    default: ''
+runs:
+  using: composite
+  steps:
+    # The version stands in package.json.
+    - name: Use pnpm
+      uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+    - name: Use Node.js 24
+      uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        cache: pnpm
+    # Turborepo compares neither the version of Node nor these settings of the workspace.
+    - name: Name the cache of Turborepo
+      id: turbo
+      if: ${{ inputs.turbo-cache != '' }}
+      shell: bash
+      run: |
+        settings=$(yq 'del(.catalog, .catalogs)' pnpm-workspace.yaml | sha256sum | cut -c1-16)
+        echo "prefix=turbo-$RUNNER_OS-node$(node --version)-$settings" >> "$GITHUB_OUTPUT"
+    - name: Cache the results of Turborepo
+      if: ${{ inputs.turbo-cache != '' }}
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: .turbo/cache
+        key: ${{ steps.turbo.outputs.prefix }}-${{ inputs.turbo-cache }}-${{ github.sha }}
+        restore-keys: |
+          ${{ steps.turbo.outputs.prefix }}-${{ inputs.turbo-cache }}-
+          ${{ steps.turbo.outputs.prefix }}-workspace-
+    - name: Install dependencies
+      shell: bash
+      run: |
+        echo "TURBO_TELEMETRY_DISABLED=1" >> "$GITHUB_ENV"
+        pnpm install --frozen-lockfile

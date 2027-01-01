@@ -6,6 +6,11 @@ on:
     branches:
       - main
 
+# A new push to a pull request cancels the run of the older one. Runs on main never cancel each other.
+concurrency:
+  group: test-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
   # A merged pull request ran all of this on the same files. A direct push did not.
   already-tested:
@@ -23,39 +28,88 @@ jobs:
         continue-on-error: true
         uses: fkirc/skip-duplicate-actions@68d9818f695f5790eaca026a4c1531c4985ccc4b # v5.3.3
 
-  test:
-    name: Test
-    # Also runs when the check above failed or was skipped: a skipped required check counts as passed.
+  # A pull request checks the packages it affects, a direct push all of them.
+  changes:
+    name: Check changes
+    # Also runs when the check above failed or was skipped. So do the jobs below.
     needs: already-tested
     if: ${{ !cancelled() && needs.already-tested.outputs.tested != 'true' }}
     runs-on: ubuntu-latest
+    outputs:
+      packages: ${{ steps.select.outputs.packages }}
+    steps:
+      # A pull request is checked out merged into main. The first parent of that commit is main.
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 2
+      - name: Use pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      # No `cache: pnpm`: this job installs little, and would save that as the cache of all others.
+      - name: Use Node.js 24
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - name: Install Turborepo
+        run: pnpm install --frozen-lockfile --filter toolkit-hub
+      - name: Select the packages
+        id: select
+        # Named, because only then does an error inside a pipe fail the step.
+        shell: bash
+        env:
+          TURBO_SCM_BASE: HEAD^1
+          TURBO_TELEMETRY_DISABLED: 1
+        run: |
+          affected=''
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            # Turborepo sees a new version in a catalog, but no change of a setting such as `allowBuilds`.
+            before=$(git show HEAD^1:pnpm-workspace.yaml | yq 'del(.catalog, .catalogs)')
+            after=$(yq 'del(.catalog, .catalogs)' pnpm-workspace.yaml)
+            if [ "$before" = "$after" ]; then affected=--affected; fi
+          fi
+          # Not `pnpm exec`: it would first install what the step above left out.
+          packages=$(node_modules/.bin/turbo run lint test $affected --dry=json | jq -c '
+            [.tasks[] | select((.task == "lint" or .task == "test") and .command != "<NONEXISTENT>")
+              | .package | ltrimstr("@radoslavirha/")] | unique')
+          echo "Selected: $packages"
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+
+  check:
+    name: Code check => ${{ matrix.package }}
+    needs: changes
+    if: ${{ !cancelled() && needs.changes.result == 'success' && needs.changes.outputs.packages != '[]' }}
+    runs-on: ubuntu-latest
     strategy:
+      fail-fast: false
       matrix:
-        node-version: [24]
+        package: ${{ fromJSON(needs.changes.outputs.packages) }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Use pnpm 11
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup
+        uses: ./.github/actions/setup
         with:
-          version: 11
-      - name: Use Node.js ${{ matrix.node-version }}
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: ${{ matrix.node-version }}
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
-      # Temporary, need some workspace manager
-      - name: Build workspaces
-        id: build
-        run: pnpm build
-      - name: Lint workspaces
-        run: pnpm lint
-      # Also after a lint error, so that one run shows both.
-      - name: Test workspaces
-        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
-        run: pnpm test
+          # Not on main: a new pull request would start from the cache of this one package, which
+          # gets old, and not from the last `workspace`.
+          turbo-cache: ${{ github.event_name == 'pull_request' && matrix.package || '' }}
+      # Tests also after a lint error, so that one run shows both.
+      - name: Build, lint and test
+        env:
+          PACKAGE: ${{ matrix.package }}
+        run: pnpm exec turbo run build lint test --filter="@radoslavirha/$PACKAGE" --continue=dependencies-successful
+
+  scripts:
+    name: Repository scripts
+    needs: already-tested
+    if: ${{ !cancelled() && needs.already-tested.outputs.tested != 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup
+        uses: ./.github/actions/setup
+      - name: Test the scripts
+        run: pnpm test:scripts
 
   docs:
     name: Docs & APM metadata
@@ -65,17 +119,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - name: Use pnpm 11
-        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Setup
+        uses: ./.github/actions/setup
         with:
-          version: 11
-      - name: Use Node.js 24
-        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version: 24
-          cache: pnpm
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+          turbo-cache: workspace
       # Snippets import workspace packages by name, which resolve through each
       # package's exports map into dist/ — so the workspace has to be built first.
       - name: Build workspaces
@@ -108,3 +155,30 @@ jobs:
       # The committed .claude-plugin/marketplace.json matches what apm pack produces.
       - name: Check marketplace is up to date
         run: apm pack --check-clean
+
+  # The only required check, because the names of the package jobs change with each pull request.
+  ci-passed:
+    name: CI passed
+    needs: [changes, check, scripts, docs]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fail when a job failed or was cancelled
+        if: ${{ contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled') }}
+        run: exit 1
+
+  # Not a check. A pull request can read the cache of main, but not the one of another pull request.
+  save-builds:
+    name: Save the builds for new pull requests
+    needs: already-tested
+    if: ${{ !cancelled() && needs.already-tested.outputs.tested == 'true' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Setup
+        uses: ./.github/actions/setup
+        with:
+          turbo-cache: workspace
+      - name: Build workspaces
+        run: pnpm build

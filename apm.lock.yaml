@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2026-12-30T20:31:53.478786+00:00'
+generated_at: '2027-01-01T13:13:21.460075+00:00'
 apm_version: 0.28.0
 dependencies: []
 deployments:
@@ -173,7 +173,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:df461ccb310062adef1661d1a0044c9acd06be24cec72154272751f2ae2d41e8
+  content_hash: sha256:0c840a079d517665e75878b89132f3137d45a64f102f3c0d6edccdbec5685307
 local_deployed_files:
 - .agents/skills/agents-md
 - .agents/skills/agents-md/SKILL.md
@@ -205,4 +205,4 @@ local_deployed_file_hashes:
   .claude/rules/readmes.md: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
   .claude/skills/authoring-skills/SKILL.md: sha256:a295171387436fc4f5283cb797c4ab7987aadd25e2aa2b3f3cb3c40b12eb9cee
   .claude/skills/releasing-packages/SKILL.md: sha256:6c6558da42f66410b25a91dbb3d3dc9397c1517cae29014bf948efca570fca21
-  .claude/skills/writing-tests/SKILL.md: sha256:df461ccb310062adef1661d1a0044c9acd06be24cec72154272751f2ae2d41e8
+  .claude/skills/writing-tests/SKILL.md: sha256:0c840a079d517665e75878b89132f3137d45a64f102f3c0d6edccdbec5685307
