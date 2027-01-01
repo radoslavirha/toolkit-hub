@@ -89,7 +89,9 @@ jobs:
       - name: Setup
         uses: ./.github/actions/setup
         with:
-          turbo-cache: ${{ matrix.package }}
+          # Not on main: a new pull request would start from the cache of this one package, which
+          # gets old, and not from the last `workspace`.
+          turbo-cache: ${{ github.event_name == 'pull_request' && matrix.package || '' }}
       # Tests also after a lint error, so that one run shows both.
       - name: Build, lint and test
         env:
