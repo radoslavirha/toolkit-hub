@@ -1,5 +1,5 @@
 lockfile_version: '1'
-generated_at: '2027-01-01T13:13:21.460075+00:00'
+generated_at: '2027-01-01T20:19:12.920811+00:00'
 apm_version: 0.28.0
 dependencies: []
 deployments:
@@ -119,7 +119,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
+  content_hash: sha256:18bad8538a1a07a50a6dd98f25d0654af8717bf76fa218e15ab4eb4e167ed79a
 - kind: project-relative
   target: claude
   value: .claude/skills/authoring-skills
@@ -137,7 +137,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:a295171387436fc4f5283cb797c4ab7987aadd25e2aa2b3f3cb3c40b12eb9cee
+  content_hash: sha256:4dc8b95eef2d2298f6f08930e09a386bf6ffd788acba0bcdf6234678b629ee3f
 - kind: project-relative
   target: claude
   value: .claude/skills/releasing-packages
@@ -155,7 +155,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:6c6558da42f66410b25a91dbb3d3dc9397c1517cae29014bf948efca570fca21
+  content_hash: sha256:866e382aa9143e5ef98324ea88814d2022e0dce84b7cea924f21655affc1520c
 - kind: project-relative
   target: claude
   value: .claude/skills/writing-tests
@@ -173,7 +173,7 @@ deployments:
   owners:
   - .
   active_owner: .
-  content_hash: sha256:0c840a079d517665e75878b89132f3137d45a64f102f3c0d6edccdbec5685307
+  content_hash: sha256:4072c3f2739ada3901014a65e2f07f6cb7404fc1c4bb4d904bffeeb73f2db72d
 local_deployed_files:
 - .agents/skills/agents-md
 - .agents/skills/agents-md/SKILL.md
@@ -202,7 +202,7 @@ local_deployed_file_hashes:
   .agents/skills/tests/SKILL.md: sha256:a88d2d1e0e521666185d990ce1bfbf33b5b116cd8343c86e0f23b077fb7bf1c2
   .claude/rules/package-relations.md: sha256:ed443516f7688f18821cbf1c3d695e1b3d2a966cb6a1f396de3943ab14de25c2
   .claude/rules/package-source.md: sha256:6c8fa372aba9d6c7a5747cfb81cf569f1992a9fb77beeffc8b4755cea71fb142
-  .claude/rules/readmes.md: sha256:c7ec2b8dcf2fe343402e84caa5412b1963f68b1d29ec0b5dd54c8a1542215c00
-  .claude/skills/authoring-skills/SKILL.md: sha256:a295171387436fc4f5283cb797c4ab7987aadd25e2aa2b3f3cb3c40b12eb9cee
-  .claude/skills/releasing-packages/SKILL.md: sha256:6c6558da42f66410b25a91dbb3d3dc9397c1517cae29014bf948efca570fca21
-  .claude/skills/writing-tests/SKILL.md: sha256:0c840a079d517665e75878b89132f3137d45a64f102f3c0d6edccdbec5685307
+  .claude/rules/readmes.md: sha256:18bad8538a1a07a50a6dd98f25d0654af8717bf76fa218e15ab4eb4e167ed79a
+  .claude/skills/authoring-skills/SKILL.md: sha256:4dc8b95eef2d2298f6f08930e09a386bf6ffd788acba0bcdf6234678b629ee3f
+  .claude/skills/releasing-packages/SKILL.md: sha256:866e382aa9143e5ef98324ea88814d2022e0dce84b7cea924f21655affc1520c
+  .claude/skills/writing-tests/SKILL.md: sha256:4072c3f2739ada3901014a65e2f07f6cb7404fc1c4bb4d904bffeeb73f2db72d

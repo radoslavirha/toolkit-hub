@@ -22,7 +22,7 @@ Pick the package with the review log — never by date arithmetic or your own ch
 5. Immediately comment `<package-path> <current UTC timestamp>` on the log issue
    (`date -u +%FT%TZ`). This claims the package.
 Review that package in depth — all of its source, not just recent changes.
-Read its README and its skill (<package>/.apm/skills/) to learn the intended
+Read its README and its skill (<package>/skills/) to learn the intended
 contract. If you finish with time left (the job stops after 90 minutes), also
 check code changed in the last 7 days anywhere under tsed/, packages/ or react/.
 

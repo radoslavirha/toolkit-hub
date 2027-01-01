@@ -33,15 +33,6 @@ jobs:
         env:
           TURBO_TELEMETRY_DISABLED: 1
         run: pnpm build
-      - name: Install APM CLI
-        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad # v1.12.0
-        with:
-          setup-only: true
-          apm-version: '0.28.0'
-      # `pnpm run version` runs `apm pack`, which needs the dependency files
-      # restored into the gitignored .agents/ and .claude/ dirs.
-      - name: Install APM dependencies
-        run: apm install
       # Not GITHUB_TOKEN: checks of a pull request it opens or updates wait for an
       # approval by hand. Those of the app start by themselves.
       - name: Create release token

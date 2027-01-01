@@ -19,7 +19,7 @@ pnpm monorepo of published npm packages: `config/*` (shared tool configuration),
 | All tests | `pnpm test` (some packages need Docker) |
 | One test file | `pnpm --filter @radoslavirha/utils exec vitest run src/GeoUtils.spec.ts --coverage.enabled=false` |
 | Docs and skills | `pnpm check:doc-snippets` (after a build), `pnpm check:doc-links`, `pnpm check:agent-docs` |
-| Before a pull request | `pnpm verify`: lint, build, the APM version check, the docs checks and all tests |
+| Before a pull request | `pnpm verify`: lint, build, the docs checks and all tests |
 
 Without `--coverage.enabled=false` a run of one test file fails on the coverage threshold although the test passes.
 
@@ -41,11 +41,11 @@ re-proposing a design.
 | What holds for any task in this repo | this file |
 | What concerns one kind of file | a path-scoped rule in `.apm/instructions/`: `readmes`, `package-source`, `package-relations` |
 | A recipe for one task in this repo | a skill in `.apm/skills/` |
-| How to use one package, for agents | the skill in that package's `.apm/skills/` |
-| How to combine packages into a service | the skill `building-a-tsed-service` in `apm-plugins/tsed-service/` |
+| How to use one package, for agents | the skill in that package's `skills/`, published with it |
+| How to adopt the packages, or combine them into a service | the skills in `packages/agent-skills/skills/` |
 | How to use a package, for people | the README of the package |
 
-Recipes and rules for using the packages live in skills because consuming repositories install the skills through APM and
+Recipes and rules for using the packages live in skills because consuming repositories get the skills with the packages and
 never see this file. When you change a package, its README and its skill change with it.
 
 - **Never run `apm compile`.** This file is written by hand, and the command would generate it from the rules and
