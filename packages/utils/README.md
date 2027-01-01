@@ -126,3 +126,5 @@ would partly test this package instead.
 The rules live here rather than in `@radoslavirha/config-eslint` so that a rule and the method
 it recommends are always released together. Do not enable them in a project that does not
 depend on this package.
+
+<!-- Measuring CI. -->
