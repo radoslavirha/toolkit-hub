@@ -1,10 +1,9 @@
 {
     "name": "@radoslavirha/agent-skills",
     "version": "0.0.0",
-    "description": "Agent skills of the @radoslavirha toolkit packages, as a skill pack for the skills command line tool",
+    "description": "Agent skills for adopting the @radoslavirha toolkit packages and for building a Ts.ED service from them",
     "keywords": [
-        "agent-skills",
-        "skill-pack"
+        "agent-skills"
     ],
     "repository": {
         "type": "git",
@@ -15,37 +14,6 @@
         "package.json",
         "README.md",
         "skills"
-    ],
-    "skills": [
-        "npm:@radoslavirha/auth",
-        "npm:@radoslavirha/config-eslint",
-        "npm:@radoslavirha/config-tsdown",
-        "npm:@radoslavirha/config-typescript",
-        "npm:@radoslavirha/config-vitest",
-        "npm:@radoslavirha/health",
-        "npm:@radoslavirha/http-provider",
-        "npm:@radoslavirha/knowledge-base-links",
-        "npm:@radoslavirha/logger",
-        "npm:@radoslavirha/nginx-runtime",
-        "npm:@radoslavirha/otel",
-        "npm:@radoslavirha/react-auth",
-        "npm:@radoslavirha/react-runtime",
-        "npm:@radoslavirha/react-ui-kit",
-        "npm:@radoslavirha/redaction",
-        "npm:@radoslavirha/resilience",
-        "npm:@radoslavirha/tsed-auth",
-        "npm:@radoslavirha/tsed-common",
-        "npm:@radoslavirha/tsed-configuration",
-        "npm:@radoslavirha/tsed-health",
-        "npm:@radoslavirha/tsed-http-provider",
-        "npm:@radoslavirha/tsed-logger",
-        "npm:@radoslavirha/tsed-migrations",
-        "npm:@radoslavirha/tsed-mongoose",
-        "npm:@radoslavirha/tsed-platform",
-        "npm:@radoslavirha/tsed-request-signal",
-        "npm:@radoslavirha/tsed-swagger",
-        "npm:@radoslavirha/types",
-        "npm:@radoslavirha/utils"
     ],
     "engines": {
         "node": ">= 24",

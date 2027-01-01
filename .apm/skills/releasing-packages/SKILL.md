@@ -21,11 +21,10 @@ description: Use when releasing toolkit-hub packages, deciding whether a change 
 - Any change to a package's code
 - **A change to a package's skill** — it is published in the npm package, and consumers get it only
   with a release
-- **A new package with a skill** — a `minor` for `@radoslavirha/agent-skills` too, whose list names it
 - Not: repo tooling, workflows, root-level docs, `evals/`, the maintainer skills in `.apm/skills/`
 
 A release of `@radoslavirha/agent-skills` makes every repository that uses it check and build all it has,
-because the pack is a dependency of their root. So release it only for a changed list or one of its own skills.
+because it is a dependency of their root. So release it only when one of its own skills changed.
 
 ## Which dependents come along
 

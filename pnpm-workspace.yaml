@@ -11,6 +11,11 @@ allowBuilds:
   protobufjs: false
   ssh2: false
 
+# The skills of the packages are for the repositories that use them. Without this line every install lists each package
+# that another one depends on, and asks whether pnpm may link its skill here.
+skills:
+  dirs: []
+
 # What a published package names as a dependency or peer is a caret range: pnpm writes the entry into
 # the package, and an exact version gives an app with a newer patch a second copy of Ts.ED or an unmet
 # peer. Tools that no package publishes stay exact.

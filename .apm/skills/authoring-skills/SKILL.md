@@ -1,6 +1,6 @@
 ---
 name: authoring-skills
-description: Use when adding or editing any SKILL.md in toolkit-hub (package skills, the skill pack, the maintainer skills in .apm/skills) or an agent prompt in .github/claude, after changing a package's public API so its skill may be stale, when a skill does not trigger, or when adding eval cases for a skill. Says where a skill lives, how it gets into the npm package and the skill pack, which rules CI enforces, how to run evals, and how a skill change reaches consumers.
+description: Use when adding or editing any SKILL.md in toolkit-hub (package skills, the general skills in packages/agent-skills, the maintainer skills in .apm/skills) or an agent prompt in .github/claude, after changing a package's public API so its skill may be stale, when a skill does not trigger, or when adding eval cases for a skill. Says where a skill lives, how it gets into the npm package, which rules CI enforces, how to run evals, and how a skill change reaches consumers.
 ---
 
 # Authoring skills and agent prompts
@@ -13,14 +13,10 @@ description: Use when adding or editing any SKILL.md in toolkit-hub (package ski
 | Several packages, published (adoption, service assembly) | `packages/agent-skills/skills/` |
 | Maintaining this repo, never published | root `.apm/skills/` |
 
-A package publishes its skill itself, and `packages/agent-skills` is the list of all packages that have one: a skill pack for
-the `skills` command line tool. The skill of a new package needs both, and `pnpm check:agent-docs` fails without them:
+A package publishes its skill itself: `files` in its `package.json` names `skills`, and `pnpm check:agent-docs` fails without it.
+pnpm finds the skill by this path, and links it in a repository that has the package as a direct dependency and has approved it.
 
-- `"skills"` in `files` of the package's `package.json`,
-- `"npm:@radoslavirha/<package>"` in the field `skills` of `packages/agent-skills/package.json`, with a `minor` changeset for
-  the pack.
-
-**The pack never names a package as a dependency or a peer.** Every repository that uses it would install all of them.
+**`packages/agent-skills` names no other package as a dependency or a peer.** Every repository that uses it would install them.
 
 ## Rules for this repo
 
@@ -80,6 +76,5 @@ After a change under the root `.apm/`, also run `apm install` (APM CLI 0.28 or l
 
 ## Versions
 
-**A changed skill gets a changeset for its package** (see `releasing-packages`), and one in the pack a changeset for
-`@radoslavirha/agent-skills`. Say in it that no runtime code changed. Consumers get the skill with the next release of the
-package, not before.
+**A changed skill gets a changeset for its package** (see `releasing-packages`). Say in it that no runtime code changed.
+Consumers get the skill with the next release of the package, not before.

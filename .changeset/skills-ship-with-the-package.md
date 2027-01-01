@@ -30,4 +30,4 @@
 "@radoslavirha/utils": patch
 ---
 
-The agent skill of the package is part of the npm package now, in `skills/`. `@radoslavirha/agent-skills` links it into a repository. No runtime code changed.
+The agent skill of the package is part of the npm package now, in `skills/`. pnpm 12.11 or later links it into a repository that approves it: `pnpm approve <package>`. No runtime code changed.

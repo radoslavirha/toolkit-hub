@@ -8,10 +8,10 @@
 //   - `description`: non-empty, at most 1024 characters, no XML-like tags such as `<pkg>`
 //   - body: at most 500 lines
 //
-// Skill pack (packages/agent-skills): see skill-pack.mjs.
+// package.json: `files` names `skills` where the package has one.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
-import { skillPackProblems } from './skill-pack.mjs';
+import { unpublishedSkills } from './unpublished-skills.mjs';
 
 // Limits from Anthropic's skill authoring guidance; see the authoring-skills skill.
 const NAME_MAX = 64;
@@ -19,7 +19,6 @@ const DESCRIPTION_MAX = 1024;
 const SKILL_BODY_MAX_LINES = 500;
 
 const ROOTS = ['packages', 'config', 'react', 'tsed'];
-const PACK = join('packages', 'agent-skills');
 
 const skills = [];
 const collectSkills = (dir) => {
@@ -82,14 +81,14 @@ for (const file of skills) {
     }
 }
 
-// --- Skill pack -----------------------------------------------------------------------------
+// --- package.json ---------------------------------------------------------------------------
 
-const manifest = (dir) => JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
-const packages = packageDirs
-    .filter((dir) => dir !== PACK)
-    .map((dir) => ({ name: manifest(dir).name, files: manifest(dir).files, hasSkills: existsSync(join(dir, 'skills')) }));
-for (const { name, message } of skillPackProblems(packages, manifest(PACK).skills)) {
-    report(name, message);
+const packages = packageDirs.map((dir) => {
+    const { name, files } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    return { name, files, hasSkills: existsSync(join(dir, 'skills')) };
+});
+for (const name of unpublishedSkills(packages)) {
+    report(name, 'has a skill, but "files" in its package.json does not name "skills"');
 }
 
 console.log(`\n${skills.length} skill(s) checked, ${problems} problem(s)`);
