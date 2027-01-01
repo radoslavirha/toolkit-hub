@@ -23,6 +23,11 @@ pnpm monorepo of published npm packages: `config/*` (shared tool configuration),
 
 Without `--coverage.enabled=false` a run of one test file fails on the coverage threshold although the test passes.
 
+Turborepo runs build, lint and tests. Where neither a package nor anything it depends on changed, it repeats the
+earlier result from its cache. To really run them, for example when a test is unstable: `pnpm test --force`, or
+`pnpm --filter <package> test`, which goes past Turborepo. What a pull request runs is in
+[.github/development.md](.github/development.md#what-a-pull-request-runs).
+
 ## Design history
 
 Specs, past decisions and the reasons behind non-obvious code live in a private knowledge base, not

@@ -32,6 +32,9 @@ running the changed specs with and without the source change.
 - **One spec per source file:** new tests for `src/Foo.ts` go into the existing `src/Foo.spec.ts`, inside the
   matching `describe`. Never add a second spec for the same source file (`Foo.bug.spec.ts`, `Foo.alg.spec.ts`, ...)
 - **Test helpers/fixtures:** in the package's own `src/test/` (e.g. `src/test/TestMongoModel.ts`), excluded from coverage
+- **Only files of the own package:** Turborepo compares those and the dependencies. After a change of any other file it
+  would repeat the old result, and an environment variable from outside does not reach the test. If a test needs one of
+  them, name it in a `turbo.json` of the package
 
 ## Vitest configuration
 
