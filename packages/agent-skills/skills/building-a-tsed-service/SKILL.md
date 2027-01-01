@@ -6,13 +6,13 @@ description: Use when starting a new Ts.ED service, deciding which @radoslavirha
 # Building a Ts.ED service from the toolkit
 
 This is the assembly view. What each package does in detail belongs to its own skill
-(`using-tsed-platform`, `using-tsed-mongoose`, …), which comes with the package. Registry access, and
-what to do when a skill is missing, are in `adopting-toolkit-hub`.
+(`using-tsed-platform`, `using-tsed-mongoose`, …), which pnpm links once the package is approved.
+Registry access, approving a package, and what to do when a skill is missing are in `adopting-toolkit-hub`.
 
 Copy this checklist and tick it off:
 
 ```
-- [ ] 1. Shape picked, packages installed
+- [ ] 1. Shape picked, packages installed and approved, their skills are in .claude/skills
 - [ ] 2. Configuration schema and ConfigService defined
 - [ ] 3. Server class and bootstrap written in the order below
 - [ ] 4. Layers added top-down for the first endpoint or job
@@ -34,6 +34,8 @@ conventions nobody is following.
 
 ```bash
 pnpm --filter YOUR_SERVICE add @radoslavirha/tsed-platform @radoslavirha/tsed-configuration
+# Only those that pnpm just listed as awaiting approval
+pnpm approve @radoslavirha/tsed-platform @radoslavirha/tsed-configuration
 ```
 
 ## The layer order

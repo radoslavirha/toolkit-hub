@@ -18,13 +18,20 @@ It has no code, and it brings none of the other packages with it.
 
 ## Installation
 
-A repository needs it once, as a dev dependency of its root:
+A repository needs it once, as a dev dependency of its root, and pnpm 12.11 or later. First name the folder for the links:
+
+```yaml
+# pnpm-workspace.yaml
+skills:
+  dirs:
+    - .claude/skills
+```
 
 ```bash
 pnpm add -Dw @radoslavirha/agent-skills
 pnpm approve @radoslavirha/agent-skills
 ```
 
-pnpm 12.11 or later then links both skills into the repository. It links the skills of the other packages the same way, once
-each is approved. Where the links go, and what to do when one is missing, is in
+pnpm then links both skills into the repository. It links the skills of the other packages the same way, once each is
+approved. What to do when a link is missing is in
 [adopting-toolkit-hub](skills/adopting-toolkit-hub/SKILL.md#3-link-the-skills), for people as well as for agents.

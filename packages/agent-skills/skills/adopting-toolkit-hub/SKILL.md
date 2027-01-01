@@ -87,7 +87,8 @@ pnpm view @radoslavirha/utils versions
 ## 3. Link the skills
 
 **Once per repository:** name the folder for the links in `pnpm-workspace.yaml`. Without it pnpm only uses folders that exist
-already, so a fresh checkout gets no links.
+already, and creates one only when a coding agent runs it. So links in your own session do not prove that the setting is there:
+a fresh checkout and CI get none.
 
 ```yaml
 # pnpm-workspace.yaml - committed
@@ -118,7 +119,9 @@ permissions:
     skills: true
 ```
 
-- **Name the packages, never use `--all`.** It approves whatever waits, also skills and build scripts of other authors.
+- **Name only packages that pnpm lists as awaiting approval.** With one in the call that is approved already, the whole call
+  fails and none is linked.
+- **Never use `--all`.** It approves whatever waits, also skills and build scripts of other authors.
 - **Only a direct dependency has a skill here.** A package that comes along with another one is not offered. When code imports
   it, add it to that workspace member, then approve it.
 - **pnpm lists its links in `.claude/skills/.gitignore`.** Commit that file, unless the repository ignores the folder anyway.
