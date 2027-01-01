@@ -6,8 +6,8 @@ description: Use when starting a new Ts.ED service, deciding which @radoslavirha
 # Building a Ts.ED service from the toolkit
 
 This is the assembly view. What each package does in detail belongs to its own skill
-(`using-tsed-platform`, `using-tsed-mongoose`, …) — install those for the packages you
-actually depend on. Registry access and skill installation are in `adopting-toolkit-hub`.
+(`using-tsed-platform`, `using-tsed-mongoose`, …), which comes with the package. Registry access, and
+what to do when a skill is missing, are in `adopting-toolkit-hub`.
 
 Copy this checklist and tick it off:
 

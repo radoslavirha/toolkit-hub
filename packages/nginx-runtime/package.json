@@ -18,7 +18,8 @@
         "conf.d",
         "docker-entrypoint.d",
         "package.json",
-        "README.md"
+        "README.md",
+        "skills"
     ],
     "scripts": {
         "build": "true",

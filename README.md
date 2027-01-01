@@ -43,6 +43,7 @@ under the `@radoslavirha` scope.
 | [tsed-platform](tsed/platform/README.md) | server bootstrap, middleware and strict request validation |
 | [tsed-request-signal](tsed/request-signal/README.md) | an `AbortSignal` that aborts when the client disconnects |
 | [tsed-swagger](tsed/swagger/README.md) | Swagger UI with one OpenAPI document for each API version |
+| [agent-skills](packages/agent-skills/README.md) | the skills of all these packages for coding agents, linked by `pnpm install` |
 
 ## Installation
 

@@ -1,4 +1,9 @@
 # Packages
+'@radoslavirha/agent-skills':
+- changed-files:
+  - any-glob-to-any-file:
+    - 'packages/agent-skills/**'
+
 '@radoslavirha/config-eslint':
 - changed-files:
   - any-glob-to-any-file:
