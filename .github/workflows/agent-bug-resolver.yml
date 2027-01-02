@@ -22,103 +22,15 @@ permissions:
   contents: read
 
 jobs:
-  resolve:
-    name: Resolve a bug
-    if: >-
-      github.event_name != 'issues'
-      || (github.event.label.name == 'agent-todo'
-        && github.event.sender.login == 'radoslavirha')
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
-    cache-mode: read
-    steps:
-      - name: Create agent token
-        id: app-token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: |
-            toolkit-hub
-            homelab-apps
-          permission-contents: write
-          permission-issues: write
-          permission-pull-requests: write
-          permission-checks: read
-          permission-actions: read
-      # As long as the owner merges them all: at most 3 agent PRs a night, up to 5
-      # when the extra ones are tiny. Runs the owner starts (agent-todo label,
-      # manual dispatch) aren't capped.
-      - name: Check daily PR budget
-        id: budget
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          EVENT: ${{ github.event_name }}
-          AGENT_MERGE: ${{ vars.AGENT_MERGE }}
-        run: |
-          opened=$(gh pr list -R "$GITHUB_REPOSITORY" --label agent-pr --state all \
-            --search "created:>=$(date -u -d '12 hours ago' +%FT%TZ)" --json number --jq length)
-          if [ "$EVENT" != schedule ]; then mode=owner
-          elif [ "$AGENT_MERGE" = on ]; then mode=normal
-          elif [ "$opened" -ge 5 ]; then mode=skip
-          elif [ "$opened" -ge 3 ]; then mode=tiny
-          else mode=normal; fi
-          echo "Agent PRs opened in the last 12 h: $opened -> $mode"
-          echo "opened=$opened" >> "$GITHUB_OUTPUT"
-          echo "mode=$mode" >> "$GITHUB_OUTPUT"
-      - name: Checkout repository
-        if: steps.budget.outputs.mode != 'skip'
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          fetch-depth: 0
-      - name: Agent setup
-        if: steps.budget.outputs.mode != 'skip'
-        id: setup
-        uses: ./.github/actions/agent-setup
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          app-slug: ${{ steps.app-token.outputs.app-slug }}
-          knowledge-bases: ${{ secrets.KB_AGENT_CONFIG }}
-          knowledge-base-password: ${{ secrets.KB_AGENT_APP_PASSWORD }}
-          prompt: bug-resolver.md
-      - name: Run Claude
-        if: steps.budget.outputs.mode != 'skip'
-        id: claude
-        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ steps.app-token.outputs.token }}
-          bot_id: ${{ steps.setup.outputs.bot-id }}
-          bot_name: ${{ steps.setup.outputs.bot-name }}
-          display_report: false
-          prompt: |
-            ${{ steps.setup.outputs.prompt }}
-
-            # Budget
-            - Agent PRs opened tonight: ${{ steps.budget.outputs.opened }}
-            - Mode: ${{ steps.budget.outputs.mode }}
-          settings: '{"env":{"BASH_DEFAULT_TIMEOUT_MS":"600000"}}'
-          claude_args: |
-            --model claude-sonnet-5-6
-            --effort medium
-            ${{ steps.setup.outputs.claude-args }}
-      # This repo is public, and the action's own report would publish every tool
-      # result. The summary gets the agent's last message only; the log says which
-      # MCP servers the run had and how often it called them.
-      - name: Write summary
-        if: always() && steps.claude.outputs.execution_file != ''
-        env:
-          REPORT: ${{ steps.claude.outputs.execution_file }}
-        run: |
-          jq -r 'map(select(.type == "result")) | last
-            | .result // "No final message (\(.subtype // "run cut off"))."' "$REPORT" >> "$GITHUB_STEP_SUMMARY"
-          jq -r '[.[] | select(.type == "assistant") | .message.content[]?
-              | select(.type == "tool_use") | .name] as $calls
-            | map(select(.type == "system" and .subtype == "init")) | first | .mcp_servers[]?
-            | .name as $name
-            | "MCP server \($name): \(.status) at start, \([$calls[]
-              | select(startswith("mcp__\($name)__"))] | length) calls"' "$REPORT"
+  agent:
+    name: Agent
+    uses: ./.github/workflows/shared-agent-bug-resolver.yml
+    with:
+      repositories: |
+        toolkit-hub
+        homelab-apps
+    secrets:
+      AGENT_APP_PRIVATE_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      KB_AGENT_CONFIG: ${{ secrets.KB_AGENT_CONFIG }}
+      KB_AGENT_APP_PASSWORD: ${{ secrets.KB_AGENT_APP_PASSWORD }}

@@ -1,8 +1,9 @@
 ---
 name: Agent setup
 description: >-
-  Prepare a checkout for a Claude agent workflow: toolchain, dependencies,
-  build, skills, the labels agents use, the MCP servers, and the prompt to run.
+  Prepare a checkout for a Claude agent workflow: toolchain, registry auth,
+  dependencies, build, skills, the labels agents use, the MCP servers, and the
+  prompt to run. The checkout can be of any repository that has the agents.
 inputs:
   token:
     description: GitHub App installation token
@@ -10,6 +11,11 @@ inputs:
   app-slug:
     description: GitHub App slug, for the bot's git identity
     required: true
+  packages-token:
+    description: >-
+      Token with read:packages, for @radoslavirha/* on GitHub Packages. Only for a
+      repository that installs them from there
+    default: ''
   knowledge-bases:
     description: >-
       Where the knowledge bases are and how to sign in, as JSON on one line:
@@ -41,6 +47,7 @@ outputs:
 runs:
   using: composite
   steps:
+    # The version stands in package.json.
     - name: Use pnpm
       uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
     - name: Use Node.js 24
@@ -48,6 +55,15 @@ runs:
       with:
         node-version: 24
         cache: pnpm
+        registry-url: ${{ inputs.packages-token != '' && 'https://npm.pkg.github.com/' || '' }}
+        scope: '@radoslavirha'
+    # In the user's config, so that pnpm in the agent's own shell can install too.
+    - name: Configure pnpm auth token
+      if: inputs.packages-token != ''
+      shell: bash
+      env:
+        PACKAGES_TOKEN: ${{ inputs.packages-token }}
+      run: pnpm config set //npm.pkg.github.com/:_authToken "$PACKAGES_TOKEN"
     - name: Install dependencies
       shell: bash
       run: |
@@ -62,10 +78,14 @@ runs:
       with:
         setup-only: true
         apm-version: '0.28.0'
-    # Skills help but aren't required; prompts fall back to .apm/skills/*/SKILL.md.
+    # Skills and rules help but aren't required: agents can read them in .apm/.
+    # Another apm version than the one that wrote apm.lock.yaml rewrites it. Put it back, or
+    # the agent commits the change and its pull request conflicts with main.
     - name: Install APM dependencies
       shell: bash
-      run: apm install || echo "::warning::apm install failed — agents read skills from .apm/skills"
+      run: |
+        apm install || echo "::warning::apm install failed — agents read the skills and rules in .apm/"
+        git restore apm.lock.yaml
     - name: Resolve bot identity
       id: bot
       shell: bash
@@ -80,8 +100,8 @@ runs:
       env:
         GH_TOKEN: ${{ inputs.token }}
       run: |
-        for l in agent-found agent-review-log agent-in-progress agent-needs-human \
-                 agent-cannot-reproduce agent-pr agent-upstream agent-todo debt no-regression-test; do
+        for l in bug agent-found agent-review-log agent-in-progress agent-needs-human \
+                 agent-cannot-reproduce agent-pr agent-upstream agent-todo debt no-regression-test needs-e2e; do
           gh label create "$l" -R "$GITHUB_REPOSITORY" 2>/dev/null || true
         done
     # Outside the checkout, so that nothing the agent checks out or edits replaces them.
