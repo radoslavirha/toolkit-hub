@@ -43,10 +43,12 @@ its own instructions. Keep that property:
   requests are found with `agent-search` and read with `agent-thread`, never with `gh` itself, so that text
   by strangers does not reach an agent.
 - For a convention, name the skill or rule and its path under `.apm/`, because `apm install` is allowed to fail in CI.
-- `reviewer.md` answers in the form of `reviewer.schema.json`, and `review-answer.sh` in `agent-setup` drops a verdict that
-  does not follow from the answers. Change the three together.
-- The scripts in `agent-setup` are the same files in radoslavirha/homelab-apps, and only this repository tests them
-  (`scripts/agent-scripts.test.mjs`). Change both.
+- `reviewer.md` answers in the form of `reviewer.schema.json`, and `review-answer.sh` drops a verdict that does not follow
+  from the answers. Change the three together. Schema and script lie in `agent-setup`.
+- Only this repository tests the scripts in `agent-setup` (`scripts/agent-scripts.test.mjs`). As long as
+  radoslavirha/homelab-apps has copies of them, change those too, and in any case its own `reviewer.md` when the form of the
+  answer changes.
+- The workflows of the agents are shared too: see "Shared agent workflows" in `AGENTS.md`.
 
 ## Evals
 
