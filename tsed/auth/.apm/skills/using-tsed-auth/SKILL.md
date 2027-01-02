@@ -43,6 +43,7 @@ export class OrdersController {
 - **`@Authenticate` goes on the controller class,** so that a route added later is protected from its first line.
 - **A controller without it is public, and nothing says so:** no error, no log line, no failing build. The same goes for the
   routes that a subclass adds to a guarded parent.
+- **On a route that a subclass inherits,** the parent's `@Authenticate` stays, and the `@RequireRoles` of both apply.
 - **To open a route, put `@Anonymous()` on it.** Never move `@Authenticate` from the class to the other methods for that.
 - **On a method, `@Authenticate` replaces the one of the class,** while `@RequireRoles` adds to it.
 

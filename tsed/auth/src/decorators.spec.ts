@@ -1,10 +1,14 @@
-import { describe, expect, it } from 'vitest';
+import SuperTest from 'supertest';
+import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { Store } from '@tsed/core';
-import { SpecTypes, getSpec } from '@tsed/schema';
+import { Controller } from '@tsed/di';
+import { PlatformTest } from '@tsed/platform-http/testing';
+import { PathParams } from '@tsed/platform-params';
+import { Get, Returns, SpecTypes, getSpec } from '@tsed/schema';
 import { AuthGuard } from './AuthGuard.js';
-import { TEST_METHOD } from '@radoslavirha/auth/testing';
+import { TEST_METHOD, TestTokenMinter } from '@radoslavirha/auth/testing';
 import { SwaggerSecurityScheme } from '@radoslavirha/tsed-swagger';
-import { Authenticate, BEARER_JWT_SCHEME } from './decorators.js';
+import { Authenticate, BEARER_JWT_SCHEME, CurrentPrincipal, RequireRoles } from './decorators.js';
 import { DocumentedController } from './test/DocumentedController.js';
 import { EmptyController } from './test/EmptyController.js';
 import { ExplicitController } from './test/ExplicitController.js';
@@ -14,7 +18,13 @@ import { OpenController } from './test/OpenController.js';
 import { PartlyProtectedController } from './test/PartlyProtectedController.js';
 import { ProtectedController } from './test/ProtectedController.js';
 import { RoledController } from './test/RoledController.js';
+import { TestServer } from './test/TestServer.js';
+import type { Principal } from '@radoslavirha/auth';
 import type { AuthGuardOptions } from './AuthGuard.js';
+
+/** `Authorization` of a caller the test server trusts, holding these roles. */
+const callerWith = async (...roles: string[]): Promise<string> =>
+    `Bearer ${await TestTokenMinter.mint({ subject: 'jdoe', claims: { roles } })}`;
 
 const guardOptionsOn = (property: string): AuthGuardOptions | undefined =>
     Store.fromMethod(ProtectedController, property).get(AuthGuard) as AuthGuardOptions | undefined;
@@ -229,5 +239,163 @@ describe('generated OpenAPI — @RequireRoles', () => {
 
     it('adds no vendor extension for the roles', () => {
         expect(JSON.stringify(roled)).not.toMatch(/"x-/);
+    });
+});
+
+describe('a guarded controller that extends another', () => {
+    @Controller('/reports')
+    @Authenticate(TEST_METHOD)
+    class ReportsController {
+        @Get('/')
+        list(): string {
+            return 'list';
+        }
+    }
+
+    @Controller('/admin-reports')
+    @Authenticate(TEST_METHOD)
+    @RequireRoles('reports.admin')
+    class AdminReportsController extends ReportsController {
+        @Get('/own')
+        own(): string {
+            return 'own';
+        }
+    }
+
+    class ItemRoutes {
+        @(Returns(201, String))
+        @Get('/:id')
+        read(@PathParams('id') id: string, @CurrentPrincipal() principal: Principal | undefined): string {
+            return `${id} ${principal?.subject}`;
+        }
+    }
+
+    @Controller('/items')
+    @Authenticate(TEST_METHOD)
+    class ItemsController extends ItemRoutes {}
+
+    @Controller('/base')
+    @Authenticate(TEST_METHOD)
+    @RequireRoles('base.reader')
+    class BaseRoutes {
+        @Get('/')
+        list(): string {
+            return 'list';
+        }
+    }
+
+    @Controller('/derived')
+    @Authenticate('OPEN')
+    @RequireRoles('derived.reader')
+    class DerivedController extends BaseRoutes {}
+
+    class ListRoutes {
+        @Get('/')
+        list(): string {
+            return 'list';
+        }
+    }
+
+    @Controller('/public-items')
+    class PublicItemsController extends ListRoutes {}
+
+    @Controller('/guarded-items')
+    @Authenticate(TEST_METHOD)
+    class GuardedItemsController extends ListRoutes {}
+
+    beforeEach(PlatformTest.bootstrap(TestServer, {
+        mount: { '/': [ReportsController, AdminReportsController, PublicItemsController, GuardedItemsController, ItemsController, DerivedController] }
+    }));
+    afterEach(PlatformTest.reset);
+
+    it.each([
+        { path: '/reports', status: 200 },
+        { path: '/admin-reports/own', status: 403 },
+        { path: '/admin-reports', status: 403 }
+    ])('asks for the role of the subclass on its own and on inherited routes: $path', async ({ path, status }) => {
+        expect.assertions(1);
+
+        const response = await SuperTest(PlatformTest.callback()).get(path).set('Authorization', await callerWith('reports.reader'));
+
+        expect(response.status).toBe(status);
+    });
+
+    it('keeps the method and the roles of the parent on an inherited route, and adds the roles of the subclass', async () => {
+        expect.assertions(3);
+
+        const get = async (authorization?: string) => {
+            const request = SuperTest(PlatformTest.callback()).get('/derived');
+
+            return (await (authorization ? request.set('Authorization', authorization) : request)).status;
+        };
+
+        expect(await get()).toBe(401);
+        expect(await get(await callerWith('derived.reader'))).toBe(403);
+        expect(await get(await callerWith('base.reader', 'derived.reader'))).toBe(200);
+    });
+
+    it('admits a signed-in caller to a route inherited from an unguarded base', async () => {
+        expect.assertions(1);
+
+        const response = await SuperTest(PlatformTest.callback()).get('/guarded-items').set('Authorization', await callerWith());
+
+        expect(response.status).toBe(200);
+    });
+
+    it('leaves another subclass of the same base as it is', async () => {
+        expect.assertions(1);
+
+        const response = await SuperTest(PlatformTest.callback()).get('/public-items');
+
+        expect(response.status).toBe(200);
+    });
+
+    it('documents the requirement of a subclass on its own inherited route only', () => {
+        expect.assertions(3);
+        const operationOf = (token: typeof ReportsController | typeof PublicItemsController, path: string) =>
+            (getSpec(token, { specType: SpecTypes.OPENAPI }) as {
+                paths: Record<string, Record<string, { security?: unknown[]; responses?: Record<string, unknown> }>>;
+            }).paths[path]?.['get'];
+
+        expect(Object.keys(operationOf(AdminReportsController, '/admin-reports')?.responses ?? {})).toContain('403');
+        expect(Object.keys(operationOf(ReportsController, '/reports')?.responses ?? {})).not.toContain('403');
+        expect(operationOf(PublicItemsController, '/public-items')?.security).toBeUndefined();
+    });
+
+    it('keeps the parameters, the status and the caller of an inherited route', async () => {
+        expect.assertions(2);
+
+        const response = await SuperTest(PlatformTest.callback()).get('/items/42').set('Authorization', await callerWith());
+
+        expect(response.status).toBe(201);
+        expect(response.text).toBe('42 jdoe');
+    });
+
+    it('keeps what the parent declared on a route, and changes nothing of it', () => {
+        expect.assertions(3);
+
+        class CreateRoutes {
+            @Get('/created')
+            @(Returns(201, String).Description('Made.'))
+            @(Returns(403).Description('Closed.'))
+            create(): string {
+                return 'created';
+            }
+        }
+
+        @Controller('/open-creator')
+        class OpenCreatorController extends CreateRoutes {}
+
+        @Controller('/guarded-creator')
+        @Authenticate(TEST_METHOD)
+        @RequireRoles('creator')
+        class GuardedCreatorController extends CreateRoutes {}
+
+        const responsesOf = (token: typeof OpenCreatorController, path: string) => specOf(token).paths[path]?.['get']?.responses ?? {};
+        const guarded = responsesOf(GuardedCreatorController, '/guarded-creator/created');
+
+        expect(Object.keys(guarded)).toEqual(['201', '401', '403', '503']);
+        expect(guarded['403']?.description).toContain('creator');
+        expect(responsesOf(OpenCreatorController, '/open-creator/created')['403']?.description).toBe('Closed.');
     });
 });

@@ -7,6 +7,7 @@ import { AuthGuard } from './AuthGuard.js';
 import type { AuthGuardOptions } from './AuthGuard.js';
 import { PrincipalPipe } from './PrincipalPipe.js';
 import { RoleRequirements } from './RoleRequirements.js';
+import { separateInheritedEndpoints } from './separateInheritedEndpoints.js';
 
 /**
  * The name of the OpenAPI security scheme these decorators reference.
@@ -68,7 +69,11 @@ export const BEARER_JWT_SCHEME = 'BEARER_JWT';
  * never configured a method fail at boot instead of at the first request.
  */
 export const Authenticate = (...methods: [string, ...string[]]): ClassDecorator & MethodDecorator =>
-    useDecorators(UseAuth(AuthGuard, { methods: AuthGuard.encodeMethods(methods) }), documentAuth()) as ClassDecorator & MethodDecorator;
+    useDecorators(
+        separateInheritedEndpoints(),
+        UseAuth(AuthGuard, { methods: AuthGuard.encodeMethods(methods) }),
+        documentAuth()
+    ) as ClassDecorator & MethodDecorator;
 
 /**
  * Requires the caller to hold at least one of these roles.
@@ -124,7 +129,11 @@ export const Authenticate = (...methods: [string, ...string[]]): ClassDecorator 
  * It would render, and it would be wrong.
  */
 export const RequireRoles = (...roles: string[]): ClassDecorator & MethodDecorator =>
-    useDecorators(UseAuth(AuthGuard, { roles: [roles] }), documentRoles()) as ClassDecorator & MethodDecorator;
+    useDecorators(
+        separateInheritedEndpoints(),
+        UseAuth(AuthGuard, { roles: [roles] }),
+        documentRoles()
+    ) as ClassDecorator & MethodDecorator;
 
 /**
  * Puts the `403` on every method, reading the *effective* requirement.

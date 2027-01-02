@@ -71,7 +71,8 @@ The app installs `@radoslavirha/tsed-logger`: the package logs through the app's
 - **`@Authenticate` goes on the class, not on methods.** A route added later is then protected from its first line.
   `@Anonymous()` is the visible exception, next to the route it opens.
 - **On every controller class, also on one that extends another.** The one on the parent covers the routes that are
-  inherited, not those the subclass adds.
+  inherited, not those the subclass adds. On an inherited route the parent's `@Authenticate` stays, the subclass's counts
+  where the parent has none, and the `@RequireRoles` of both apply. The parent and its other subclasses stay as they are.
 - **Several methods mean "any of these",** tried in the order given: `@Authenticate(AuthMethod.Idp, AuthMethod.Device)`.
 - **On a method it replaces the one of the class.** A route that admits one method more names them all.
 - **An `@Anonymous()` route has no caller,** also when a valid token was sent: the guard does not look at it.
