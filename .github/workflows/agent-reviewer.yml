@@ -45,7 +45,7 @@ jobs:
       merge-method: merge
     secrets:
       AGENT_APP_PRIVATE_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-      # Empty here: it exists only in the environment that the job `act` names, and gets its value there.
+      # Looks empty here. Without this line the job `act` has no key, and no error says so.
       AGENT_MERGE_APP_PRIVATE_KEY: ${{ secrets.AGENT_MERGE_APP_PRIVATE_KEY }}
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       KB_AGENT_CONFIG: ${{ secrets.KB_AGENT_CONFIG }}

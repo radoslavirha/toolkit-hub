@@ -46,8 +46,8 @@ on:
         required: false
       AGENT_MERGE_APP_PRIVATE_KEY:
         description: >-
-          Key of the GitHub App that may merge. It exists only in the environment `agent-merge` of the caller, which the
-          job `act` names. The caller has to pass it all the same, or it is empty without an error
+          Key of the GitHub App that may merge, for the job `act`. Pass it by name, also when it looks empty in the
+          caller: without it that job has no key, and no error says so
         required: false
 
 permissions:
