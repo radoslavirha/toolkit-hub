@@ -1,5 +1,14 @@
 # @radoslavirha/tsed-migrations
 
+## 0.5.2
+
+### Patch Changes
+
+- [#553](https://github.com/radoslavirha/toolkit-hub/pull/553) [`4fa3300`](https://github.com/radoslavirha/toolkit-hub/commit/4fa330047359716eb14de3189776f7c8e2991ad6) Thanks [@radoslavirha](https://github.com/radoslavirha)! - The agent skill of the package is part of the npm package now, in `skills/`. pnpm 12.11 or later links it into a repository that approves it: `pnpm approve <package>`. No runtime code changed.
+- Updated dependencies [[`4fa3300`](https://github.com/radoslavirha/toolkit-hub/commit/4fa330047359716eb14de3189776f7c8e2991ad6)]:
+  - @radoslavirha/tsed-logger@0.8.8
+  - @radoslavirha/utils@0.12.2
+
 ## 0.5.1
 
 ### Patch Changes

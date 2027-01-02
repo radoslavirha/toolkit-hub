@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/agent-skills",
-    "version": "0.0.0",
+    "version": "0.1.0",
     "description": "Agent skills for adopting the @radoslavirha toolkit packages and for building a Ts.ED service from them",
     "keywords": [
         "agent-skills"
