@@ -3,7 +3,6 @@ import { copyFileSync, mkdirSync, mkdtempSync, readdirSync, rmSync } from 'node:
 import { createRequire } from 'node:module';
 import path from 'node:path';
 import { PlatformTest } from '@tsed/platform-http/testing';
-import { minify } from 'html-minifier-terser';
 import SuperTest from 'supertest';
 import { build } from 'tsdown';
 import { describe, beforeEach, afterEach, expect, it, vi } from 'vitest';
@@ -63,12 +62,12 @@ describe('SwaggerController', () => {
 
         const response = await request.get('/').set('Host', 'api.example.com');
 
-        const minified = await minify(response.text, { collapseWhitespace: true });
+        const html = response.text.replace(/>\s+</g, '><');
 
-        expect(minified).toContain(`<title>My API 1.0.0</title>`);
-        expect(minified).toContain(`<h1>My API 1.0.0</h1>`);
-        expect(minified).toContain(`<li><a href="http://api.example.com/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
-        expect(minified).toContain(`<li><a href="http://api.example.com/v2/docs/"><span>API v2</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<title>My API 1.0.0</title>`);
+        expect(html).toContain(`<h1>My API 1.0.0</h1>`);
+        expect(html).toContain(`<li><a href="http://api.example.com/v1/docs/"><span>API v1</span><span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<li><a href="http://api.example.com/v2/docs/"><span>API v2</span><span>OpenSpec 3.0.3</span></a></li>`);
         expect(new Set(response.text.match(/\/\/[\w.-]+/g))).toStrictEqual(new Set(['//api.example.com']));
         expect(response.status).toStrictEqual(200);
     });
@@ -114,12 +113,12 @@ describe('SwaggerController', () => {
 
         const response = await request.get('/').set('Host', 'api.example.com');
 
-        const minified = await minify(response.text, { collapseWhitespace: true });
+        const html = response.text.replace(/>\s+</g, '><');
 
-        expect(minified).toContain(`<title>My API 1.0.0</title>`);
-        expect(minified).toContain(`<h1>My API 1.0.0</h1>`);
-        expect(minified).toContain(`<li><a href="https://api.public-url.com/path/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
-        expect(minified).toContain(`<li><a href="https://api.public-url.com/path/v2/docs/"><span>API v2</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<title>My API 1.0.0</title>`);
+        expect(html).toContain(`<h1>My API 1.0.0</h1>`);
+        expect(html).toContain(`<li><a href="https://api.public-url.com/path/v1/docs/"><span>API v1</span><span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<li><a href="https://api.public-url.com/path/v2/docs/"><span>API v2</span><span>OpenSpec 3.0.3</span></a></li>`);
         expect(response.status).toStrictEqual(200);
     });
 
@@ -151,10 +150,10 @@ describe('SwaggerController', () => {
 
         const response = await request.get('/').set('Host', 'api.example.com');
 
-        const minified = await minify(response.text, { collapseWhitespace: true });
+        const html = response.text.replace(/>\s+</g, '><');
 
-        expect(minified).toContain(`<link rel="icon" href="https://api.public-url.com/path/favicon.ico">`);
-        expect(minified).toContain(`<li><a href="https://api.public-url.com/path/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<link rel="icon" href="https://api.public-url.com/path/favicon.ico">`);
+        expect(html).toContain(`<li><a href="https://api.public-url.com/path/v1/docs/"><span>API v1</span><span>OpenSpec 3.0.3</span></a></li>`);
         expect(response.status).toStrictEqual(200);
     });
 
@@ -185,10 +184,10 @@ describe('SwaggerController', () => {
 
         const response = await request.get('/').set('Host', 'api.example.com').set('X-Forwarded-Proto', 'https, http');
 
-        const minified = await minify(response.text, { collapseWhitespace: true });
+        const html = response.text.replace(/>\s+</g, '><');
 
-        expect(minified).toContain(`<link rel="icon" href="https://api.example.com/favicon.ico">`);
-        expect(minified).toContain(`<li><a href="https://api.example.com/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).toContain(`<link rel="icon" href="https://api.example.com/favicon.ico">`);
+        expect(html).toContain(`<li><a href="https://api.example.com/v1/docs/"><span>API v1</span><span>OpenSpec 3.0.3</span></a></li>`);
         expect(response.status).toStrictEqual(200);
     });
 
@@ -219,10 +218,10 @@ describe('SwaggerController', () => {
 
         const response = await request.get('/').set('Host', 'api.example.com').set('X-Forwarded-Proto', 'javascript:alert(document.domain)//');
 
-        const minified = await minify(response.text, { collapseWhitespace: true });
+        const html = response.text.replace(/>\s+</g, '><');
 
-        expect(minified).not.toContain('href="javascript:');
-        expect(minified).toContain(`<li><a href="http://api.example.com/v1/docs/"><span>API v1</span> <span>OpenSpec 3.0.3</span></a></li>`);
+        expect(html).not.toContain('href="javascript:');
+        expect(html).toContain(`<li><a href="http://api.example.com/v1/docs/"><span>API v1</span><span>OpenSpec 3.0.3</span></a></li>`);
         expect(response.status).toStrictEqual(200);
     });
 
