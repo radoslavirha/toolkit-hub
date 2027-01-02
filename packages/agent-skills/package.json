@@ -1,0 +1,30 @@
+{
+    "name": "@radoslavirha/agent-skills",
+    "version": "0.0.0",
+    "description": "Agent skills for adopting the @radoslavirha toolkit packages and for building a Ts.ED service from them",
+    "keywords": [
+        "agent-skills"
+    ],
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/radoslavirha/toolkit-hub.git"
+    },
+    "license": "MIT",
+    "files": [
+        "package.json",
+        "README.md",
+        "skills"
+    ],
+    "engines": {
+        "node": ">= 24",
+        "pnpm": ">= 11.26"
+    },
+    "os": [
+        "darwin",
+        "linux"
+    ],
+    "publishConfig": {
+        "registry": "https://npm.pkg.github.com"
+    },
+    "README": "README.md"
+}

@@ -1,33 +1,30 @@
 ---
 name: releasing-packages
-description: Use when releasing toolkit-hub packages, deciding whether a change needs a changeset, writing a changeset file, reviewing a Version Packages PR, or investigating why apm.yml and marketplace.json versions disagree with package.json. Explains what triggers versioning, what runs during it, and what must never be hand-edited.
+description: Use when releasing toolkit-hub packages, deciding whether a change needs a changeset, writing a changeset file, or reviewing a Version Packages PR. Explains what triggers versioning, what runs during it, and which dependents are released along.
 ---
 
 # Releasing packages
-
-Changesets drives versions; APM metadata rides along automatically.
 
 ## The chain
 
 1. **You add a changeset** — a `.changeset/<name>.md` file naming the packages and bump
    types. It travels in the feature PR.
 2. **Merge to `main`** → `release.yml` runs `changesets/action` (v2):
-   - **Changesets present** → runs `pnpm run version`, which is
-     `changeset version && pnpm sync:apm-versions && pnpm build:marketplace`, and opens the
-     **Version Packages** PR containing bumped `package.json` files, CHANGELOGs, each
-     package's `apm.yml`, and a regenerated `.claude-plugin/marketplace.json`.
+   - **Changesets present** → runs `pnpm run version` and opens the **Version Packages** PR with
+     the bumped `package.json` files and CHANGELOGs.
    - **No changesets, unpublished versions present** → runs `pnpm changeset publish`:
      publishes to GitHub Packages and pushes tags `@radoslavirha/<pkg>@<version>`.
 3. **Merge the Version Packages PR** → the second branch above fires and publishes.
 
-So APM versions update *inside* `changeset version`, only ever when a changeset exists.
-
 ## What needs a changeset
 
 - Any change to a package's code
-- **A change to a package's skill** — it changes what consumers get, even though skills are
-  not in the npm tarball (no `files` list names `.apm`)
-- Not: repo tooling, workflows, root-level docs, the maintainer skills in `.apm/skills/`
+- **A change to a package's skill** — it is published in the npm package, and consumers get it only
+  with a release
+- Not: repo tooling, workflows, root-level docs, `evals/`, the maintainer skills in `.apm/skills/`
+
+A release of `@radoslavirha/agent-skills` makes every repository that uses it check and build all it has,
+because it is a dependency of their root. So release it only when one of its own skills changed.
 
 ## Which dependents come along
 
@@ -57,35 +54,9 @@ One line describing the change from a consumer's point of view.
 breaking change. Name the packages you changed, and a dependent only for a fix that cannot wait (see
 above).
 
-## Never hand-edit
-
-- `<pkg>/apm.yml` version — written by `scripts/sync-apm-versions.sh`
-- `.claude-plugin/marketplace.json` — written by `apm pack`
-
-`apm-plugins/*` are the exception: they have no npm package, sit outside the sync script's
-globs (`packages/*`, `config/*`, `react/*`, `tsed/*`), and their versions are bumped by hand.
-
-## When versions disagree
-
-Requires the APM CLI 0.28 or later (`apm --version`). Run the checks, apply the fix for what
-fails, and rerun until both pass:
-
-```bash
-pnpm check:apm-versions      # exits 1 on mismatch
-apm marketplace check        # every marketplace entry resolves
-```
-
-| Failing check | Fix |
-|---|---|
-| `check:apm-versions` | `pnpm sync:apm-versions` — rewrites each `apm.yml` from `package.json` |
-| `apm pack --check-clean` in CI | `pnpm build:marketplace` — regenerates `marketplace.json` |
-| `apm marketplace check` | fix the `source:` path in the root `apm.yml` entry |
-
 ## Reviewing a Version Packages PR
 
 ```
-- [ ] Every bumped package.json has a matching apm.yml version
-- [ ] marketplace.json versions match the bumped packages
 - [ ] CHANGELOG entries describe the change for consumers, not the implementation
 - [ ] A package that no changeset names is a dependent whose range the new version left, with a patch
 - [ ] CI is green, including the documentation checks
@@ -98,6 +69,5 @@ apm marketplace check        # every marketplace entry resolves
   and the token goes in the `github-token` input — a `GITHUB_TOKEN` env var is ignored. It is a
   token of the agents' GitHub App, so that the checks of the release PR start by themselves. npm auth
   comes from `actions/setup-node` (`registry-url` + `scope`).
-- `release.yml` installs the APM CLI via `microsoft/apm-action` with `setup-only: true`.
 - `changeset version` exits 1 when there are no changesets; the action gates on that, so it
   only matters if you run the script by hand.

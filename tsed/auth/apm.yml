@@ -1,6 +1,0 @@
-name: tsed-auth
-version: 0.7.1
-description: Agent guidance for @radoslavirha/tsed-auth - guarding routes, roles, the caller in a service
-license: MIT
-repository: https://github.com/radoslavirha/toolkit-hub
-type: skill

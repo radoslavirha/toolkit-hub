@@ -22,9 +22,9 @@ const collectSkills = (dir) => {
     for (const name of readdirSync(dir)) addIfExists(join(dir, name, 'SKILL.md'));
 };
 collectSkills('.apm/skills');
-for (const root of ['packages', 'config', 'react', 'tsed', 'apm-plugins']) {
+for (const root of ['packages', 'config', 'react', 'tsed']) {
     if (!existsSync(root)) continue;
-    for (const name of readdirSync(root)) collectSkills(join(root, name, '.apm', 'skills'));
+    for (const name of readdirSync(root)) collectSkills(join(root, name, 'skills'));
 }
 
 // GitHub's heading slug: lowercase, drop anything but word chars/spaces/hyphens, spaces to

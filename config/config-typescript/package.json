@@ -18,7 +18,8 @@
         "tsconfig.react.json",
         "tsconfig.react-app.json",
         "package.json",
-        "README.md"
+        "README.md",
+        "skills"
     ],
     "scripts": {
         "cleanup:modules": "rm -rf node_modules"

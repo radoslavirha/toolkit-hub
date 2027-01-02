@@ -1,6 +1,0 @@
-name: resilience
-version: 0.4.1
-description: Agent guidance for @radoslavirha/resilience - timeout, retry and circuit breaker
-license: MIT
-repository: https://github.com/radoslavirha/toolkit-hub
-type: skill

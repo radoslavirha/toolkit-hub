@@ -11,24 +11,24 @@
     "tasks": {
         "build": {
             "dependsOn": ["^build"],
-            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!.apm/**", "!apm.yml"],
+            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!skills/**", "!evals/**"],
             "outputs": ["dist/**"]
         },
         "test": {
             "dependsOn": ["build"],
             // The setup for MongoDB reads it. Without this line Turborepo would hide it from the tests.
             "env": ["MONGO_TEST_IMAGE"],
-            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!.apm/**", "!apm.yml"]
+            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!skills/**", "!evals/**"]
         },
         "lint": {
             "dependsOn": ["^transit"],
-            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!.apm/**", "!apm.yml"]
+            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!skills/**", "!evals/**"]
         },
         // No package has this script. It makes lint run again after a change in a dependency,
         // without waiting for its build.
         "transit": {
             "dependsOn": ["^transit"],
-            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!.apm/**", "!apm.yml"]
+            "inputs": ["$TURBO_DEFAULT$", "!README.md", "!CHANGELOG.md", "!skills/**", "!evals/**"]
         }
     }
 }

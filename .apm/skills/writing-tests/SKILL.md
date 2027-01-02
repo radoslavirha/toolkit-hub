@@ -42,7 +42,7 @@ Each package has a thin `vitest.config.ts` wrapper over the shared `defaultConfi
 modify the shared base config to suit one package. The wrapper, the `Coverage90` /
 `Coverage95` / `Coverage100` presets (`Coverage95` is the base default), the coverage
 exclusions for Ts.ED models and the MongoDB `globalSetup` are in
-`config/config-vitest/.apm/skills/using-config-vitest/SKILL.md`.
+`config/config-vitest/skills/using-config-vitest/SKILL.md`.
 
 ## Imports
 

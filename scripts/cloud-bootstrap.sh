@@ -64,5 +64,5 @@ pnpm install --frozen-lockfile
 pnpm build
 
 # Skills are useful but not required for test/lint, so don't fail the run.
-# Fallback: read .apm/skills/*/SKILL.md and <pkg>/.apm/skills/*/SKILL.md.
+# Fallback: read .apm/skills/*/SKILL.md. The skill of a package is in <pkg>/skills/.
 apm install || echo "WARN: apm install failed — read skills from .apm/skills directly" >&2

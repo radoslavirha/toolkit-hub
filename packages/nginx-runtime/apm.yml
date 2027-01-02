@@ -1,6 +1,0 @@
-name: nginx-runtime
-version: 0.3.1
-description: Agent guidance for @radoslavirha/nginx-runtime - nginx files in the image of a browser app
-license: MIT
-repository: https://github.com/radoslavirha/toolkit-hub
-type: skill

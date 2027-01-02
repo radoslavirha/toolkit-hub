@@ -28,7 +28,8 @@
     "files": [
         "dist",
         "package.json",
-        "README.md"
+        "README.md",
+        "skills"
     ],
     "scripts": {
         "build": "tsc --noEmit && pnpm cleanup && tsdown && mkdir -p dist/esm/views dist/cjs/views && cp src/controllers/views/swagger.ejs dist/esm/views/ && cp src/controllers/views/swagger.ejs dist/cjs/views/",

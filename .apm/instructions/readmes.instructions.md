@@ -7,7 +7,7 @@ applyTo: "**/{README,AGENTS}.md"
 
 The reader of a package README uses the npm package and does not have its source open. Write what the type
 declarations do not show: what the package is for, which of several exports to take, and the reasons, traps and limits.
-Rules for agents that use the package go into its skill (`<package>/.apm/skills/`), and the two must not contradict
+Rules for agents that use the package go into its skill (`<package>/skills/`), and the two must not contradict
 each other.
 
 ## List of exports

@@ -12,7 +12,6 @@
 # Dependencies
 package.json      @radoslavirha
 .npmrc            @radoslavirha
-apm.yml           @radoslavirha
 
 # Who may do what, and what proves who somebody is
 *auth*            @radoslavirha
@@ -48,6 +47,8 @@ turbo.json*       @radoslavirha
 # Prose breaks nothing, except what agents are told
 *.md
 .apm/             @radoslavirha
+skills/           @radoslavirha
+evals/            @radoslavirha
 AGENTS.md         @radoslavirha
 CLAUDE.md         @radoslavirha
 /.github/         @radoslavirha

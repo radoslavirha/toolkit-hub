@@ -24,7 +24,7 @@ no TypeScript, JavaScript or JSON outside of tests, or the pull request has the 
 nothing, because every label starts the workflow again. To try something out, write it yourself and
 run it on <base>.
 
-Read first: AGENTS.md, the README and the skill (`<package>/.apm/skills/`) of the changed
+Read first: AGENTS.md, the README and the skill (`<package>/skills/`) of the changed
 package, and with `agent-thread` the pull request and its issue. The consumers are the apps in
 radoslavirha/homelab-apps and radoslavirha/knowledge-base-apps: clone both once
 (`gh repo clone radoslavirha/<repo> /tmp/<repo> -- --depth 1`) and look how they call

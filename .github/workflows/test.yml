@@ -112,7 +112,7 @@ jobs:
         run: pnpm test:scripts
 
   docs:
-    name: Docs & APM metadata
+    name: Docs & skills
     needs: already-tested
     if: ${{ !cancelled() && needs.already-tested.outputs.tested != 'true' }}
     runs-on: ubuntu-latest
@@ -127,34 +127,15 @@ jobs:
       # package's exports map into dist/ — so the workspace has to be built first.
       - name: Build workspaces
         run: pnpm build
-      - name: Install APM CLI
-        uses: microsoft/apm-action@64544310be26812256300543071bfbaa8bc93aad # v1.12.0
-        with:
-          setup-only: true
-          apm-version: '0.28.0'
-      # apm.lock.yaml records files that land in gitignored dirs (.agents/,
-      # .claude/, apm_modules/), so a clean checkout has to restore them before
-      # anything can pack.
-      - name: Install APM dependencies
-        run: apm install
-      # Each package's apm.yml version must equal its package.json version.
-      - name: Check APM versions
-        run: pnpm check:apm-versions
       # Relative links and heading anchors across READMEs, AGENTS.md and skills.
       - name: Check documentation links
         run: pnpm check:doc-links
-      # Skill frontmatter and size limits.
+      # Skill frontmatter and size limits, and whether each package publishes its skill.
       - name: Check agent documentation structure
         run: pnpm check:agent-docs
       # Type-check the TypeScript in each SKILL.md (all blocks) and READMEs (tagged blocks).
       - name: Check documentation snippets
         run: pnpm check:doc-snippets
-      # Every marketplace entry resolves.
-      - name: Check marketplace entries
-        run: apm marketplace check
-      # The committed .claude-plugin/marketplace.json matches what apm pack produces.
-      - name: Check marketplace is up to date
-        run: apm pack --check-clean
 
   # The only required check, because the names of the package jobs change with each pull request.
   ci-passed:

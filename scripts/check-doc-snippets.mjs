@@ -2,14 +2,14 @@
 // Compile the TypeScript snippets embedded in package docs against the real package, and import
 // every name a README lists as an export.
 //
-// Selected ```ts blocks from a package's README.md and .apm/skills/*/SKILL.md are written to a
+// Selected ```ts blocks from a package's README.md and skills/*/SKILL.md are written to a
 // scratch directory (<pkg>/.doccheck/, gitignored, removed afterwards) and type-checked with
 // a tsconfig extending the package's own. Imports of the package's own name are rewritten to
 // its source entrypoint. Nothing is ever written into src/, so a crashed run cannot leave
 // stray .ts files where lint, build or vitest would pick them up.
 //
 // Which blocks are checked:
-//   .apm/skills/*/SKILL.md  every block, unless tagged  ```ts ignore
+//   skills/*/SKILL.md       every block, unless tagged  ```ts ignore
 //   README.md               only blocks tagged          ```ts check
 //
 // READMEs deliberately contain fragments (placeholder inventories, snippets whose import
@@ -33,7 +33,7 @@ const docsOf = (pkgDir) => {
     const docs = [];
     const readme = join(pkgDir, 'README.md');
     if (existsSync(readme)) docs.push(readme);
-    const skills = join(pkgDir, '.apm', 'skills');
+    const skills = join(pkgDir, 'skills');
     if (existsSync(skills)) {
         for (const skill of readdirSync(skills)) {
             const md = join(skills, skill, 'SKILL.md');
@@ -48,7 +48,7 @@ const docsOf = (pkgDir) => {
 // inventories, continuation snippets that import in an earlier block — so there a block
 // is only compiled when tagged `check`.
 const blocksOf = (file) => {
-    const strict = file.includes(`${sep}.apm${sep}skills${sep}`);
+    const strict = file.includes(`${sep}skills${sep}`);
     const src = readFileSync(file, 'utf8');
     const out = [];
     const re = /```(ts|typescript)([^\n]*)\n([\s\S]*?)```/g;

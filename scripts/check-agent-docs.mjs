@@ -2,13 +2,16 @@
 // Enforce the structural rules from the authoring-skills skill, so they are checked rather
 // than remembered.
 //
-// SKILL.md (root .apm/skills and every package / apm-plugins skill):
+// SKILL.md (root .apm/skills and every package):
 //   - `name`: lowercase letters, digits and hyphens, at most 64 characters, equal to its
 //     directory name, gerund-first (`using-utils`, `writing-tests`), no reserved words
 //   - `description`: non-empty, at most 1024 characters, no XML-like tags such as `<pkg>`
 //   - body: at most 500 lines
+//
+// package.json: `files` names `skills` where the package has one.
 import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, basename, dirname } from 'node:path';
+import { unpublishedSkills } from './unpublished-skills.mjs';
 
 // Limits from Anthropic's skill authoring guidance; see the authoring-skills skill.
 const NAME_MAX = 64;
@@ -26,10 +29,10 @@ const collectSkills = (dir) => {
     }
 };
 collectSkills('.apm/skills');
-for (const root of [...ROOTS, 'apm-plugins']) {
-    if (!existsSync(root)) continue;
-    for (const name of readdirSync(root)) collectSkills(join(root, name, '.apm', 'skills'));
-}
+const packageDirs = ROOTS.filter((root) => existsSync(root))
+    .flatMap((root) => readdirSync(root).map((name) => join(root, name)))
+    .filter((dir) => existsSync(join(dir, 'package.json')));
+for (const dir of packageDirs) collectSkills(join(dir, 'skills'));
 
 let problems = 0;
 const report = (where, message) => {
@@ -76,6 +79,16 @@ for (const file of skills) {
     if (bodyLines > SKILL_BODY_MAX_LINES) {
         report(file, `body is ${bodyLines} lines, the limit is ${SKILL_BODY_MAX_LINES} - move detail into a reference file one level below SKILL.md`);
     }
+}
+
+// --- package.json ---------------------------------------------------------------------------
+
+const packages = packageDirs.map((dir) => {
+    const { name, files } = JSON.parse(readFileSync(join(dir, 'package.json'), 'utf8'));
+    return { name, files, hasSkills: existsSync(join(dir, 'skills')) };
+});
+for (const name of unpublishedSkills(packages)) {
+    report(name, 'has a skill, but "files" in its package.json does not name "skills"');
 }
 
 console.log(`\n${skills.length} skill(s) checked, ${problems} problem(s)`);

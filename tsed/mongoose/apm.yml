@@ -1,6 +1,0 @@
-name: tsed-mongoose
-version: 6.1.0
-description: Agent guidance for @radoslavirha/tsed-mongoose - mapper and repository pattern
-license: MIT
-repository: https://github.com/radoslavirha/toolkit-hub
-type: skill
