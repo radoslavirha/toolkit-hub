@@ -1,6 +1,6 @@
 ---
 type: agent-guide
-description: Rules for agents working in toolkit-hub, covering the commands that check a change, where each kind of guidance belongs, and where design decisions are kept.
+description: Rules for agents working in toolkit-hub, covering the commands that check a change, how the shared agent workflows may change, where each kind of guidance belongs, and where design decisions are kept.
 tags: [agent-guidance, tsed]
 ---
 
@@ -27,6 +27,18 @@ Turborepo runs build, lint and tests. Where neither a package nor anything it de
 earlier result from its cache. To really run them, for example when a test is unstable: `pnpm test --force`, or
 `pnpm --filter <package> test`, which goes past Turborepo. What a pull request runs is in
 [.github/development.md](.github/development.md#what-a-pull-request-runs).
+
+## Shared agent workflows
+
+The jobs of the CI agents are in `.github/workflows/shared-agent-*.yml`. The files `agent-*.yml` only call them, and other
+repositories can do the same. Who names them `@main` gets a change here at the next run, without a release:
+
+- **A new input or secret starts as optional.** Then the callers pass it, and only then may it become required. Removing
+  one goes the other way: GitHub refuses a call with a secret or input that the workflow does not declare.
+- **The way back:** a caller names the last good commit instead of `main`.
+- **Actions of this repository are `$/.github/actions/<name>` there,** taken from the commit of the shared workflow. `./`
+  would be the checkout of the caller.
+- **Secrets are passed by name,** never with `secrets: inherit`.
 
 ## Design history
 

@@ -1,0 +1,17 @@
+---
+name: Agent scripts
+description: >-
+  Say where the scripts of agent-setup are, for a job that needs them without the
+  setup. They are of the same commit as the workflow that uses this action, so the
+  repository that the job has checked out needs no copy.
+outputs:
+  path:
+    description: Directory of the scripts and of reviewer.schema.json
+    value: ${{ steps.path.outputs.path }}
+runs:
+  using: composite
+  steps:
+    - name: Find the scripts
+      id: path
+      shell: bash
+      run: echo "path=$(realpath "$GITHUB_ACTION_PATH/../agent-setup")" >> "$GITHUB_OUTPUT"

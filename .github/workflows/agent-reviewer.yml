@@ -1,12 +1,7 @@
 ---
 name: Agent reviewer
 
-# A second agent judges the pull requests of the first: another model, a fresh
-# context, a prompt of its own and a token that can only read.
-# What follows from the verdict is plain code, without a model.
-# The repository variable AGENT_MERGE switches it: `off` or unset, nothing runs;
-# `trial`, the verdict is a comment and nothing else happens; `on`, the job `act`
-# merges, closes, or sends to repair. Into the branch agent-test, `trial` acts too.
+# The repository variable AGENT_MERGE switches it: `off`, `trial` or `on`, see the shared workflow.
 on:
   # After the checks of an agent's branch. Runs from main, whatever the branch holds.
   workflow_run:
@@ -28,245 +23,30 @@ concurrency:
   group: agent-reviewer
   queue: max
 
+# The most that a job of the shared workflow may have. Each one names what it needs.
 permissions:
   contents: read
+  pull-requests: write
+  issues: write
+  actions: write
+  checks: write
+  statuses: read
 
 jobs:
-  pick:
-    name: Pick a pull request
-    if: vars.AGENT_MERGE == 'trial' || vars.AGENT_MERGE == 'on'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    outputs:
-      pr: ${{ steps.pick.outputs.pr }}
-      issue: ${{ steps.pick.outputs.issue }}
-      into: ${{ steps.pick.outputs.into }}
-      base: ${{ steps.pick.outputs.base }}
-      commit: ${{ steps.pick.outputs.commit }}
-      patch: ${{ steps.pick.outputs.patch }}
-      owned: ${{ steps.pick.outputs.owned }}
-      debt: ${{ steps.pick.outputs.debt }}
-      began: ${{ steps.pick.outputs.began }}
-      red: ${{ steps.pick.outputs.red }}
-    steps:
-      - name: Create agent token
-        id: app-token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-          permission-contents: read
-          permission-issues: read
-          permission-pull-requests: read
-          permission-checks: read
-          permission-actions: read
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Pick a pull request
-        id: pick
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          AGENT_BOT_NAME: ${{ steps.app-token.outputs.app-slug }}[bot]
-          BRANCH: ${{ github.event.workflow_run.head_branch }}
-          AGAIN: ${{ inputs.pr }}
-        run: .github/actions/agent-setup/review-pick.sh ${BRANCH:+--branch "$BRANCH"} ${AGAIN:+--again "$AGAIN"}
-
-  review:
-    name: Review
-    needs: pick
-    if: needs.pick.outputs.pr != ''
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    cache-mode: read
-    outputs:
-      answer: ${{ steps.answer.outputs.answer }}
-    steps:
-      - name: Create read-only agent token
-        id: app-token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: |
-            toolkit-hub
-            homelab-apps
-            knowledge-base-apps
-          permission-contents: read
-          permission-issues: read
-          permission-pull-requests: read
-          permission-checks: read
-          permission-actions: read
-      # main, not the pull request: its branch must not decide which setup, rules
-      # and skills its reviewer gets.
-      - name: Checkout main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          fetch-depth: 0
-      - name: Agent setup
-        id: setup
-        uses: ./.github/actions/agent-setup
-        with:
-          token: ${{ steps.app-token.outputs.token }}
-          app-slug: ${{ steps.app-token.outputs.app-slug }}
-          knowledge-bases: ${{ secrets.KB_AGENT_CONFIG }}
-          knowledge-base-password: ${{ secrets.KB_AGENT_APP_PASSWORD }}
-          prompt: reviewer.md
-      # The other agents go on without them. A review would miss the decisions
-      # that speak against the change.
-      - name: Stop without the knowledge bases
-        if: steps.setup.outputs.knowledge-bases != 'complete'
-        run: |
-          echo "::error::No verdict: a knowledge base does not answer. A later run tries again."
-          exit 1
-      - name: Prepare the review
-        id: prepare
-        env:
-          COMMIT: ${{ needs.pick.outputs.commit }}
-        run: |
-          git fetch --quiet origin "$COMMIT"
-          echo "schema=$(jq -c . .github/claude/reviewer.schema.json)" >> "$GITHUB_OUTPUT"
-      - name: Run Claude
-        id: claude
-        uses: anthropics/claude-code-action@bbf0250c9672175517039bce8e01e0ec1dfc7b23 # v1.0.298
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          github_token: ${{ steps.app-token.outputs.token }}
-          bot_id: ${{ steps.setup.outputs.bot-id }}
-          bot_name: ${{ steps.setup.outputs.bot-name }}
-          # The agents' bot pushed the branch, so it counts as the one who started this run.
-          allowed_bots: ${{ steps.setup.outputs.bot-name }}
-          display_report: false
-          prompt: |
-            ${{ steps.setup.outputs.prompt }}
-
-            # Pull request
-            - Repository: ${{ github.repository }}
-            - Pull request: #${{ needs.pick.outputs.pr }}
-            - Issue: ${{ needs.pick.outputs.issue }}
-            - <base>: ${{ needs.pick.outputs.base }}
-            - <commit>: ${{ needs.pick.outputs.commit }}
-            - Red checks, none of them required: ${{ needs.pick.outputs.red || 'none' }}
-          settings: '{"env":{"BASH_DEFAULT_TIMEOUT_MS":"600000"}}'
-          claude_args: |
-            --model claude-opus-5-6
-            --effort medium
-            --json-schema '${{ steps.prepare.outputs.schema }}'
-            ${{ steps.setup.outputs.claude-args }}
-      # The script from the agent setup, not from the checkout, which the session may have
-      # moved to another commit.
-      - name: Read the answer
-        id: answer
-        env:
-          REPORT: ${{ steps.claude.outputs.execution_file }}
-        run: |
-          answer=$(review-answer "$REPORT")
-          echo "answer=$answer" >> "$GITHUB_OUTPUT"
-      # The log says which MCP servers the run had and how often it called them.
-      # Nothing else: this repo is public.
-      - name: Write summary
-        if: always() && steps.claude.outputs.execution_file != ''
-        env:
-          REPORT: ${{ steps.claude.outputs.execution_file }}
-        run: |
-          jq -r '[.[] | select(.type == "assistant") | .message.content[]?
-              | select(.type == "tool_use") | .name] as $calls
-            | map(select(.type == "system" and .subtype == "init")) | first | .mcp_servers[]?
-            | .name as $name
-            | "MCP server \($name): \(.status) at start, \([$calls[]
-              | select(startswith("mcp__\($name)__"))] | length) calls"' "$REPORT"
-
-  # Without a model, and as github-actions: the agents' App cannot write as that
-  # account, so the agent that wrote the change cannot forge a verdict on it.
-  comment:
-    name: Comment
-    needs: [pick, review]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      pull-requests: write
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Comment on the pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ANSWER: ${{ needs.review.outputs.answer }}
-          PR: ${{ needs.pick.outputs.pr }}
-          BASE: ${{ needs.pick.outputs.base }}
-          COMMIT: ${{ needs.pick.outputs.commit }}
-          PATCH: ${{ needs.pick.outputs.patch }}
-          OWNED: ${{ needs.pick.outputs.owned }}
-          DEBT: ${{ needs.pick.outputs.debt }}
-          BEGAN: ${{ needs.pick.outputs.began }}
-          MODE: ${{ (vars.AGENT_MERGE == 'on' || needs.pick.outputs.into == 'agent-test') && 'on' || 'trial' }}
-          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          git fetch --quiet origin "$COMMIT"
-          labels=$(gh pr view "$PR" -R "$GITHUB_REPOSITORY" --json labels -q '.labels[].name')
-          mapfile -t labels <<<"$labels"
-          reasons=$(.github/actions/agent-setup/merge-rules.sh "$BASE" "$COMMIT" "$OWNED" "$DEBT" "${labels[@]}")
-          body=$(.github/actions/agent-setup/review-comment.sh "$COMMIT" "$PATCH" "$BEGAN" "$RUN" "$MODE" "$reasons" <<<"$ANSWER")
-          echo "$body" >> "$GITHUB_STEP_SUMMARY"
-          gh pr comment "$PR" -R "$GITHUB_REPOSITORY" --body "$body"
-
-  # Also without a new verdict: a pull request may have waited for its checks, for an
-  # update of its branch, or for a run that failed.
-  act:
-    name: Act on the verdicts
-    needs: [pick, review, comment]
-    if: ${{ !cancelled() && needs.pick.result == 'success' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    # Holds the key of the App that may merge, and gives it to main only.
-    environment:
-      name: agent-merge
-      deployment: false
-    # As github-actions: the comments, the labels, the check, closing, and starting the feedback agent.
-    permissions:
-      contents: read
-      pull-requests: write
-      issues: write
-      actions: write
-      checks: write
-      statuses: read
-    steps:
-      # Brings a branch up to date. Done with the token of the workflow, it would start no checks.
-      - name: Create agent token
-        id: app-token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AGENT_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-      - name: Create merge token
-        id: merge-token
-        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
-        with:
-          client-id: ${{ vars.AGENT_MERGE_APP_CLIENT_ID }}
-          private-key: ${{ secrets.AGENT_MERGE_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-      # main, and nothing of a pull request is ever checked out here.
-      - name: Checkout main
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-      - name: Act on the verdicts
-        env:
-          GH_TOKEN: ${{ github.token }}
-          MERGE_TOKEN: ${{ steps.merge-token.outputs.token }}
-          UPDATE_TOKEN: ${{ steps.app-token.outputs.token }}
-          MERGE_METHOD: merge
-          AGENT_MERGE: ${{ vars.AGENT_MERGE }}
-          AGENT_BOT_NAME: ${{ steps.app-token.outputs.app-slug }}[bot]
-        run: .github/actions/agent-setup/review-act.sh
+  agent:
+    name: Agent
+    uses: ./.github/workflows/shared-agent-reviewer.yml
+    with:
+      pr: ${{ inputs.pr }}
+      repositories: |
+        toolkit-hub
+        homelab-apps
+        knowledge-base-apps
+      merge-method: merge
+    secrets:
+      AGENT_APP_PRIVATE_KEY: ${{ secrets.AGENT_APP_PRIVATE_KEY }}
+      # Looks empty here. Without this line the job `act` has no key, and no error says so.
+      AGENT_MERGE_APP_PRIVATE_KEY: ${{ secrets.AGENT_MERGE_APP_PRIVATE_KEY }}
+      CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+      KB_AGENT_CONFIG: ${{ secrets.KB_AGENT_CONFIG }}
+      KB_AGENT_APP_PASSWORD: ${{ secrets.KB_AGENT_APP_PASSWORD }}
