@@ -1,6 +1,6 @@
 {
     "name": "@radoslavirha/react-runtime",
-    "version": "0.5.1",
+    "version": "0.5.2",
     "description": "Runtime config loading and API status primitives for browser apps in React",
     "keywords": [
         "react",
